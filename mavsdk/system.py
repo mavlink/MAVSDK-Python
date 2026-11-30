@@ -109,6 +109,21 @@ class _LoggingThread(threading.Thread):
                 self.pipe.close()
 
 
+class MavsdkServerExitedError(RuntimeError):
+    """
+    Raised by `System.connect()` when the embedded mavsdk_server exits before
+    the connection is established, e.g. because of an invalid connection URL
+    or a port that is already in use. Its log output says why.
+    """
+
+    def __init__(self, returncode):
+        self.returncode = returncode
+        super().__init__(
+            f"mavsdk_server exited with code {returncode} before connecting; "
+            "see the 'mavsdk_server' log messages for the reason"
+        )
+
+
 class System:
     """
     Instantiate a System object, that will serve as a proxy to
@@ -177,7 +192,30 @@ class System:
                 system_address, self._port, self._sysid, self._compid
             )
 
-        await self._init_plugins(self._mavsdk_server_address, self._port)
+        if self._server_process is None:
+            await self._init_plugins(self._mavsdk_server_address, self._port)
+            return
+
+        # Waiting for the gRPC channel never times out, so if the embedded
+        # mavsdk_server exits (invalid connection URL, port already in use, ...)
+        # stop waiting and raise instead of hanging forever.
+        init = asyncio.ensure_future(
+            self._init_plugins(self._mavsdk_server_address, self._port)
+        )
+        while True:
+            await asyncio.wait({init}, timeout=0.1)
+            if init.done():
+                break
+            returncode = self._server_process.poll()
+            if returncode is not None:
+                init.cancel()
+                try:
+                    await init
+                except asyncio.CancelledError:
+                    pass
+                self._stop_mavsdk_server()
+                raise MavsdkServerExitedError(returncode)
+        init.result()
 
     def _stop_mavsdk_server(self):
         """

@@ -59,3 +59,44 @@ def test_external_server_is_not_started_or_stopped(started_servers):
 
     assert started_servers == []
     assert drone._mavsdk_server_address == "192.168.1.10"
+
+
+def test_connect_raises_when_server_exits():
+    """connect() must not hang when mavsdk_server exits before it is ready."""
+    process = mock.MagicMock(spec=subprocess.Popen)
+    process.poll.return_value = 1
+    never_ready = asyncio.Event()
+
+    async def init_plugins_never_finishes(host, port):
+        await never_ready.wait()
+
+    drone = system.System()
+    with mock.patch.object(system.System, "_start_mavsdk_server", return_value=process):
+        with mock.patch.object(
+            system.System, "_init_plugins", side_effect=init_plugins_never_finishes
+        ):
+            with pytest.raises(system.MavsdkServerExitedError) as excinfo:
+                asyncio.run(asyncio.wait_for(drone.connect(), timeout=5))
+
+    assert excinfo.value.returncode == 1
+    process.kill.assert_called_once()
+    assert drone._server_process is None
+    assert drone._mavsdk_server_address is None
+
+
+def test_connect_waits_while_server_is_running():
+    process = mock.MagicMock(spec=subprocess.Popen)
+    process.poll.return_value = None
+
+    async def init_plugins_slow(host, port):
+        await asyncio.sleep(0.3)
+
+    drone = system.System()
+    with mock.patch.object(system.System, "_start_mavsdk_server", return_value=process):
+        with mock.patch.object(
+            system.System, "_init_plugins", side_effect=init_plugins_slow
+        ):
+            asyncio.run(drone.connect())
+
+    assert process.poll.called
+    assert drone._server_process is process
