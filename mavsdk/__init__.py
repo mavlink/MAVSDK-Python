@@ -5,7 +5,7 @@ import platform
 import sys
 import warnings
 
-from .system import System
+from .system import System, MavsdkServerExitedError
 
 # Check for compatibility
 (major, minor, _) = platform.python_version_tuple()
