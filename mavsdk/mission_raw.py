@@ -12,19 +12,19 @@ class MissionItem:
 
     Parameters
     ----------
-    seq : uint32_t
+    seq : int
          Sequence (uint16_t)
 
-    frame : uint32_t
+    frame : int
          The coordinate system of the waypoint (actually uint8_t)
 
-    command : uint32_t
+    command : int
          The scheduled action for the waypoint (actually uint16_t)
 
-    current : uint32_t
+    current : int
          false:0, true:1 (actually uint8_t)
 
-    autocontinue : uint32_t
+    autocontinue : int
          Autocontinue to next waypoint (actually uint8_t)
 
     param1 : float
@@ -39,16 +39,16 @@ class MissionItem:
     param4 : float
          PARAM4, see MAV_CMD enum
 
-    x : int32_t
+    x : int
          PARAM5 / local: x position in meters * 1e4, global: latitude in degrees * 10^7
 
-    y : int32_t
+    y : int
          PARAM6 / y position: local: x position in meters * 1e4, global: longitude in degrees *10^7
 
     z : float
          PARAM7 / local: Z coordinate, global: altitude (relative or absolute, depending on frame)
 
-    mission_type : uint32_t
+    mission_type : int
          Mission type (actually uint8_t)
 
     """
@@ -238,10 +238,10 @@ class MissionProgress:
 
     Parameters
     ----------
-    current : int32_t
+    current : int
          Current mission item index (0-based), if equal to total, the mission is finished
 
-    total : int32_t
+    total : int
          Total number of mission items
 
     """
@@ -388,7 +388,7 @@ class MissionRawResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -1075,7 +1075,7 @@ class MissionRaw(AsyncBase):
 
         Parameters
         ----------
-        index : int32_t
+        index : int
              Index of the mission item to be set as the next one (0-based)
 
         Raises
@@ -1152,7 +1152,7 @@ class MissionRaw(AsyncBase):
 
         Parameters
         ----------
-        qgc_plan_path : std::string
+        qgc_plan_path : str
              File path of the QGC plan
 
         Returns
@@ -1193,7 +1193,7 @@ class MissionRaw(AsyncBase):
 
         Parameters
         ----------
-        qgc_plan : std::string
+        qgc_plan : str
              QGC plan as string
 
         Returns
@@ -1232,7 +1232,7 @@ class MissionRaw(AsyncBase):
 
         Parameters
         ----------
-        mission_planner_path : std::string
+        mission_planner_path : str
              File path of the Mission Planner mission file
 
         Returns
@@ -1271,7 +1271,7 @@ class MissionRaw(AsyncBase):
 
         Parameters
         ----------
-        mission_planner_mission : std::string
+        mission_planner_mission : str
              Mission Planner mission as string
 
         Returns

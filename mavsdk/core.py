@@ -94,7 +94,7 @@ class Core(AsyncBase):
 
         Parameters
         ----------
-        timeout_s : double
+        timeout_s : float
              Timeout in seconds
 
 
@@ -152,7 +152,7 @@ class Core(AsyncBase):
 
         Parameters
         ----------
-        timeout_s : double
+        timeout_s : float
              Timeout in seconds. 0 disables the watchdog. Minimum 2 when enabled.
 
 

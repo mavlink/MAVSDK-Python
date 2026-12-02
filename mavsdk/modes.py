@@ -12,10 +12,10 @@ class Mode:
 
     Parameters
     ----------
-    name : std::string
+    name : str
          Name of the mode, e.g. "Position" or "Stabilize"
 
-    custom_mode : uint32_t
+    custom_mode : int
          Autopilot specific custom mode
 
     is_standard : bool
@@ -118,7 +118,7 @@ class ModesResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -360,7 +360,7 @@ class Modes(AsyncBase):
 
         Parameters
         ----------
-        name : std::string
+        name : str
              Name of the mode to set
 
         Raises

@@ -63,7 +63,7 @@ class MetadataData:
 
     Parameters
     ----------
-    json_metadata : std::string
+    json_metadata : str
          The JSON metadata
 
     """
@@ -108,7 +108,7 @@ class ComponentMetadataResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -283,13 +283,13 @@ class MetadataUpdate:
 
     Parameters
     ----------
-    compid : uint32_t
+    compid : int
          The component ID
 
     type : MetadataType
          The metadata type
 
-    json_metadata : std::string
+    json_metadata : str
          The JSON metadata
 
     """
@@ -384,7 +384,7 @@ class ComponentMetadata(AsyncBase):
 
         Parameters
         ----------
-        compid : uint32_t
+        compid : int
              The component ID to request
 
 
@@ -433,7 +433,7 @@ class ComponentMetadata(AsyncBase):
 
         Parameters
         ----------
-        compid : uint32_t
+        compid : int
              The component ID to request
 
         metadata_type : MetadataType

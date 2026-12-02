@@ -85,7 +85,7 @@ class ArmAuthorizerServerResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -228,7 +228,7 @@ class ArmAuthorizerServer(AsyncBase):
 
         Yields
         -------
-        system_id : uint32_t
+        system_id : int
              vehicle system id
 
 
@@ -249,7 +249,7 @@ class ArmAuthorizerServer(AsyncBase):
 
         Parameters
         ----------
-        valid_time_s : int32_t
+        valid_time_s : int
              Time in seconds for which this authorization is valid
 
         Raises
@@ -281,7 +281,7 @@ class ArmAuthorizerServer(AsyncBase):
         reason : RejectionReason
              Reason for the arm to be rejected
 
-        extra_info : int32_t
+        extra_info : int
              Extra information specific to the rejection reason (see https://mavlink.io/en/services/arm_authorization.html)
 
         Raises

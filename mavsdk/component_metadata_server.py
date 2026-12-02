@@ -58,7 +58,7 @@ class Metadata:
     type : MetadataType
          The metadata type
 
-    json_metadata : std::string
+    json_metadata : str
          The JSON metadata
 
     """

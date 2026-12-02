@@ -15,7 +15,7 @@ class CalibrationResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -198,7 +198,7 @@ class ProgressData:
     has_status_text : bool
          Whether this ProgressData contains a 'status_text' or not
 
-    status_text : std::string
+    status_text : str
          Instruction text
 
     """

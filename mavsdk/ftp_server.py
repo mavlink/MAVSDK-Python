@@ -15,7 +15,7 @@ class FtpServerResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -156,7 +156,7 @@ class FtpServer(AsyncBase):
 
         Parameters
         ----------
-        path : std::string
+        path : str
              Absolute path of folder
 
         Raises

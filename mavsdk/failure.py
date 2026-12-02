@@ -301,7 +301,7 @@ class FailureResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -471,7 +471,7 @@ class Failure(AsyncBase):
         failure_type : FailureType
              The failure type to send
 
-        instance : int32_t
+        instance : int
              Instance to affect (0 for all)
 
         Raises

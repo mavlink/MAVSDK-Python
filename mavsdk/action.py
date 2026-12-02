@@ -109,7 +109,7 @@ class ActionResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -563,10 +563,10 @@ class Action(AsyncBase):
 
         Parameters
         ----------
-        latitude_deg : double
+        latitude_deg : float
              Latitude (in degrees)
 
-        longitude_deg : double
+        longitude_deg : float
              Longitude (in degrees)
 
         absolute_altitude_m : float
@@ -617,10 +617,10 @@ class Action(AsyncBase):
 
         Parameters
         ----------
-        latitude_deg : double
+        latitude_deg : float
              Latitude (in degrees)
 
-        longitude_deg : double
+        longitude_deg : float
              Longitude (in degrees)
 
         absolute_altitude_m : float
@@ -679,13 +679,13 @@ class Action(AsyncBase):
         yaw_behavior : OrbitYawBehavior
              Yaw behavior of vehicle (ORBIT_YAW_BEHAVIOUR)
 
-        latitude_deg : double
+        latitude_deg : float
              Center point latitude in degrees. NAN: use current latitude for center
 
-        longitude_deg : double
+        longitude_deg : float
              Center point longitude in degrees. NAN: use current longitude for center
 
-        absolute_altitude_m : double
+        absolute_altitude_m : float
              Center point altitude in meters. NAN: use current altitude for center
 
         Raises
@@ -751,7 +751,7 @@ class Action(AsyncBase):
 
         Parameters
         ----------
-        index : int32_t
+        index : int
              Index of actuator (starting with 1)
 
         value : float
@@ -782,7 +782,7 @@ class Action(AsyncBase):
 
         Parameters
         ----------
-        index : int32_t
+        index : int
              Index of relay (starting with 0)
 
         setting : RelayCommand
@@ -987,10 +987,10 @@ class Action(AsyncBase):
 
         Parameters
         ----------
-        latitude_deg : double
+        latitude_deg : float
              Latitude (in degrees)
 
-        longitude_deg : double
+        longitude_deg : float
              Longitude (in degrees)
 
         absolute_altitude_m : float
@@ -1032,10 +1032,10 @@ class Action(AsyncBase):
         use_current_location : bool
              Use current location
 
-        latitude_deg : double
+        latitude_deg : float
              Latitude (in degrees)
 
-        longitude_deg : double
+        longitude_deg : float
              Longitude (in degrees)
 
         absolute_altitude_m : float

@@ -98,7 +98,7 @@ class ServerUtilityResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -252,7 +252,7 @@ class ServerUtility(AsyncBase):
         type : StatusTextType
              The text to send
 
-        text : std::string
+        text : str
              Text message
 
         Raises

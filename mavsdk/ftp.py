@@ -12,16 +12,16 @@ class FilesystemEntry:
 
     Parameters
     ----------
-    name : std::string
+    name : str
          The name of the file or directory.
 
     entry_type : EntryType
          Whether the entry is a file or a directory.
 
-    size_bytes : uint64_t
+    size_bytes : int
          The size of the file in bytes (0 for directories).
 
-    modification_time_s : uint64_t
+    modification_time_s : int
          Last modification time in seconds since UNIX epoch (UTC), 0 if unknown.
 
     """
@@ -184,10 +184,10 @@ class ProgressData:
 
     Parameters
     ----------
-    bytes_transferred : uint32_t
+    bytes_transferred : int
          The number of bytes already transferred.
 
-    total_bytes : uint32_t
+    total_bytes : int
          The total bytes to transfer.
 
     """
@@ -244,7 +244,7 @@ class FtpResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -456,10 +456,10 @@ class Ftp(AsyncBase):
 
         Parameters
         ----------
-        remote_file_path : std::string
+        remote_file_path : str
              The path of the remote file to download.
 
-        local_dir : std::string
+        local_dir : str
              The local directory to download to.
 
         use_burst : bool
@@ -509,10 +509,10 @@ class Ftp(AsyncBase):
 
         Parameters
         ----------
-        local_file_path : std::string
+        local_file_path : str
              The local file path to upload.
 
-        remote_dir : std::string
+        remote_dir : str
              The remote directory to upload to.
 
         Yields
@@ -556,7 +556,7 @@ class Ftp(AsyncBase):
 
         Parameters
         ----------
-        remote_dir : std::string
+        remote_dir : str
              The remote directory to list the contents for.
 
         Returns
@@ -589,7 +589,7 @@ class Ftp(AsyncBase):
 
         Parameters
         ----------
-        remote_dir : std::string
+        remote_dir : str
              The remote directory to create.
 
         Raises
@@ -613,7 +613,7 @@ class Ftp(AsyncBase):
 
         Parameters
         ----------
-        remote_dir : std::string
+        remote_dir : str
              The remote directory to remove.
 
         Raises
@@ -637,7 +637,7 @@ class Ftp(AsyncBase):
 
         Parameters
         ----------
-        remote_file_path : std::string
+        remote_file_path : str
              The path of the remote file to remove.
 
         Raises
@@ -661,10 +661,10 @@ class Ftp(AsyncBase):
 
         Parameters
         ----------
-        remote_from_path : std::string
+        remote_from_path : str
              The remote source path.
 
-        remote_to_path : std::string
+        remote_to_path : str
              The remote destination path.
 
         Raises
@@ -689,10 +689,10 @@ class Ftp(AsyncBase):
 
         Parameters
         ----------
-        local_file_path : std::string
+        local_file_path : str
              The path of the local file.
 
-        remote_file_path : std::string
+        remote_file_path : str
              The path of the remote file.
 
         Returns
@@ -729,7 +729,7 @@ class Ftp(AsyncBase):
 
         Parameters
         ----------
-        compid : uint32_t
+        compid : int
              The component ID to set.
 
         Raises

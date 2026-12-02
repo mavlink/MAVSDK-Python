@@ -157,10 +157,10 @@ class TargetLocation:
 
     Parameters
     ----------
-    latitude_deg : double
+    latitude_deg : float
          Target latitude in degrees
 
-    longitude_deg : double
+    longitude_deg : float
          Target longitude in degrees
 
     absolute_altitude_m : float
@@ -263,7 +263,7 @@ class FollowMeResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """

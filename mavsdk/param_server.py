@@ -12,10 +12,10 @@ class IntParam:
 
     Parameters
     ----------
-    name : std::string
+    name : str
          Name of the parameter
 
-    value : int32_t
+    value : int
          Value of the parameter
 
     """
@@ -62,7 +62,7 @@ class FloatParam:
 
     Parameters
     ----------
-    name : std::string
+    name : str
          Name of the parameter
 
     value : float
@@ -112,10 +112,10 @@ class CustomParam:
 
     Parameters
     ----------
-    name : std::string
+    name : str
          Name of the parameter
 
-    value : std::string
+    value : str
          Value of the parameter
 
     """
@@ -254,7 +254,7 @@ class ParamServerResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -457,12 +457,12 @@ class ParamServer(AsyncBase):
 
         Parameters
         ----------
-        name : std::string
+        name : str
              Name of the parameter
 
         Returns
         -------
-        value : int32_t
+        value : int
              Value of the requested parameter
 
         Raises
@@ -497,10 +497,10 @@ class ParamServer(AsyncBase):
 
         Parameters
         ----------
-        name : std::string
+        name : str
              Name of the parameter to provide
 
-        value : int32_t
+        value : int
              Value the parameter should be set to
 
         Raises
@@ -527,7 +527,7 @@ class ParamServer(AsyncBase):
 
         Parameters
         ----------
-        name : std::string
+        name : str
              Name of the parameter
 
         Returns
@@ -567,7 +567,7 @@ class ParamServer(AsyncBase):
 
         Parameters
         ----------
-        name : std::string
+        name : str
              Name of the parameter to provide
 
         value : float
@@ -597,12 +597,12 @@ class ParamServer(AsyncBase):
 
         Parameters
         ----------
-        name : std::string
+        name : str
              Name of the parameter
 
         Returns
         -------
-        value : std::string
+        value : str
              Value of the requested parameter
 
         Raises
@@ -637,10 +637,10 @@ class ParamServer(AsyncBase):
 
         Parameters
         ----------
-        name : std::string
+        name : str
              Name of the parameter to provide
 
-        value : std::string
+        value : str
              Value the parameter should be set to
 
         Raises

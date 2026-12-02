@@ -151,7 +151,7 @@ class Receive:
 
     Parameters
     ----------
-    data : std::string
+    data : str
          Received data.
 
     device : Device
@@ -204,7 +204,7 @@ class ShellResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -365,7 +365,7 @@ class Shell(AsyncBase):
 
         Parameters
         ----------
-        command : std::string
+        command : str
              The command line to send
 
         device : Device
