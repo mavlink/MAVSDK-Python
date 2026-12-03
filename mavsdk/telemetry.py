@@ -489,10 +489,10 @@ class Position:
 
     Parameters
     ----------
-    latitude_deg : double
+    latitude_deg : float
          Latitude in degrees (range: -90 to +90)
 
-    longitude_deg : double
+    longitude_deg : float
          Longitude in degrees (range: -180 to +180)
 
     absolute_altitude_m : float
@@ -568,7 +568,7 @@ class Heading:
 
     Parameters
     ----------
-    heading_deg : double
+    heading_deg : float
          Heading in degrees (range: 0 to +360)
 
     """
@@ -629,7 +629,7 @@ class Quaternion:
     z : float
          Quaternion entry 3, also denoted as d
 
-    timestamp_us : uint64_t
+    timestamp_us : int
          Timestamp in microseconds
 
     """
@@ -706,13 +706,13 @@ class HomePosition:
 
     Parameters
     ----------
-    timestamp_us : uint64_t
+    timestamp_us : int
          Timestamp (UNIX Epoch or since system boot) in microseconds
 
-    latitude_deg : double
+    latitude_deg : float
          Latitude in degrees (range: -90 to +90)
 
-    longitude_deg : double
+    longitude_deg : float
          Longitude in degrees (range: -180 to +180)
 
     absolute_altitude_m : float
@@ -883,7 +883,7 @@ class EulerAngle:
     yaw_deg : float
          Yaw angle in degrees, positive is clock-wise seen from above
 
-    timestamp_us : uint64_t
+    timestamp_us : int
          Timestamp in microseconds
 
     """
@@ -1019,7 +1019,7 @@ class GpsInfo:
 
     Parameters
     ----------
-    num_satellites : int32_t
+    num_satellites : int
          Number of visible satellites in use
 
     fix_type : FixType
@@ -1079,13 +1079,13 @@ class RawGps:
 
     Parameters
     ----------
-    timestamp_us : uint64_t
+    timestamp_us : int
          Timestamp in microseconds (UNIX Epoch time or time since system boot, to be inferred)
 
-    latitude_deg : double
+    latitude_deg : float
          Latitude in degrees (WGS84, EGM96 ellipsoid)
 
-    longitude_deg : double
+    longitude_deg : float
          Longitude in degrees (WGS84, EGM96 ellipsoid)
 
     absolute_altitude_m : float
@@ -1266,7 +1266,7 @@ class Battery:
 
     Parameters
     ----------
-    id : uint32_t
+    id : int
          Battery ID, for systems with multiple batteries
 
     temperature_degc : float
@@ -1584,7 +1584,7 @@ class StatusText:
     type : StatusTextType
          Message type
 
-    text : std::string
+    text : str
          MAVLink status message
 
     """
@@ -1631,7 +1631,7 @@ class ActuatorControlTarget:
 
     Parameters
     ----------
-    group : int32_t
+    group : int
          An actuator control group is e.g. 'attitude' for the core flight controls, or 'gimbal' for a payload.
 
     controls : [float]
@@ -1686,7 +1686,7 @@ class ActuatorOutputStatus:
 
     Parameters
     ----------
-    active : uint32_t
+    active : int
          Active outputs
 
     actuator : [float]
@@ -1916,7 +1916,7 @@ class Odometry:
 
     Parameters
     ----------
-    time_usec : uint64_t
+    time_usec : int
          Timestamp (0 to use Backend timestamp).
 
     frame_id : MavFrame
@@ -2178,7 +2178,7 @@ class ScaledPressure:
 
     Parameters
     ----------
-    timestamp_us : uint64_t
+    timestamp_us : int
          Timestamp (time since system boot)
 
     absolute_pressure_hpa : float
@@ -2469,16 +2469,16 @@ class GroundTruth:
 
     Parameters
     ----------
-    latitude_deg : double
+    latitude_deg : float
          Latitude in degrees (range: -90 to +90)
 
-    longitude_deg : double
+    longitude_deg : float
          Longitude in degrees (range: -180 to 180)
 
     absolute_altitude_m : float
          Altitude AMSL (above mean sea level) in metres
 
-    timestamp_us : uint64_t
+    timestamp_us : int
          Timestamp in microseconds (since system boot)
 
     """
@@ -2865,7 +2865,7 @@ class Imu:
     temperature_degc : float
          Temperature
 
-    timestamp_us : uint64_t
+    timestamp_us : int
          Timestamp in microseconds
 
     """
@@ -2946,10 +2946,10 @@ class GpsGlobalOrigin:
 
     Parameters
     ----------
-    latitude_deg : double
+    latitude_deg : float
          Latitude of the origin
 
-    longitude_deg : double
+    longitude_deg : float
          Longitude of the origin
 
     altitude_m : float
@@ -3032,7 +3032,7 @@ class Altitude:
     bottom_clearance_m : float
          This is not the altitude, but the clear space below the system according to the fused clearance estimate in meters.
 
-    timestamp_us : uint64_t
+    timestamp_us : int
          Timestamp in microseconds (since system boot)
 
     """
@@ -3273,7 +3273,7 @@ class TelemetryResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -4020,7 +4020,7 @@ class Telemetry(AsyncBase):
 
         Yields
         -------
-        time_us : uint64_t
+        time_us : int
              The next 'unix epoch time' status
 
 
@@ -4146,7 +4146,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4170,7 +4170,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4194,7 +4194,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4218,7 +4218,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4242,7 +4242,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4266,7 +4266,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4290,7 +4290,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4315,7 +4315,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4339,7 +4339,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4363,7 +4363,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4387,7 +4387,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4411,7 +4411,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4435,7 +4435,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4459,7 +4459,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4483,7 +4483,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4507,7 +4507,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4531,7 +4531,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4555,7 +4555,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4579,7 +4579,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4603,7 +4603,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4627,7 +4627,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4651,7 +4651,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4675,7 +4675,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4699,7 +4699,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises
@@ -4723,7 +4723,7 @@ class Telemetry(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises

@@ -106,13 +106,13 @@ class Information:
 
     Parameters
     ----------
-    vendor_name : std::string
+    vendor_name : str
          Name of the camera vendor
 
-    model_name : std::string
+    model_name : str
          Name of the camera model
 
-    firmware_version : std::string
+    firmware_version : str
          Camera firmware version in major[.minor[.patch[.dev]]] format
 
     focal_length_mm : float
@@ -124,19 +124,19 @@ class Information:
     vertical_sensor_size_mm : float
          Vertical sensor size
 
-    horizontal_resolution_px : uint32_t
+    horizontal_resolution_px : int
          Horizontal image resolution in pixels
 
-    vertical_resolution_px : uint32_t
+    vertical_resolution_px : int
          Vertical image resolution in pixels
 
-    lens_id : uint32_t
+    lens_id : int
          Lens ID
 
-    definition_file_version : uint32_t
+    definition_file_version : int
          Camera definition file version (iteration)
 
-    definition_file_uri : std::string
+    definition_file_uri : str
          Camera definition URI (http or mavlink ftp)
 
     image_in_video_mode_supported : bool
@@ -299,7 +299,7 @@ class VideoStreaming:
     has_rtsp_server : bool
          True if the capture was successful
 
-    rtsp_uri : std::string
+    rtsp_uri : str
          RTSP URI (e.g. rtsp://192.168.1.42:8554/live)
 
     """
@@ -353,10 +353,10 @@ class Position:
 
     Parameters
     ----------
-    latitude_deg : double
+    latitude_deg : float
          Latitude in degrees (range: -90 to +90)
 
-    longitude_deg : double
+    longitude_deg : float
          Longitude in degrees (range: -180 to +180)
 
     absolute_altitude_m : float
@@ -519,16 +519,16 @@ class CaptureInfo:
     attitude_quaternion : Quaternion
          Attitude of the camera when the picture was taken (quaternion)
 
-    time_utc_us : uint64_t
+    time_utc_us : int
          Timestamp in UTC (since UNIX epoch) in microseconds
 
     is_success : bool
          True if the capture was successful
 
-    index : int32_t
+    index : int
          Index from TakePhotoResponse
 
-    file_url : std::string
+    file_url : str
          Download URL of this image
 
     """
@@ -613,7 +613,7 @@ class CameraServerResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -773,7 +773,7 @@ class StorageInformation:
     storage_status : StorageStatus
          Storage status
 
-    storage_id : uint32_t
+    storage_id : int
          Storage ID starting at 1
 
     storage_type : StorageType
@@ -1043,7 +1043,7 @@ class CaptureStatus:
     video_status : VideoStatus
          Current status of video capturing
 
-    image_count : int32_t
+    image_count : int
          Total number of images captured ('forever', or until reset using MAV_CMD_STORAGE_FORMAT)
 
     """
@@ -1482,7 +1482,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        index : int32_t
+        index : int
 
 
         """
@@ -1535,7 +1535,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        stream_id : int32_t
+        stream_id : int
              video stream id
 
 
@@ -1584,7 +1584,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        stream_id : int32_t
+        stream_id : int
              video stream id
 
 
@@ -1631,7 +1631,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        stream_id : int32_t
+        stream_id : int
              video stream id
 
 
@@ -1684,7 +1684,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        stream_id : int32_t
+        stream_id : int
              video stream id
 
 
@@ -1781,7 +1781,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        storage_id : int32_t
+        storage_id : int
 
 
         """
@@ -1841,7 +1841,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        reserved : int32_t
+        reserved : int
              reserved, just make protoc-gen-mavsdk working
 
 
@@ -1898,7 +1898,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        storage_id : int32_t
+        storage_id : int
              the storage id to format
 
 
@@ -1947,7 +1947,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        reserved : int32_t
+        reserved : int
              reserved, just make protoc-gen-mavsdk working
 
 
@@ -1996,7 +1996,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        reserved : int32_t
+        reserved : int
              reserved, just make protoc-gen-mavsdk working
 
 
@@ -2045,7 +2045,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        reserved : int32_t
+        reserved : int
              reserved, just make protoc-gen-mavsdk working
 
 
@@ -2094,7 +2094,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        reserved : int32_t
+        reserved : int
              reserved, just make protoc-gen-mavsdk working
 
 
@@ -2188,7 +2188,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        reserved : int32_t
+        reserved : int
              reserved, just make protoc-gen-mavsdk working
 
 
@@ -2237,7 +2237,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        reserved : int32_t
+        reserved : int
              reserved, just make protoc-gen-mavsdk working
 
 
@@ -2286,7 +2286,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        reserved : int32_t
+        reserved : int
              reserved, just make protoc-gen-mavsdk working
 
 
@@ -2335,7 +2335,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        reserved : int32_t
+        reserved : int
              reserved, just make protoc-gen-mavsdk working
 
 
@@ -2384,7 +2384,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        reserved : int32_t
+        reserved : int
              reserved, just make protoc-gen-mavsdk working
 
 
@@ -2529,7 +2529,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        reserved : int32_t
+        reserved : int
              reserved, just make protoc-gen-mavsdk working
 
 
@@ -2576,7 +2576,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        reserved : int32_t
+        reserved : int
              reserved, just make protoc-gen-mavsdk working
 
 
@@ -2627,7 +2627,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        reserved : int32_t
+        reserved : int
              reserved, just make protoc-gen-mavsdk working
 
 
@@ -2754,7 +2754,7 @@ class CameraServer(AsyncBase):
 
         Yields
         -------
-        dummy : int32_t
+        dummy : int
              Unused
 
 

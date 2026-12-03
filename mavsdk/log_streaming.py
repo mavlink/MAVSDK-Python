@@ -12,7 +12,7 @@ class LogStreamingRaw:
 
     Parameters
     ----------
-    data_base64 : std::string
+    data_base64 : str
          Ulog file stream data encoded as base64
 
     """
@@ -57,7 +57,7 @@ class LogStreamingResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """

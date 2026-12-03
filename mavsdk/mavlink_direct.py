@@ -12,22 +12,22 @@ class MavlinkMessage:
 
     Parameters
     ----------
-    message_name : std::string
+    message_name : str
          MAVLink message name (e.g., "HEARTBEAT", "GLOBAL_POSITION_INT")
 
-    system_id : uint32_t
+    system_id : int
          System ID of the sender (for received messages)
 
-    component_id : uint32_t
+    component_id : int
          Component ID of the sender (for received messages)
 
-    target_system_id : uint32_t
+    target_system_id : int
          Target system ID (for sending, 0 for broadcast)
 
-    target_component_id : uint32_t
+    target_component_id : int
          Target component ID (for sending, 0 for broadcast)
 
-    fields_json : std::string
+    fields_json : str
          All message fields as single JSON object
 
     """
@@ -118,7 +118,7 @@ class MavlinkDirectResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -328,7 +328,7 @@ class MavlinkDirect(AsyncBase):
 
         Parameters
         ----------
-        message_name : std::string
+        message_name : str
              MAVLink message name to filter for (e.g., "HEARTBEAT"), empty string = all messages
 
         Yields
@@ -358,7 +358,7 @@ class MavlinkDirect(AsyncBase):
 
         Parameters
         ----------
-        xml_content : std::string
+        xml_content : str
              The custom MAVLink XML definition content
 
         Raises

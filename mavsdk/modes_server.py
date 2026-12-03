@@ -71,10 +71,10 @@ class Mode:
 
     Parameters
     ----------
-    name : std::string
+    name : str
          Name of the mode, for a standard mode one of the standard names, e.g. "Position" or "Mission"
 
-    custom_mode : uint32_t
+    custom_mode : int
          Autopilot specific custom mode, needs to be unique
 
     is_standard : bool
@@ -177,7 +177,7 @@ class ModesServerResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -431,7 +431,7 @@ class ModesServer(AsyncBase):
 
         Parameters
         ----------
-        name : std::string
+        name : str
              Name of the mode, one of the available modes
 
         Raises

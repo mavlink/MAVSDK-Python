@@ -47,10 +47,10 @@ class Point:
 
     Parameters
     ----------
-    latitude_deg : double
+    latitude_deg : float
          Latitude in degrees (range: -90 to +90)
 
-    longitude_deg : double
+    longitude_deg : float
          Longitude in degrees (range: -180 to +180)
 
     """
@@ -301,7 +301,7 @@ class GeofenceResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """

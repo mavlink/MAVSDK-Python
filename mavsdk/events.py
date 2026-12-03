@@ -95,22 +95,22 @@ class Event:
 
     Parameters
     ----------
-    compid : uint32_t
+    compid : int
          The source component ID of the event
 
-    message : std::string
+    message : str
          Short, single-line message
 
-    description : std::string
+    description : str
          Detailed description (optional, might be multiple lines)
 
     log_level : LogLevel
          Log level of message
 
-    event_namespace : std::string
+    event_namespace : str
          Namespace, e.g. "px4"
 
-    event_name : std::string
+    event_name : str
          Event name (unique within the namespace)
 
     """
@@ -192,16 +192,16 @@ class HealthAndArmingCheckProblem:
 
     Parameters
     ----------
-    message : std::string
+    message : str
          Short, single-line message
 
-    description : std::string
+    description : str
          Detailed description (optional, might be multiple lines)
 
     log_level : LogLevel
          Log level of message
 
-    health_component : std::string
+    health_component : str
          Associated health component, e.g. "gps"
 
     """
@@ -269,7 +269,7 @@ class HealthAndArmingCheckMode:
 
     Parameters
     ----------
-    mode_name : std::string
+    mode_name : str
          Mode name, e.g. "Position"
 
     can_arm_or_run : bool
@@ -346,10 +346,10 @@ class HealthComponentReport:
 
     Parameters
     ----------
-    name : std::string
+    name : str
          Unique component name, e.g. "gps"
 
-    label : std::string
+    label : str
          Human readable label of the component, e.g. "GPS" or "Accelerometer"
 
     is_present : bool
@@ -525,7 +525,7 @@ class EventsResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """

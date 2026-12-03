@@ -226,13 +226,13 @@ class AdsbVehicle:
 
     Parameters
     ----------
-    icao_address : uint32_t
+    icao_address : int
          ICAO (International Civil Aviation Organization) unique worldwide identifier
 
-    latitude_deg : double
+    latitude_deg : float
          Latitude in degrees (range: -90 to +90)
 
-    longitude_deg : double
+    longitude_deg : float
          Longitude in degrees (range: -180 to +180).
 
     altitude_type : AdsbAltitudeType
@@ -250,16 +250,16 @@ class AdsbVehicle:
     vertical_velocity_m_s : float
          The vertical velocity in metres/second. Positive is up.
 
-    callsign : std::string
+    callsign : str
          The callsign
 
     emitter_type : AdsbEmitterType
          ADSB emitter type.
 
-    squawk : uint32_t
+    squawk : int
          Squawk code.
 
-    tslc_s : uint32_t
+    tslc_s : int
          Time Since Last Communication in seconds.
 
     """
@@ -392,7 +392,7 @@ class TransponderResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -576,7 +576,7 @@ class Transponder(AsyncBase):
 
         Parameters
         ----------
-        rate_hz : double
+        rate_hz : float
              The requested rate (in Hertz)
 
         Raises

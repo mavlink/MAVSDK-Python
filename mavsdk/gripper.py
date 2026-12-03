@@ -53,7 +53,7 @@ class GripperResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -209,7 +209,7 @@ class Gripper(AsyncBase):
 
         Parameters
         ----------
-        instance : uint32_t
+        instance : int
 
         Raises
         ------
@@ -232,7 +232,7 @@ class Gripper(AsyncBase):
 
         Parameters
         ----------
-        instance : uint32_t
+        instance : int
 
         Raises
         ------

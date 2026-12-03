@@ -354,10 +354,10 @@ class PositionGlobalYaw:
 
     Parameters
     ----------
-    lat_deg : double
+    lat_deg : float
          Latitude (in degrees)
 
-    lon_deg : double
+    lon_deg : float
          Longitude (in degrees)
 
     alt_m : float
@@ -709,7 +709,7 @@ class OffboardResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """

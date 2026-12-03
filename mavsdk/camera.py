@@ -90,10 +90,10 @@ class Option:
 
     Parameters
     ----------
-    option_id : std::string
+    option_id : str
          Name of the option (machine readable)
 
-    option_description : std::string
+    option_description : str
          Description of the option (human readable)
 
     """
@@ -145,10 +145,10 @@ class Setting:
 
     Parameters
     ----------
-    setting_id : std::string
+    setting_id : str
          Name of a setting (machine readable)
 
-    setting_description : std::string
+    setting_description : str
          Description of the setting (human readable). This field is meant to be read from the drone, ignore it when setting.
 
     option : Option
@@ -222,13 +222,13 @@ class SettingOptions:
 
     Parameters
     ----------
-    component_id : int32_t
+    component_id : int
          Component ID
 
-    setting_id : std::string
+    setting_id : str
          Name of the setting (machine readable)
 
-    setting_description : std::string
+    setting_description : str
          Description of the setting (human readable)
 
     options : [Option]
@@ -319,19 +319,19 @@ class VideoStreamSettings:
     frame_rate_hz : float
          Frames per second
 
-    horizontal_resolution_pix : uint32_t
+    horizontal_resolution_pix : int
          Horizontal resolution (in pixels)
 
-    vertical_resolution_pix : uint32_t
+    vertical_resolution_pix : int
          Vertical resolution (in pixels)
 
-    bit_rate_b_s : uint32_t
+    bit_rate_b_s : int
          Bit rate (in bits per second)
 
-    rotation_deg : uint32_t
+    rotation_deg : int
          Video image rotation (clockwise, 0-359 degrees)
 
-    uri : std::string
+    uri : str
          Video stream URI
 
     horizontal_fov_deg : float
@@ -434,7 +434,7 @@ class VideoStreamInfo:
 
     Parameters
     ----------
-    stream_id : int32_t
+    stream_id : int
          Stream ID
 
     settings : VideoStreamSettings
@@ -606,7 +606,7 @@ class ModeUpdate:
 
     Parameters
     ----------
-    component_id : int32_t
+    component_id : int
          Component ID
 
     mode : Mode
@@ -660,7 +660,7 @@ class VideoStreamUpdate:
 
     Parameters
     ----------
-    component_id : int32_t
+    component_id : int
          Component ID
 
     video_stream_info : VideoStreamInfo
@@ -718,7 +718,7 @@ class Storage:
 
     Parameters
     ----------
-    component_id : int32_t
+    component_id : int
          Component ID
 
     video_on : bool
@@ -739,13 +739,13 @@ class Storage:
     recording_time_s : float
          Elapsed time since starting the video recording (in seconds)
 
-    media_folder_name : std::string
+    media_folder_name : str
          Current folder name where media are saved
 
     storage_status : StorageStatus
          Storage status
 
-    storage_id : uint32_t
+    storage_id : int
          Storage ID starting at 1
 
     storage_type : StorageType
@@ -987,7 +987,7 @@ class StorageUpdate:
 
     Parameters
     ----------
-    component_id : int32_t
+    component_id : int
          Component ID
 
     storage : Storage
@@ -1042,7 +1042,7 @@ class CurrentSettingsUpdate:
 
     Parameters
     ----------
-    component_id : int32_t
+    component_id : int
          Component ID
 
     current_settings : [Setting]
@@ -1109,7 +1109,7 @@ class PossibleSettingOptionsUpdate:
 
     Parameters
     ----------
-    component_id : int32_t
+    component_id : int
          Component ID
 
     setting_options : [SettingOptions]
@@ -1179,7 +1179,7 @@ class CameraResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -1353,10 +1353,10 @@ class Position:
 
     Parameters
     ----------
-    latitude_deg : double
+    latitude_deg : float
          Latitude in degrees (range: -90 to +90)
 
-    longitude_deg : double
+    longitude_deg : float
          Longitude in degrees (range: -180 to +180)
 
     absolute_altitude_m : float
@@ -1584,7 +1584,7 @@ class CaptureInfo:
 
     Parameters
     ----------
-    component_id : int32_t
+    component_id : int
          Component ID
 
     position : Position
@@ -1596,16 +1596,16 @@ class CaptureInfo:
     attitude_euler_angle : EulerAngle
          Attitude of the camera when the picture was taken (euler angle)
 
-    time_utc_us : uint64_t
+    time_utc_us : int
          Timestamp in UTC (since UNIX epoch) in microseconds
 
     is_success : bool
          True if the capture was successful
 
-    index : int32_t
+    index : int
          Zero-based index of this image since vehicle was armed
 
-    file_url : std::string
+    file_url : str
          Download URL of this image
 
     """
@@ -1707,13 +1707,13 @@ class Information:
 
     Parameters
     ----------
-    component_id : int32_t
+    component_id : int
          Component ID
 
-    vendor_name : std::string
+    vendor_name : str
          Name of the camera vendor
 
-    model_name : std::string
+    model_name : str
          Name of the camera model
 
     focal_length_mm : float
@@ -1725,10 +1725,10 @@ class Information:
     vertical_sensor_size_mm : float
          Vertical sensor size
 
-    horizontal_resolution_px : uint32_t
+    horizontal_resolution_px : int
          Horizontal image resolution in pixels
 
-    vertical_resolution_px : uint32_t
+    vertical_resolution_px : int
          Vertical image resolution in pixels
 
     """
@@ -1921,7 +1921,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Raises
@@ -1945,7 +1945,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         interval_s : float
@@ -1975,7 +1975,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Raises
@@ -1999,7 +1999,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Raises
@@ -2023,7 +2023,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Raises
@@ -2047,10 +2047,10 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
-        stream_id : int32_t
+        stream_id : int
              video stream id
 
         Raises
@@ -2077,10 +2077,10 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
-        stream_id : int32_t
+        stream_id : int
              video stream id
 
         Raises
@@ -2105,7 +2105,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         mode : Mode
@@ -2139,7 +2139,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         photos_range : PhotosRange
@@ -2222,7 +2222,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Returns
@@ -2276,7 +2276,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Returns
@@ -2351,7 +2351,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Returns
@@ -2405,7 +2405,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Returns
@@ -2461,7 +2461,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Returns
@@ -2498,7 +2498,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         setting : Setting
@@ -2530,7 +2530,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID (0/all not available)
 
         setting : Setting
@@ -2570,10 +2570,10 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
-        storage_id : int32_t
+        storage_id : int
             Storage identify to be format
 
         Raises
@@ -2600,7 +2600,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Raises
@@ -2624,7 +2624,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Raises
@@ -2648,7 +2648,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Raises
@@ -2672,7 +2672,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Raises
@@ -2696,7 +2696,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         range : float
@@ -2724,7 +2724,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         point_x : float
@@ -2764,7 +2764,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         top_left_x : float
@@ -2812,7 +2812,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Raises
@@ -2836,7 +2836,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Raises
@@ -2860,7 +2860,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Raises
@@ -2884,7 +2884,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Raises
@@ -2908,7 +2908,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Raises
@@ -2932,7 +2932,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Raises
@@ -2956,7 +2956,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         range : float
@@ -2987,7 +2987,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         distance_m : float
@@ -3015,7 +3015,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Raises
@@ -3039,7 +3039,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Raises
@@ -3063,7 +3063,7 @@ class Camera(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              Component ID
 
         Raises

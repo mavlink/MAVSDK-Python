@@ -12,16 +12,16 @@ class FlightInfo:
 
     Parameters
     ----------
-    time_boot_ms : uint32_t
+    time_boot_ms : int
          Time since system boot
 
-    flight_uid : uint64_t
+    flight_uid : int
          Flight counter. Starts from zero, is incremented at every disarm and is never reset (even after reboot)
 
-    duration_since_arming_ms : uint32_t
+    duration_since_arming_ms : int
          Duration since arming in milliseconds
 
-    duration_since_takeoff_ms : uint32_t
+    duration_since_takeoff_ms : int
          Duration since takeoff in milliseconds
 
     """
@@ -100,10 +100,10 @@ class Identification:
 
     Parameters
     ----------
-    hardware_uid : std::string
+    hardware_uid : str
          UID of the hardware. This refers to uid2 of MAVLink. If the system does not support uid2 yet, this is all zeros.
 
-    legacy_uid : uint64_t
+    legacy_uid : int
          Legacy UID of the hardware, referred to as uid in MAVLink (formerly exposed during system discovery as UUID).
 
     """
@@ -157,16 +157,16 @@ class Product:
 
     Parameters
     ----------
-    vendor_id : int32_t
+    vendor_id : int
          ID of the board vendor
 
-    vendor_name : std::string
+    vendor_name : str
          Name of the vendor
 
-    product_id : int32_t
+    product_id : int
          ID of the product
 
-    product_name : std::string
+    product_name : str
          Name of the product
 
     """
@@ -234,37 +234,37 @@ class Version:
 
     Parameters
     ----------
-    flight_sw_major : int32_t
+    flight_sw_major : int
          Flight software major version
 
-    flight_sw_minor : int32_t
+    flight_sw_minor : int
          Flight software minor version
 
-    flight_sw_patch : int32_t
+    flight_sw_patch : int
          Flight software patch version
 
-    flight_sw_vendor_major : int32_t
+    flight_sw_vendor_major : int
          Flight software vendor major version
 
-    flight_sw_vendor_minor : int32_t
+    flight_sw_vendor_minor : int
          Flight software vendor minor version
 
-    flight_sw_vendor_patch : int32_t
+    flight_sw_vendor_patch : int
          Flight software vendor patch version
 
-    os_sw_major : int32_t
+    os_sw_major : int
          Operating system software major version
 
-    os_sw_minor : int32_t
+    os_sw_minor : int
          Operating system software minor version
 
-    os_sw_patch : int32_t
+    os_sw_patch : int
          Operating system software patch version
 
-    flight_sw_git_hash : std::string
+    flight_sw_git_hash : str
          Flight software git hash
 
-    os_sw_git_hash : std::string
+    os_sw_git_hash : str
          Operating system software git hash
 
     flight_sw_version_type : FlightSoftwareVersionType
@@ -470,7 +470,7 @@ class InfoResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -680,7 +680,7 @@ class Info(AsyncBase):
 
         Returns
         -------
-        speed_factor : double
+        speed_factor : float
              Speed factor of simulation
 
         Raises

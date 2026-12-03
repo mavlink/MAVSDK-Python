@@ -54,13 +54,13 @@ class Entry:
 
     Parameters
     ----------
-    id : uint32_t
+    id : int
          ID of the log file, to specify a file to be downloaded
 
-    date : std::string
+    date : str
          Date of the log file in UTC in ISO 8601 format "yyyy-mm-ddThh:mm:ssZ"
 
-    size_bytes : uint32_t
+    size_bytes : int
          Size of file in bytes
 
     """
@@ -121,7 +121,7 @@ class LogFilesResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -322,7 +322,7 @@ class LogFiles(AsyncBase):
         entry : Entry
              Entry of the log file to download.
 
-        path : std::string
+        path : str
              Path of where to download log file to.
 
         Yields

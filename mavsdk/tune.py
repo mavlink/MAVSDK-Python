@@ -202,7 +202,7 @@ class TuneDescription:
     song_elements : [SongElement]
          The list of song elements (notes, pauses, ...) to be played
 
-    tempo : int32_t
+    tempo : int
          The tempo of the song (range: 32 - 255)
 
     """
@@ -262,7 +262,7 @@ class TuneResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
