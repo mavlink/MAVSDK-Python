@@ -1140,6 +1140,58 @@ class MissionRaw(AsyncBase):
         finally:
             mission_changed_stream.cancel()
 
+    async def geofence_changed(self):
+        """
+        Subscribes to geofence changed.
+
+        This notification can be used to be informed if the geofence has
+        been uploaded or changed by a ground station or companion computer.
+
+        @param callback Callback to notify about change.
+
+        Yields
+        -------
+        geofence_changed : bool
+             Geofence has changed
+
+
+        """
+
+        request = mission_raw_pb2.SubscribeGeofenceChangedRequest()
+        geofence_changed_stream = self._stub.SubscribeGeofenceChanged(request)
+
+        try:
+            async for response in geofence_changed_stream:
+                yield response.geofence_changed
+        finally:
+            geofence_changed_stream.cancel()
+
+    async def rally_points_changed(self):
+        """
+        Subscribes to rally points changed.
+
+        This notification can be used to be informed if the rally points have
+        been uploaded or changed by a ground station or companion computer.
+
+        @param callback Callback to notify about change.
+
+        Yields
+        -------
+        rally_points_changed : bool
+             Rally points have changed
+
+
+        """
+
+        request = mission_raw_pb2.SubscribeRallyPointsChangedRequest()
+        rally_points_changed_stream = self._stub.SubscribeRallyPointsChanged(request)
+
+        try:
+            async for response in rally_points_changed_stream:
+                yield response.rally_points_changed
+        finally:
+            rally_points_changed_stream.cancel()
+
     async def import_qgroundcontrol_mission(self, qgc_plan_path):
         """
         Import a QGroundControl missions in JSON .plan format, from a file.
@@ -1147,8 +1199,10 @@ class MissionRaw(AsyncBase):
         Supported:
         - Waypoints
         - Survey
-        Not supported:
         - Structure Scan
+        - Fixed-wing and VTOL landing patterns
+        Not supported:
+        - Corridor Scan
 
         Parameters
         ----------
@@ -1188,8 +1242,10 @@ class MissionRaw(AsyncBase):
         Supported:
         - Waypoints
         - Survey
-        Not supported:
         - Structure Scan
+        - Fixed-wing and VTOL landing patterns
+        Not supported:
+        - Corridor Scan
 
         Parameters
         ----------
