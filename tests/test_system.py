@@ -1,10 +1,14 @@
 import asyncio
+import importlib
+import inspect
 import subprocess
+from pathlib import Path
 from unittest import mock
 
 import pytest
 
 from mavsdk import system
+from mavsdk._base import AsyncBase
 
 
 @pytest.fixture
@@ -100,3 +104,47 @@ def test_connect_waits_while_server_is_running():
 
     assert process.poll.called
     assert drone._server_process is process
+
+
+def test_all_generated_plugins_are_exposed_on_system():
+    """Every generated plugin module in mavsdk/ must be initialized and exposed on System."""
+    pkg_dir = Path(system.__file__).resolve().parent
+    plugin_classes = {}
+    for path in sorted(pkg_dir.glob("*.py")):
+        name = path.stem
+        if (
+            name.startswith("_")
+            or name.endswith(("_pb2", "_pb2_grpc"))
+            or name in {"async_plugin_manager", "system"}
+        ):
+            continue
+        mod = importlib.import_module(f"mavsdk.{name}")
+        subclasses = [
+            obj
+            for _, obj in inspect.getmembers(mod, inspect.isclass)
+            if issubclass(obj, AsyncBase)
+            and obj is not AsyncBase
+            and obj.__module__ == mod.__name__
+        ]
+        assert len(subclasses) == 1, f"expected one AsyncBase subclass in mavsdk.{name}"
+        plugin_classes[name] = subclasses[0]
+
+    assert plugin_classes
+
+    drone = system.System(mavsdk_server_address="localhost", port=50051)
+    missing = [name for name in plugin_classes if not hasattr(system.System, name)]
+    assert missing == [], f"System is missing properties: {missing}"
+    for name in plugin_classes:
+        with pytest.raises(RuntimeError):
+            getattr(drone, name)
+
+    fake_manager = mock.MagicMock()
+    fake_manager.channel = mock.MagicMock()
+    with mock.patch.object(
+        system.AsyncPluginManager, "create", mock.AsyncMock(return_value=fake_manager)
+    ):
+        asyncio.run(drone._init_plugins("localhost", 50051))
+
+    for name, cls in plugin_classes.items():
+        instance = getattr(drone, name)
+        assert isinstance(instance, cls)

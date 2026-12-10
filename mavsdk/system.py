@@ -28,10 +28,13 @@ from . import log_files
 from . import log_streaming
 from . import manual_control
 from . import mavlink_direct
+from . import mavlink_direct_server
 from . import mission
 from . import mission_raw
 from . import mission_raw_server
 from . import mocap
+from . import modes
+from . import modes_server
 from . import offboard
 from . import param
 from . import param_server
@@ -264,12 +267,17 @@ class System:
         self._plugins["log_streaming"] = log_streaming.LogStreaming(plugin_manager)
         self._plugins["manual_control"] = manual_control.ManualControl(plugin_manager)
         self._plugins["mavlink_direct"] = mavlink_direct.MavlinkDirect(plugin_manager)
+        self._plugins["mavlink_direct_server"] = (
+            mavlink_direct_server.MavlinkDirectServer(plugin_manager)
+        )
         self._plugins["mission"] = mission.Mission(plugin_manager)
         self._plugins["mission_raw"] = mission_raw.MissionRaw(plugin_manager)
         self._plugins["mission_raw_server"] = mission_raw_server.MissionRawServer(
             plugin_manager
         )
         self._plugins["mocap"] = mocap.Mocap(plugin_manager)
+        self._plugins["modes"] = modes.Modes(plugin_manager)
+        self._plugins["modes_server"] = modes_server.ModesServer(plugin_manager)
         self._plugins["offboard"] = offboard.Offboard(plugin_manager)
         self._plugins["param"] = param.Param(plugin_manager)
         self._plugins["param_server"] = param_server.ParamServer(plugin_manager)
@@ -429,6 +437,12 @@ class System:
         return self._plugins["mavlink_direct"]
 
     @property
+    def mavlink_direct_server(self) -> mavlink_direct_server.MavlinkDirectServer:
+        if "mavlink_direct_server" not in self._plugins:
+            raise RuntimeError(self.error_uninitialized("MavlinkDirectServer"))
+        return self._plugins["mavlink_direct_server"]
+
+    @property
     def mission(self) -> mission.Mission:
         if "mission" not in self._plugins:
             raise RuntimeError(self.error_uninitialized("Mission"))
@@ -451,6 +465,18 @@ class System:
         if "mocap" not in self._plugins:
             raise RuntimeError(self.error_uninitialized("Mocap"))
         return self._plugins["mocap"]
+
+    @property
+    def modes(self) -> modes.Modes:
+        if "modes" not in self._plugins:
+            raise RuntimeError(self.error_uninitialized("Modes"))
+        return self._plugins["modes"]
+
+    @property
+    def modes_server(self) -> modes_server.ModesServer:
+        if "modes_server" not in self._plugins:
+            raise RuntimeError(self.error_uninitialized("ModesServer"))
+        return self._plugins["modes_server"]
 
     @property
     def offboard(self) -> offboard.Offboard:
