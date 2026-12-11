@@ -297,6 +297,9 @@ class FtpResult:
         DIRECTORY_NOT_EMPTY
              Directory is not empty
 
+        CANCELLED
+             Transfer was cancelled
+
         """
 
         UNKNOWN = 0
@@ -313,6 +316,7 @@ class FtpResult:
         PROTOCOL_ERROR = 11
         NO_SYSTEM = 12
         DIRECTORY_NOT_EMPTY = 13
+        CANCELLED = 14
 
         def translate_to_rpc(self):
             if self == FtpResult.Result.UNKNOWN:
@@ -343,6 +347,8 @@ class FtpResult:
                 return ftp_pb2.FtpResult.RESULT_NO_SYSTEM
             if self == FtpResult.Result.DIRECTORY_NOT_EMPTY:
                 return ftp_pb2.FtpResult.RESULT_DIRECTORY_NOT_EMPTY
+            if self == FtpResult.Result.CANCELLED:
+                return ftp_pb2.FtpResult.RESULT_CANCELLED
 
         @staticmethod
         def translate_from_rpc(rpc_enum_value):
@@ -375,6 +381,8 @@ class FtpResult:
                 return FtpResult.Result.NO_SYSTEM
             if rpc_enum_value == ftp_pb2.FtpResult.RESULT_DIRECTORY_NOT_EMPTY:
                 return FtpResult.Result.DIRECTORY_NOT_EMPTY
+            if rpc_enum_value == ftp_pb2.FtpResult.RESULT_CANCELLED:
+                return FtpResult.Result.CANCELLED
 
         def __str__(self):
             return self.name
@@ -503,6 +511,29 @@ class Ftp(AsyncBase):
         finally:
             download_stream.cancel()
 
+    async def cancel_download(self):
+        """
+        Cancels the downloads started with this plugin: the one in progress and the queued ones.
+
+        Returns Success, also if there is nothing to cancel. The callback of each
+        cancelled download is called once with Cancelled: a queued one right away,
+        the one in progress once the vehicle has closed the file or stopped
+        answering. The partially downloaded local file is deleted.
+
+        Raises
+        ------
+        FtpError
+            If the request fails. The error contains the reason for the failure.
+        """
+
+        request = ftp_pb2.CancelDownloadRequest()
+        response = await self._stub.CancelDownload(request)
+
+        result = self._extract_result(response)
+
+        if result.result != FtpResult.Result.SUCCESS:
+            raise FtpError(result, "cancel_download()")
+
     async def upload(self, local_file_path, remote_dir):
         """
         Uploads local file to remote directory.
@@ -549,6 +580,29 @@ class Ftp(AsyncBase):
                 yield ProgressData.translate_from_rpc(response.progress_data)
         finally:
             upload_stream.cancel()
+
+    async def cancel_upload(self):
+        """
+        Cancels the uploads started with this plugin: the one in progress and the queued ones.
+
+        Returns Success, also if there is nothing to cancel. The callback of each
+        cancelled upload is called once with Cancelled: a queued one right away,
+        the one in progress once the vehicle has closed the file or stopped
+        answering. The partially written file stays on the vehicle.
+
+        Raises
+        ------
+        FtpError
+            If the request fails. The error contains the reason for the failure.
+        """
+
+        request = ftp_pb2.CancelUploadRequest()
+        response = await self._stub.CancelUpload(request)
+
+        result = self._extract_result(response)
+
+        if result.result != FtpResult.Result.SUCCESS:
+            raise FtpError(result, "cancel_upload()")
 
     async def list_directory(self, remote_dir):
         """
