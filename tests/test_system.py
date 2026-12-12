@@ -1,7 +1,9 @@
 import asyncio
 import importlib
 import inspect
+import os
 import subprocess
+import sys
 from pathlib import Path
 from unittest import mock
 
@@ -148,3 +150,95 @@ def test_all_generated_plugins_are_exposed_on_system():
     for name, cls in plugin_classes.items():
         instance = getattr(drone, name)
         assert isinstance(instance, cls)
+
+
+def test_logging_thread_is_daemon():
+    thread = system._LoggingThread(pipe=None, logger=mock.MagicMock())
+    assert thread.daemon is True
+
+
+def test_stop_mavsdk_server_reaps_subprocess():
+    proc = subprocess.Popen(
+        [sys.executable, "-c", "import time; time.sleep(30)"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+    )
+    try:
+        drone = system.System()
+        drone._server_process = proc
+        drone._mavsdk_server_address = "localhost"
+
+        drone._stop_mavsdk_server()
+
+        assert proc.returncode is not None
+        assert drone._server_process is None
+        assert drone._mavsdk_server_address is None
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+            proc.wait()
+        if proc.stdout is not None and not proc.stdout.closed:
+            proc.stdout.close()
+
+
+def test_process_exit_does_not_hang_with_module_level_system():
+    script = """
+import contextlib
+import importlib.resources
+import subprocess
+import sys
+from mavsdk.system import System
+
+real_popen = subprocess.Popen
+
+def fake_popen(args, **kwargs):
+    p = real_popen([sys.executable, "-c", "import time; time.sleep(30)"], **kwargs)
+    print(f"CHILD_PID={p.pid}", flush=True)
+    return p
+
+@contextlib.contextmanager
+def fake_path(*_args, **_kwargs):
+    yield sys.executable
+
+importlib.resources.path = fake_path
+subprocess.Popen = fake_popen
+
+drone = System()
+drone._server_process = System._start_mavsdk_server(None, 50051, 245, 190)
+"""
+    repo_root = str(Path(system.__file__).resolve().parents[1])
+    env = os.environ.copy()
+    env["PYTHONPATH"] = repo_root + (
+        os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else ""
+    )
+    outer = subprocess.Popen(
+        [sys.executable, "-c", script],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        env=env,
+    )
+    child_pid = None
+    try:
+        out, err = outer.communicate(timeout=4)
+    except subprocess.TimeoutExpired:
+        outer.kill()
+        out, err = outer.communicate()
+        for line in out.splitlines():
+            if line.startswith("CHILD_PID="):
+                child_pid = int(line.split("=", 1)[1])
+        if child_pid is not None and os.name == "posix":
+            try:
+                os.kill(child_pid, 9)
+            except OSError:
+                pass
+        pytest.fail(f"Python interpreter hung on exit while _LoggingThread was active: {err}")
+
+    assert outer.returncode == 0, err
+    for line in out.splitlines():
+        if line.startswith("CHILD_PID="):
+            child_pid = int(line.split("=", 1)[1])
+    assert child_pid is not None
+    if os.name == "posix":
+        with pytest.raises(OSError):
+            os.kill(child_pid, 0)

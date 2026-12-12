@@ -53,7 +53,7 @@ from . import bin
 
 class _LoggingThread(threading.Thread):
     def __init__(self, pipe, logger):
-        super().__init__()
+        super().__init__(daemon=True)
         self.pipe = pipe
         self.logger = logger
 
@@ -229,6 +229,7 @@ class System:
 
         if isinstance(self._server_process, subprocess.Popen):
             self._server_process.kill()
+            self._server_process.wait()
             self._server_process = None
             self._plugins = {}
             # connect() set this to "localhost" when it started the server;
@@ -612,6 +613,7 @@ You will need to get and run the 'mavsdk_server' binary manually:
 
         def cleanup():
             p.kill()
+            p.wait()
 
         atexit.register(cleanup)
 
