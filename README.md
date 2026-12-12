@@ -68,6 +68,8 @@ Once the package has been installed, the examples can be run:
 examples/takeoff_and_land.py
 ```
 
+To try external vision in PX4, follow the [Gazebo and QGroundControl walkthrough](./examples/vision_position_estimate.md).
+
 The examples assume that the embedded `mavsdk_server` binary can be run. In some cases (e.g. on Raspberry Pi), it may be necessary to run `mavsdk_server` manually, and therefore to set `mavsdk_server_address='localhost'` as described above.
 
 ## Contribute
