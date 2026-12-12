@@ -223,13 +223,8 @@ class MissionPlan:
     def translate_to_rpc(self, rpcMissionPlan):
         """Translates this SDK object into its gRPC equivalent"""
 
-        rpc_elems_list = []
         for elem in self.mission_items:
-            rpc_elem = mission_raw_pb2.MissionItem()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        rpcMissionPlan.mission_items.extend(rpc_elems_list)
+            elem.translate_to_rpc(rpcMissionPlan.mission_items.add())
 
 
 class MissionProgress:
@@ -354,29 +349,14 @@ class MissionImportData:
     def translate_to_rpc(self, rpcMissionImportData):
         """Translates this SDK object into its gRPC equivalent"""
 
-        rpc_elems_list = []
         for elem in self.mission_items:
-            rpc_elem = mission_raw_pb2.MissionItem()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
+            elem.translate_to_rpc(rpcMissionImportData.mission_items.add())
 
-        rpcMissionImportData.mission_items.extend(rpc_elems_list)
-
-        rpc_elems_list = []
         for elem in self.geofence_items:
-            rpc_elem = mission_raw_pb2.MissionItem()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
+            elem.translate_to_rpc(rpcMissionImportData.geofence_items.add())
 
-        rpcMissionImportData.geofence_items.extend(rpc_elems_list)
-
-        rpc_elems_list = []
         for elem in self.rally_items:
-            rpc_elem = mission_raw_pb2.MissionItem()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        rpcMissionImportData.rally_items.extend(rpc_elems_list)
+            elem.translate_to_rpc(rpcMissionImportData.rally_items.add())
 
 
 class MissionRawResult:
@@ -760,13 +740,8 @@ class MissionRaw(AsyncBase):
 
         request = mission_raw_pb2.UploadMissionRequest()
 
-        rpc_elems_list = []
         for elem in mission_items:
-            rpc_elem = mission_raw_pb2.MissionItem()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        request.mission_items.extend(rpc_elems_list)
+            elem.translate_to_rpc(request.mission_items.add())
 
         response = await self._stub.UploadMission(request)
 
@@ -843,13 +818,8 @@ class MissionRaw(AsyncBase):
 
         request = mission_raw_pb2.UploadGeofenceRequest()
 
-        rpc_elems_list = []
         for elem in mission_items:
-            rpc_elem = mission_raw_pb2.MissionItem()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        request.mission_items.extend(rpc_elems_list)
+            elem.translate_to_rpc(request.mission_items.add())
 
         response = await self._stub.UploadGeofence(request)
 
@@ -875,13 +845,8 @@ class MissionRaw(AsyncBase):
 
         request = mission_raw_pb2.UploadRallyPointsRequest()
 
-        rpc_elems_list = []
         for elem in mission_items:
-            rpc_elem = mission_raw_pb2.MissionItem()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        request.mission_items.extend(rpc_elems_list)
+            elem.translate_to_rpc(request.mission_items.add())
 
         response = await self._stub.UploadRallyPoints(request)
 

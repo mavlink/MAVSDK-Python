@@ -355,13 +355,8 @@ class ModesServer(AsyncBase):
 
         request = modes_server_pb2.SetAvailableModesRequest()
 
-        rpc_elems_list = []
         for elem in modes:
-            rpc_elem = modes_server_pb2.Mode()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        request.modes.extend(rpc_elems_list)
+            elem.translate_to_rpc(request.modes.add())
 
         response = await self._stub.SetAvailableModes(request)
 

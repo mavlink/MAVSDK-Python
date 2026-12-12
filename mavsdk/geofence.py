@@ -146,13 +146,8 @@ class Polygon:
     def translate_to_rpc(self, rpcPolygon):
         """Translates this SDK object into its gRPC equivalent"""
 
-        rpc_elems_list = []
         for elem in self.points:
-            rpc_elem = geofence_pb2.Point()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        rpcPolygon.points.extend(rpc_elems_list)
+            elem.translate_to_rpc(rpcPolygon.points.add())
 
         rpcPolygon.fence_type = self.fence_type.translate_to_rpc()
 
@@ -275,21 +270,11 @@ class GeofenceData:
     def translate_to_rpc(self, rpcGeofenceData):
         """Translates this SDK object into its gRPC equivalent"""
 
-        rpc_elems_list = []
         for elem in self.polygons:
-            rpc_elem = geofence_pb2.Polygon()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
+            elem.translate_to_rpc(rpcGeofenceData.polygons.add())
 
-        rpcGeofenceData.polygons.extend(rpc_elems_list)
-
-        rpc_elems_list = []
         for elem in self.circles:
-            rpc_elem = geofence_pb2.Circle()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        rpcGeofenceData.circles.extend(rpc_elems_list)
+            elem.translate_to_rpc(rpcGeofenceData.circles.add())
 
 
 class GeofenceResult:
