@@ -36,7 +36,6 @@ Plugins
    shell
    telemetry
    telemetry_server
-   tracking_server
    transponder
    tune
    winch
