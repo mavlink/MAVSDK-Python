@@ -600,13 +600,8 @@ class GimbalList:
     def translate_to_rpc(self, rpcGimbalList):
         """Translates this SDK object into its gRPC equivalent"""
 
-        rpc_elems_list = []
         for elem in self.gimbals:
-            rpc_elem = gimbal_pb2.GimbalItem()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        rpcGimbalList.gimbals.extend(rpc_elems_list)
+            elem.translate_to_rpc(rpcGimbalList.gimbals.add())
 
 
 class ControlStatus:

@@ -169,13 +169,8 @@ class ListDirectoryData:
     def translate_to_rpc(self, rpcListDirectoryData):
         """Translates this SDK object into its gRPC equivalent"""
 
-        rpc_elems_list = []
         for elem in self.entries:
-            rpc_elem = ftp_pb2.FilesystemEntry()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        rpcListDirectoryData.entries.extend(rpc_elems_list)
+            elem.translate_to_rpc(rpcListDirectoryData.entries.add())
 
 
 class ProgressData:
