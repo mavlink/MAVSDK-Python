@@ -86,16 +86,16 @@ async def vision_position_feed(drone, noise_std_m, delay_ms):
         first_sample.absolute_altitude_m,
     )
     delay_samples = round(delay_ms * SEND_RATE_HZ / 1000.0)
-    delay_buffer = deque()
+    delay_buffer: deque[tuple[tuple[float, ...], tuple[float, ...]]] = deque()
     position_variance = noise_std_m**2
-    pose_covariance = [0.0] * 21
-    pose_covariance[0] = position_variance
-    pose_covariance[6] = position_variance
-    pose_covariance[11] = position_variance
-    pose_covariance[15] = math.nan
-    pose_covariance[18] = math.nan
-    pose_covariance[20] = math.nan
-    pose_covariance = Covariance(pose_covariance)
+    covariance_matrix = [0.0] * 21
+    covariance_matrix[0] = position_variance
+    covariance_matrix[6] = position_variance
+    covariance_matrix[11] = position_variance
+    covariance_matrix[15] = math.nan
+    covariance_matrix[18] = math.nan
+    covariance_matrix[20] = math.nan
+    pose_covariance = Covariance(covariance_matrix)
     # This ground-truth stream supplies position. PX4 treats NaN attitude as unavailable.
     unknown_attitude = AngleBody(math.nan, math.nan, math.nan)
     last_print = time.monotonic() - STATUS_INTERVAL_S

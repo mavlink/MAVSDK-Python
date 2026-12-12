@@ -331,13 +331,8 @@ class HealthAndArmingCheckMode:
 
         rpcHealthAndArmingCheckMode.can_arm_or_run = self.can_arm_or_run
 
-        rpc_elems_list = []
         for elem in self.problems:
-            rpc_elem = events_pb2.HealthAndArmingCheckProblem()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        rpcHealthAndArmingCheckMode.problems.extend(rpc_elems_list)
+            elem.translate_to_rpc(rpcHealthAndArmingCheckMode.problems.add())
 
 
 class HealthComponentReport:
@@ -499,21 +494,11 @@ class HealthAndArmingCheckReport:
             rpcHealthAndArmingCheckReport.current_mode_intention
         )
 
-        rpc_elems_list = []
         for elem in self.health_components:
-            rpc_elem = events_pb2.HealthComponentReport()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
+            elem.translate_to_rpc(rpcHealthAndArmingCheckReport.health_components.add())
 
-        rpcHealthAndArmingCheckReport.health_components.extend(rpc_elems_list)
-
-        rpc_elems_list = []
         for elem in self.all_problems:
-            rpc_elem = events_pb2.HealthAndArmingCheckProblem()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        rpcHealthAndArmingCheckReport.all_problems.extend(rpc_elems_list)
+            elem.translate_to_rpc(rpcHealthAndArmingCheckReport.all_problems.add())
 
 
 class EventsResult:

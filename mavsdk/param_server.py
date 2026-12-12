@@ -220,29 +220,14 @@ class AllParams:
     def translate_to_rpc(self, rpcAllParams):
         """Translates this SDK object into its gRPC equivalent"""
 
-        rpc_elems_list = []
         for elem in self.int_params:
-            rpc_elem = param_server_pb2.IntParam()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
+            elem.translate_to_rpc(rpcAllParams.int_params.add())
 
-        rpcAllParams.int_params.extend(rpc_elems_list)
-
-        rpc_elems_list = []
         for elem in self.float_params:
-            rpc_elem = param_server_pb2.FloatParam()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
+            elem.translate_to_rpc(rpcAllParams.float_params.add())
 
-        rpcAllParams.float_params.extend(rpc_elems_list)
-
-        rpc_elems_list = []
         for elem in self.custom_params:
-            rpc_elem = param_server_pb2.CustomParam()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        rpcAllParams.custom_params.extend(rpc_elems_list)
+            elem.translate_to_rpc(rpcAllParams.custom_params.add())
 
 
 class ParamServerResult:

@@ -299,13 +299,8 @@ class SettingOptions:
 
         rpcSettingOptions.setting_description = self.setting_description
 
-        rpc_elems_list = []
         for elem in self.options:
-            rpc_elem = camera_pb2.Option()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        rpcSettingOptions.options.extend(rpc_elems_list)
+            elem.translate_to_rpc(rpcSettingOptions.options.add())
 
         rpcSettingOptions.is_range = self.is_range
 
@@ -1094,13 +1089,8 @@ class CurrentSettingsUpdate:
 
         rpcCurrentSettingsUpdate.component_id = self.component_id
 
-        rpc_elems_list = []
         for elem in self.current_settings:
-            rpc_elem = camera_pb2.Setting()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        rpcCurrentSettingsUpdate.current_settings.extend(rpc_elems_list)
+            elem.translate_to_rpc(rpcCurrentSettingsUpdate.current_settings.add())
 
 
 class PossibleSettingOptionsUpdate:
@@ -1161,13 +1151,8 @@ class PossibleSettingOptionsUpdate:
 
         rpcPossibleSettingOptionsUpdate.component_id = self.component_id
 
-        rpc_elems_list = []
         for elem in self.setting_options:
-            rpc_elem = camera_pb2.SettingOptions()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        rpcPossibleSettingOptionsUpdate.setting_options.extend(rpc_elems_list)
+            elem.translate_to_rpc(rpcPossibleSettingOptionsUpdate.setting_options.add())
 
 
 class CameraResult:
@@ -1870,13 +1855,8 @@ class CameraList:
     def translate_to_rpc(self, rpcCameraList):
         """Translates this SDK object into its gRPC equivalent"""
 
-        rpc_elems_list = []
         for elem in self.cameras:
-            rpc_elem = camera_pb2.Information()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        rpcCameraList.cameras.extend(rpc_elems_list)
+            elem.translate_to_rpc(rpcCameraList.cameras.add())
 
 
 class CameraError(Exception):

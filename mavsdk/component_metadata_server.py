@@ -135,12 +135,7 @@ class ComponentMetadataServer(AsyncBase):
 
         request = component_metadata_server_pb2.SetMetadataRequest()
 
-        rpc_elems_list = []
         for elem in metadata:
-            rpc_elem = component_metadata_server_pb2.Metadata()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        request.metadata.extend(rpc_elems_list)
+            elem.translate_to_rpc(request.metadata.add())
 
         response = await self._stub.SetMetadata(request)

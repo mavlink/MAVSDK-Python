@@ -42,6 +42,11 @@ jobs:
           python3 -m pip install -r requirements.txt -r requirements-dev.txt -r requirements-docs.txt
           python3 -m pip install "setuptools<77" auditwheel twine
 
+      - name: Type check
+        run: |
+          python3 -m mypy
+          python3 -m mypy examples
+
       - name: Create wheel
         run: |
           MAVSDK_DIST_NAME=mavsdk-grpc python3 setup.py bdist_wheel
