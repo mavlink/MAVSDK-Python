@@ -143,7 +143,7 @@ class ActuatorControl:
     MAVLink messages are actually sent.
 
     In PX4 v1.9.0 Only first four Control Groups are supported
-    (https://github.com/PX4/Firmware/blob/v1.9.0/src/modules/mavlink/mavlink_receiver.cpp#L980).
+    (https://github.com/PX4/PX4-Autopilot/blob/v1.9.0/src/modules/mavlink/mavlink_receiver.cpp#L980).
 
     Parameters
     ----------
@@ -354,10 +354,10 @@ class PositionGlobalYaw:
 
     Parameters
     ----------
-    lat_deg : double
+    lat_deg : float
          Latitude (in degrees)
 
-    lon_deg : double
+    lon_deg : float
          Longitude (in degrees)
 
     alt_m : float
@@ -709,7 +709,7 @@ class OffboardResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -904,7 +904,7 @@ class Offboard(AsyncBase):
         """
         Stop offboard control.
 
-        The vehicle will be put into Hold mode: https://docs.px4.io/en/flight_modes/hold.html
+        The vehicle will be put into Hold mode: https://docs.px4.io/main/en/flight_modes_mc/hold.html
 
         Raises
         ------

@@ -6,56 +6,176 @@ from . import ftp_pb2, ftp_pb2_grpc
 from enum import Enum
 
 
+class FilesystemEntry:
+    """
+    A file system entry (file or directory) with metadata.
+
+    Parameters
+    ----------
+    name : str
+         The name of the file or directory.
+
+    entry_type : EntryType
+         Whether the entry is a file or a directory.
+
+    size_bytes : int
+         The size of the file in bytes (0 for directories).
+
+    modification_time_s : int
+         Last modification time in seconds since UNIX epoch (UTC), 0 if unknown.
+
+    """
+
+    class EntryType(Enum):
+        """
+        The type of a file system entry.
+
+        Values
+        ------
+        UNKNOWN
+             Unknown entry type
+
+        FILE
+             A regular file
+
+        DIRECTORY
+             A directory
+
+        """
+
+        UNKNOWN = 0
+        FILE = 1
+        DIRECTORY = 2
+
+        def translate_to_rpc(self):
+            if self == FilesystemEntry.EntryType.UNKNOWN:
+                return ftp_pb2.FilesystemEntry.ENTRY_TYPE_UNKNOWN
+            if self == FilesystemEntry.EntryType.FILE:
+                return ftp_pb2.FilesystemEntry.ENTRY_TYPE_FILE
+            if self == FilesystemEntry.EntryType.DIRECTORY:
+                return ftp_pb2.FilesystemEntry.ENTRY_TYPE_DIRECTORY
+
+        @staticmethod
+        def translate_from_rpc(rpc_enum_value):
+            """Parses a gRPC response"""
+            if rpc_enum_value == ftp_pb2.FilesystemEntry.ENTRY_TYPE_UNKNOWN:
+                return FilesystemEntry.EntryType.UNKNOWN
+            if rpc_enum_value == ftp_pb2.FilesystemEntry.ENTRY_TYPE_FILE:
+                return FilesystemEntry.EntryType.FILE
+            if rpc_enum_value == ftp_pb2.FilesystemEntry.ENTRY_TYPE_DIRECTORY:
+                return FilesystemEntry.EntryType.DIRECTORY
+
+        def __str__(self):
+            return self.name
+
+    def __init__(self, name, entry_type, size_bytes, modification_time_s):
+        """Initializes the FilesystemEntry object"""
+        self.name = name
+        self.entry_type = entry_type
+        self.size_bytes = size_bytes
+        self.modification_time_s = modification_time_s
+
+    def __eq__(self, to_compare):
+        """Checks if two FilesystemEntry are the same"""
+        try:
+            # Try to compare - this likely fails when it is compared to a non
+            # FilesystemEntry object
+            return (
+                (self.name == to_compare.name)
+                and (self.entry_type == to_compare.entry_type)
+                and (self.size_bytes == to_compare.size_bytes)
+                and (self.modification_time_s == to_compare.modification_time_s)
+            )
+
+        except AttributeError:
+            return False
+
+    def __str__(self):
+        """FilesystemEntry in string representation"""
+        struct_repr = ", ".join(
+            [
+                "name: " + str(self.name),
+                "entry_type: " + str(self.entry_type),
+                "size_bytes: " + str(self.size_bytes),
+                "modification_time_s: " + str(self.modification_time_s),
+            ]
+        )
+
+        return f"FilesystemEntry: [{struct_repr}]"
+
+    @staticmethod
+    def translate_from_rpc(rpcFilesystemEntry):
+        """Translates a gRPC struct to the SDK equivalent"""
+        return FilesystemEntry(
+            rpcFilesystemEntry.name,
+            FilesystemEntry.EntryType.translate_from_rpc(rpcFilesystemEntry.entry_type),
+            rpcFilesystemEntry.size_bytes,
+            rpcFilesystemEntry.modification_time_s,
+        )
+
+    def translate_to_rpc(self, rpcFilesystemEntry):
+        """Translates this SDK object into its gRPC equivalent"""
+
+        rpcFilesystemEntry.name = self.name
+
+        rpcFilesystemEntry.entry_type = self.entry_type.translate_to_rpc()
+
+        rpcFilesystemEntry.size_bytes = self.size_bytes
+
+        rpcFilesystemEntry.modification_time_s = self.modification_time_s
+
+
 class ListDirectoryData:
     """
     The output of a directory list
 
     Parameters
     ----------
-    dirs : [std::string]
-         The found directories.
-
-    files : [std::string]
-         The found files.
+    entries : [FilesystemEntry]
+         The directory entries (files and directories) with their metadata.
 
     """
 
-    def __init__(self, dirs, files):
+    def __init__(self, entries):
         """Initializes the ListDirectoryData object"""
-        self.dirs = dirs
-        self.files = files
+        self.entries = entries
 
     def __eq__(self, to_compare):
         """Checks if two ListDirectoryData are the same"""
         try:
             # Try to compare - this likely fails when it is compared to a non
             # ListDirectoryData object
-            return (self.dirs == to_compare.dirs) and (self.files == to_compare.files)
+            return self.entries == to_compare.entries
 
         except AttributeError:
             return False
 
     def __str__(self):
         """ListDirectoryData in string representation"""
-        struct_repr = ", ".join(
-            ["dirs: " + str(self.dirs), "files: " + str(self.files)]
-        )
+        struct_repr = ", ".join(["entries: " + str(self.entries)])
 
         return f"ListDirectoryData: [{struct_repr}]"
 
     @staticmethod
     def translate_from_rpc(rpcListDirectoryData):
         """Translates a gRPC struct to the SDK equivalent"""
-        return ListDirectoryData(rpcListDirectoryData.dirs, rpcListDirectoryData.files)
+        return ListDirectoryData(
+            [
+                FilesystemEntry.translate_from_rpc(elem)
+                for elem in rpcListDirectoryData.entries
+            ]
+        )
 
     def translate_to_rpc(self, rpcListDirectoryData):
         """Translates this SDK object into its gRPC equivalent"""
 
-        for elem in self.dirs:
-            rpcListDirectoryData.dirs.append(elem)
+        rpc_elems_list = []
+        for elem in self.entries:
+            rpc_elem = ftp_pb2.FilesystemEntry()
+            elem.translate_to_rpc(rpc_elem)
+            rpc_elems_list.append(rpc_elem)
 
-        for elem in self.files:
-            rpcListDirectoryData.files.append(elem)
+        rpcListDirectoryData.entries.extend(rpc_elems_list)
 
 
 class ProgressData:
@@ -64,10 +184,10 @@ class ProgressData:
 
     Parameters
     ----------
-    bytes_transferred : uint32_t
+    bytes_transferred : int
          The number of bytes already transferred.
 
-    total_bytes : uint32_t
+    total_bytes : int
          The total bytes to transfer.
 
     """
@@ -124,7 +244,7 @@ class FtpResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -174,6 +294,12 @@ class FtpResult:
         NO_SYSTEM
              No system connected
 
+        DIRECTORY_NOT_EMPTY
+             Directory is not empty
+
+        CANCELLED
+             Transfer was cancelled
+
         """
 
         UNKNOWN = 0
@@ -189,6 +315,8 @@ class FtpResult:
         UNSUPPORTED = 10
         PROTOCOL_ERROR = 11
         NO_SYSTEM = 12
+        DIRECTORY_NOT_EMPTY = 13
+        CANCELLED = 14
 
         def translate_to_rpc(self):
             if self == FtpResult.Result.UNKNOWN:
@@ -217,6 +345,10 @@ class FtpResult:
                 return ftp_pb2.FtpResult.RESULT_PROTOCOL_ERROR
             if self == FtpResult.Result.NO_SYSTEM:
                 return ftp_pb2.FtpResult.RESULT_NO_SYSTEM
+            if self == FtpResult.Result.DIRECTORY_NOT_EMPTY:
+                return ftp_pb2.FtpResult.RESULT_DIRECTORY_NOT_EMPTY
+            if self == FtpResult.Result.CANCELLED:
+                return ftp_pb2.FtpResult.RESULT_CANCELLED
 
         @staticmethod
         def translate_from_rpc(rpc_enum_value):
@@ -247,6 +379,10 @@ class FtpResult:
                 return FtpResult.Result.PROTOCOL_ERROR
             if rpc_enum_value == ftp_pb2.FtpResult.RESULT_NO_SYSTEM:
                 return FtpResult.Result.NO_SYSTEM
+            if rpc_enum_value == ftp_pb2.FtpResult.RESULT_DIRECTORY_NOT_EMPTY:
+                return FtpResult.Result.DIRECTORY_NOT_EMPTY
+            if rpc_enum_value == ftp_pb2.FtpResult.RESULT_CANCELLED:
+                return FtpResult.Result.CANCELLED
 
         def __str__(self):
             return self.name
@@ -328,10 +464,10 @@ class Ftp(AsyncBase):
 
         Parameters
         ----------
-        remote_file_path : std::string
+        remote_file_path : str
              The path of the remote file to download.
 
-        local_dir : std::string
+        local_dir : str
              The local directory to download to.
 
         use_burst : bool
@@ -375,16 +511,39 @@ class Ftp(AsyncBase):
         finally:
             download_stream.cancel()
 
+    async def cancel_download(self):
+        """
+        Cancels the downloads started with this plugin: the one in progress and the queued ones.
+
+        Returns Success, also if there is nothing to cancel. The callback of each
+        cancelled download is called once with Cancelled: a queued one right away,
+        the one in progress once the vehicle has closed the file or stopped
+        answering. The partially downloaded local file is deleted.
+
+        Raises
+        ------
+        FtpError
+            If the request fails. The error contains the reason for the failure.
+        """
+
+        request = ftp_pb2.CancelDownloadRequest()
+        response = await self._stub.CancelDownload(request)
+
+        result = self._extract_result(response)
+
+        if result.result != FtpResult.Result.SUCCESS:
+            raise FtpError(result, "cancel_download()")
+
     async def upload(self, local_file_path, remote_dir):
         """
         Uploads local file to remote directory.
 
         Parameters
         ----------
-        local_file_path : std::string
+        local_file_path : str
              The local file path to upload.
 
-        remote_dir : std::string
+        remote_dir : str
              The remote directory to upload to.
 
         Yields
@@ -422,13 +581,36 @@ class Ftp(AsyncBase):
         finally:
             upload_stream.cancel()
 
+    async def cancel_upload(self):
+        """
+        Cancels the uploads started with this plugin: the one in progress and the queued ones.
+
+        Returns Success, also if there is nothing to cancel. The callback of each
+        cancelled upload is called once with Cancelled: a queued one right away,
+        the one in progress once the vehicle has closed the file or stopped
+        answering. The partially written file stays on the vehicle.
+
+        Raises
+        ------
+        FtpError
+            If the request fails. The error contains the reason for the failure.
+        """
+
+        request = ftp_pb2.CancelUploadRequest()
+        response = await self._stub.CancelUpload(request)
+
+        result = self._extract_result(response)
+
+        if result.result != FtpResult.Result.SUCCESS:
+            raise FtpError(result, "cancel_upload()")
+
     async def list_directory(self, remote_dir):
         """
         Lists items from a remote directory.
 
         Parameters
         ----------
-        remote_dir : std::string
+        remote_dir : str
              The remote directory to list the contents for.
 
         Returns
@@ -461,7 +643,7 @@ class Ftp(AsyncBase):
 
         Parameters
         ----------
-        remote_dir : std::string
+        remote_dir : str
              The remote directory to create.
 
         Raises
@@ -485,7 +667,7 @@ class Ftp(AsyncBase):
 
         Parameters
         ----------
-        remote_dir : std::string
+        remote_dir : str
              The remote directory to remove.
 
         Raises
@@ -509,7 +691,7 @@ class Ftp(AsyncBase):
 
         Parameters
         ----------
-        remote_file_path : std::string
+        remote_file_path : str
              The path of the remote file to remove.
 
         Raises
@@ -533,10 +715,10 @@ class Ftp(AsyncBase):
 
         Parameters
         ----------
-        remote_from_path : std::string
+        remote_from_path : str
              The remote source path.
 
-        remote_to_path : std::string
+        remote_to_path : str
              The remote destination path.
 
         Raises
@@ -561,10 +743,10 @@ class Ftp(AsyncBase):
 
         Parameters
         ----------
-        local_file_path : std::string
+        local_file_path : str
              The path of the local file.
 
-        remote_file_path : std::string
+        remote_file_path : str
              The path of the remote file.
 
         Returns
@@ -601,7 +783,7 @@ class Ftp(AsyncBase):
 
         Parameters
         ----------
-        compid : uint32_t
+        compid : int
              The component ID to set.
 
         Raises

@@ -28,10 +28,13 @@ from . import log_files
 from . import log_streaming
 from . import manual_control
 from . import mavlink_direct
+from . import mavlink_direct_server
 from . import mission
 from . import mission_raw
 from . import mission_raw_server
 from . import mocap
+from . import modes
+from . import modes_server
 from . import offboard
 from . import param
 from . import param_server
@@ -50,7 +53,7 @@ from . import bin
 
 class _LoggingThread(threading.Thread):
     def __init__(self, pipe, logger):
-        super().__init__()
+        super().__init__(daemon=True)
         self.pipe = pipe
         self.logger = logger
 
@@ -107,6 +110,21 @@ class _LoggingThread(threading.Thread):
             # Ensure pipe is closed
             if self.pipe and not self.pipe.closed:
                 self.pipe.close()
+
+
+class MavsdkServerExitedError(RuntimeError):
+    """
+    Raised by `System.connect()` when the embedded mavsdk_server exits before
+    the connection is established, e.g. because of an invalid connection URL
+    or a port that is already in use. Its log output says why.
+    """
+
+    def __init__(self, returncode):
+        self.returncode = returncode
+        super().__init__(
+            f"mavsdk_server exited with code {returncode} before connecting; "
+            "see the 'mavsdk_server' log messages for the reason"
+        )
 
 
 class System:
@@ -177,17 +195,46 @@ class System:
                 system_address, self._port, self._sysid, self._compid
             )
 
-        await self._init_plugins(self._mavsdk_server_address, self._port)
+        if self._server_process is None:
+            await self._init_plugins(self._mavsdk_server_address, self._port)
+            return
+
+        # Waiting for the gRPC channel never times out, so if the embedded
+        # mavsdk_server exits (invalid connection URL, port already in use, ...)
+        # stop waiting and raise instead of hanging forever.
+        init = asyncio.ensure_future(
+            self._init_plugins(self._mavsdk_server_address, self._port)
+        )
+        while True:
+            await asyncio.wait({init}, timeout=0.1)
+            if init.done():
+                break
+            returncode = self._server_process.poll()
+            if returncode is not None:
+                init.cancel()
+                try:
+                    await init
+                except asyncio.CancelledError:
+                    pass
+                self._stop_mavsdk_server()
+                raise MavsdkServerExitedError(returncode)
+        init.result()
 
     def _stop_mavsdk_server(self):
         """
-        kill the running mavsdk_server and clean the whole instance
+        kill the running mavsdk_server and reset the connection state,
+        keeping the configuration passed to the constructor (port, sysid, compid)
         """
         import subprocess
 
         if isinstance(self._server_process, subprocess.Popen):
             self._server_process.kill()
-            self.__init__(port=self._port)
+            self._server_process.wait()
+            self._server_process = None
+            self._plugins = {}
+            # connect() set this to "localhost" when it started the server;
+            # clear it so the next connect() starts a new one.
+            self._mavsdk_server_address = None
 
     async def _init_plugins(self, host, port):
         plugin_manager = await AsyncPluginManager.create(host=host, port=port)
@@ -221,12 +268,17 @@ class System:
         self._plugins["log_streaming"] = log_streaming.LogStreaming(plugin_manager)
         self._plugins["manual_control"] = manual_control.ManualControl(plugin_manager)
         self._plugins["mavlink_direct"] = mavlink_direct.MavlinkDirect(plugin_manager)
+        self._plugins["mavlink_direct_server"] = (
+            mavlink_direct_server.MavlinkDirectServer(plugin_manager)
+        )
         self._plugins["mission"] = mission.Mission(plugin_manager)
         self._plugins["mission_raw"] = mission_raw.MissionRaw(plugin_manager)
         self._plugins["mission_raw_server"] = mission_raw_server.MissionRawServer(
             plugin_manager
         )
         self._plugins["mocap"] = mocap.Mocap(plugin_manager)
+        self._plugins["modes"] = modes.Modes(plugin_manager)
+        self._plugins["modes_server"] = modes_server.ModesServer(plugin_manager)
         self._plugins["offboard"] = offboard.Offboard(plugin_manager)
         self._plugins["param"] = param.Param(plugin_manager)
         self._plugins["param_server"] = param_server.ParamServer(plugin_manager)
@@ -386,6 +438,12 @@ class System:
         return self._plugins["mavlink_direct"]
 
     @property
+    def mavlink_direct_server(self) -> mavlink_direct_server.MavlinkDirectServer:
+        if "mavlink_direct_server" not in self._plugins:
+            raise RuntimeError(self.error_uninitialized("MavlinkDirectServer"))
+        return self._plugins["mavlink_direct_server"]
+
+    @property
     def mission(self) -> mission.Mission:
         if "mission" not in self._plugins:
             raise RuntimeError(self.error_uninitialized("Mission"))
@@ -408,6 +466,18 @@ class System:
         if "mocap" not in self._plugins:
             raise RuntimeError(self.error_uninitialized("Mocap"))
         return self._plugins["mocap"]
+
+    @property
+    def modes(self) -> modes.Modes:
+        if "modes" not in self._plugins:
+            raise RuntimeError(self.error_uninitialized("Modes"))
+        return self._plugins["modes"]
+
+    @property
+    def modes_server(self) -> modes_server.ModesServer:
+        if "modes_server" not in self._plugins:
+            raise RuntimeError(self.error_uninitialized("ModesServer"))
+        return self._plugins["modes_server"]
 
     @property
     def offboard(self) -> offboard.Offboard:
@@ -491,11 +561,7 @@ class System:
         import os
         import subprocess
         import sys
-
-        if sys.version_info >= (3, 7):
-            from importlib.resources import path
-        else:
-            from importlib_resources import path
+        from importlib.resources import path
 
         try:
             if sys.platform.startswith("win"):
@@ -547,6 +613,7 @@ You will need to get and run the 'mavsdk_server' binary manually:
 
         def cleanup():
             p.kill()
+            p.wait()
 
         atexit.register(cleanup)
 

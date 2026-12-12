@@ -47,10 +47,10 @@ class IntParam:
 
     Parameters
     ----------
-    name : std::string
+    name : str
          Name of the parameter
 
-    value : int32_t
+    value : int
          Value of the parameter
 
     """
@@ -97,7 +97,7 @@ class FloatParam:
 
     Parameters
     ----------
-    name : std::string
+    name : str
          Name of the parameter
 
     value : float
@@ -147,10 +147,10 @@ class CustomParam:
 
     Parameters
     ----------
-    name : std::string
+    name : str
          Name of the parameter
 
-    value : std::string
+    value : str
          Value of the parameter (max len 128 bytes)
 
     """
@@ -289,7 +289,7 @@ class ParamResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -527,12 +527,12 @@ class Param(AsyncBase):
 
         Parameters
         ----------
-        name : std::string
+        name : str
              Name of the parameter
 
         Returns
         -------
-        value : int32_t
+        value : int
              Value of the requested parameter
 
         Raises
@@ -562,10 +562,10 @@ class Param(AsyncBase):
 
         Parameters
         ----------
-        name : std::string
+        name : str
              Name of the parameter to set
 
-        value : int32_t
+        value : int
              Value the parameter should be set to
 
         Raises
@@ -592,7 +592,7 @@ class Param(AsyncBase):
 
         Parameters
         ----------
-        name : std::string
+        name : str
              Name of the parameter
 
         Returns
@@ -627,7 +627,7 @@ class Param(AsyncBase):
 
         Parameters
         ----------
-        name : std::string
+        name : str
              Name of the parameter to set
 
         value : float
@@ -657,12 +657,12 @@ class Param(AsyncBase):
 
         Parameters
         ----------
-        name : std::string
+        name : str
              Name of the parameter
 
         Returns
         -------
-        value : std::string
+        value : str
              Value of the requested parameter
 
         Raises
@@ -692,10 +692,10 @@ class Param(AsyncBase):
 
         Parameters
         ----------
-        name : std::string
+        name : str
              Name of the parameter to set
 
-        value : std::string
+        value : str
              Value the parameter should be set to
 
         Raises
@@ -739,7 +739,7 @@ class Param(AsyncBase):
 
         Parameters
         ----------
-        component_id : int32_t
+        component_id : int
              MAVLink component Id of component to select
 
         protocol_version : ProtocolVersion

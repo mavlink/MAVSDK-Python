@@ -15,7 +15,7 @@ More information:
 """
 
 import asyncio
-from mavsdk import System
+from mavsdk_grpc import System
 
 
 async def set_params(system, params, announcement):
@@ -91,8 +91,6 @@ async def main():
                     break
                 else:
                     print("Invalid mode: 'ev', 'gps', or 'multi-fusion'.")
-
-    await drone.telemetry.close()
 
 
 if __name__ == "__main__":

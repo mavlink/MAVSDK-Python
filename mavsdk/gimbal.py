@@ -346,7 +346,7 @@ class Attitude:
 
     Parameters
     ----------
-    gimbal_id : int32_t
+    gimbal_id : int
          Gimbal ID
 
     euler_angle_forward : EulerAngle
@@ -364,7 +364,7 @@ class Attitude:
     angular_velocity : AngularVelocityBody
          The angular rate
 
-    timestamp_us : uint64_t
+    timestamp_us : int
          Timestamp in microseconds
 
     """
@@ -459,22 +459,22 @@ class GimbalItem:
 
     Parameters
     ----------
-    gimbal_id : int32_t
+    gimbal_id : int
          ID to address it, starting at 1 (0 means all gimbals)
 
-    vendor_name : std::string
+    vendor_name : str
          Vendor name
 
-    model_name : std::string
+    model_name : str
          Model name
 
-    custom_name : std::string
+    custom_name : str
          Custom name name
 
-    gimbal_manager_component_id : int32_t
+    gimbal_manager_component_id : int
          MAVLink component of gimbal manager, for debugging purposes
 
-    gimbal_device_id : int32_t
+    gimbal_device_id : int
          MAVLink component of gimbal device
 
     """
@@ -615,22 +615,22 @@ class ControlStatus:
 
     Parameters
     ----------
-    gimbal_id : int32_t
+    gimbal_id : int
          Gimbal ID
 
     control_mode : ControlMode
          Control mode (none, primary or secondary)
 
-    sysid_primary_control : int32_t
+    sysid_primary_control : int
          Sysid of the component that has primary control over the gimbal (0 if no one is in control)
 
-    compid_primary_control : int32_t
+    compid_primary_control : int
          Compid of the component that has primary control over the gimbal (0 if no one is in control)
 
-    sysid_secondary_control : int32_t
+    sysid_secondary_control : int
          Sysid of the component that has secondary control over the gimbal (0 if no one is in control)
 
-    compid_secondary_control : int32_t
+    compid_secondary_control : int
          Compid of the component that has secondary control over the gimbal (0 if no one is in control)
 
     """
@@ -723,7 +723,7 @@ class GimbalResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -888,7 +888,7 @@ class Gimbal(AsyncBase):
 
         Parameters
         ----------
-        gimbal_id : int32_t
+        gimbal_id : int
              Gimbal id to address (0 for all gimbals)
 
         roll_deg : float
@@ -958,7 +958,7 @@ class Gimbal(AsyncBase):
 
         Parameters
         ----------
-        gimbal_id : int32_t
+        gimbal_id : int
              Gimbal id to address (0 for all gimbals)
 
         roll_rate_deg_s : float
@@ -1022,13 +1022,13 @@ class Gimbal(AsyncBase):
 
         Parameters
         ----------
-        gimbal_id : int32_t
+        gimbal_id : int
              Gimbal id to address (0 for all gimbals)
 
-        latitude_deg : double
+        latitude_deg : float
              Latitude in degrees
 
-        longitude_deg : double
+        longitude_deg : float
              Longitude in degrees
 
         altitude_m : float
@@ -1073,7 +1073,7 @@ class Gimbal(AsyncBase):
 
         Parameters
         ----------
-        gimbal_id : int32_t
+        gimbal_id : int
              Gimbal id to address (0 for all gimbals)
 
         control_mode : ControlMode
@@ -1105,7 +1105,7 @@ class Gimbal(AsyncBase):
 
         Parameters
         ----------
-        gimbal_id : int32_t
+        gimbal_id : int
              Gimbal id to address (0 for all gimbals)
 
         Raises
@@ -1178,7 +1178,7 @@ class Gimbal(AsyncBase):
 
         Parameters
         ----------
-        gimbal_id : int32_t
+        gimbal_id : int
              Gimbal ID
 
         Returns
@@ -1234,7 +1234,7 @@ class Gimbal(AsyncBase):
 
         Parameters
         ----------
-        gimbal_id : int32_t
+        gimbal_id : int
              Gimbal ID
 
         Returns

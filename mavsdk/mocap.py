@@ -465,7 +465,7 @@ class VisionPositionEstimate:
 
     Parameters
     ----------
-    time_usec : uint64_t
+    time_usec : int
          PositionBody frame timestamp UNIX Epoch time (0 to use Backend timestamp)
 
     position_body : PositionBody
@@ -477,7 +477,7 @@ class VisionPositionEstimate:
     pose_covariance : Covariance
          Pose cross-covariance matrix.
 
-    reset_counter : uint32_t
+    reset_counter : int
          Estimate reset counter. Increment when the estimate resets or jumps.
 
     """
@@ -553,7 +553,7 @@ class VisionSpeedEstimate:
 
     Parameters
     ----------
-    time_usec : uint64_t
+    time_usec : int
          Timestamp UNIX Epoch time (0 to use Backend timestamp)
 
     speed_ned : SpeedNed
@@ -562,7 +562,7 @@ class VisionSpeedEstimate:
     speed_covariance : Covariance
          Linear velocity cross-covariance matrix.
 
-    reset_counter : uint32_t
+    reset_counter : int
          Estimate reset counter. Increment when the estimate resets or jumps.
 
     """
@@ -630,7 +630,7 @@ class AttitudePositionMocap:
 
     Parameters
     ----------
-    time_usec : uint64_t
+    time_usec : int
          PositionBody frame timestamp UNIX Epoch time (0 to use Backend timestamp)
 
     q : Quaternion
@@ -707,7 +707,7 @@ class Odometry:
 
     Parameters
     ----------
-    time_usec : uint64_t
+    time_usec : int
          Timestamp (0 to use Backend timestamp).
 
     frame_id : MavFrame
@@ -731,13 +731,13 @@ class Odometry:
     velocity_covariance : Covariance
          Velocity cross-covariance matrix.
 
-    reset_counter : uint32_t
+    reset_counter : int
          Estimate reset counter. Increment when the estimate resets or jumps.
 
     estimator_type : MavEstimatorType
          Type of estimator that is providing the odometry.
 
-    quality_percent : int32_t
+    quality_percent : int
          Optional odometry quality in percent. -1 = failed, 0 = unknown/unset, 1 = worst, 100 = best.
 
     """
@@ -987,7 +987,7 @@ class MocapResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """

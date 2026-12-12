@@ -17,10 +17,10 @@ class MissionItem:
 
     Parameters
     ----------
-    latitude_deg : double
+    latitude_deg : float
          Latitude in degrees (range: -90 to +90)
 
-    longitude_deg : double
+    longitude_deg : float
          Longitude in degrees (range: -180 to +180)
 
     relative_altitude_m : float
@@ -44,7 +44,7 @@ class MissionItem:
     loiter_time_s : float
          Loiter time (in seconds)
 
-    camera_photo_interval_s : double
+    camera_photo_interval_s : float
          Camera photo interval to use after this mission item (in seconds)
 
     acceptance_radius_m : float
@@ -411,10 +411,10 @@ class MissionProgress:
 
     Parameters
     ----------
-    current : int32_t
+    current : int
          Current mission item index (0-based), if equal to total, the mission is finished
 
-    total : int32_t
+    total : int
          Total number of mission items
 
     """
@@ -466,7 +466,7 @@ class MissionResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -1028,7 +1028,7 @@ class Mission(AsyncBase):
         Pause the mission.
 
         Pausing the mission puts the vehicle into
-        [HOLD mode](https://docs.px4.io/en/flight_modes/hold.html).
+        [HOLD mode](https://docs.px4.io/main/en/flight_modes_mc/hold.html).
         A multicopter should just hover at the spot while a fixedwing vehicle should loiter
         around the location where it paused.
 
@@ -1076,7 +1076,7 @@ class Mission(AsyncBase):
 
         Parameters
         ----------
-        index : int32_t
+        index : int
              Index of the mission item to be set as the next one (0-based)
 
         Raises

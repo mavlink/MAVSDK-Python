@@ -300,7 +300,7 @@ class Status:
 
     Parameters
     ----------
-    time_usec : uint64_t
+    time_usec : int
          Time in usec
 
     line_length_m : float
@@ -318,7 +318,7 @@ class Status:
     current_a : float
          Current in amperes
 
-    temperature_c : int32_t
+    temperature_c : int
          Temperature in Celsius
 
     status_flags : StatusFlags
@@ -426,7 +426,7 @@ class WinchResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """
@@ -603,7 +603,7 @@ class Winch(AsyncBase):
 
         Parameters
         ----------
-        instance : uint32_t
+        instance : int
 
         Raises
         ------
@@ -626,7 +626,7 @@ class Winch(AsyncBase):
 
         Parameters
         ----------
-        instance : uint32_t
+        instance : int
              Instance ID of the winch addressed by this request
 
         length_m : float
@@ -660,7 +660,7 @@ class Winch(AsyncBase):
 
         Parameters
         ----------
-        instance : uint32_t
+        instance : int
 
         rate_m_s : float
              Rate at which to wind or unwind the line
@@ -687,7 +687,7 @@ class Winch(AsyncBase):
 
         Parameters
         ----------
-        instance : uint32_t
+        instance : int
 
         Raises
         ------
@@ -710,7 +710,7 @@ class Winch(AsyncBase):
 
         Parameters
         ----------
-        instance : uint32_t
+        instance : int
 
         Raises
         ------
@@ -733,7 +733,7 @@ class Winch(AsyncBase):
 
         Parameters
         ----------
-        instance : uint32_t
+        instance : int
 
         Raises
         ------
@@ -756,7 +756,7 @@ class Winch(AsyncBase):
 
         Parameters
         ----------
-        instance : uint32_t
+        instance : int
 
         Raises
         ------
@@ -781,7 +781,7 @@ class Winch(AsyncBase):
 
         Parameters
         ----------
-        instance : uint32_t
+        instance : int
 
         Raises
         ------
@@ -804,7 +804,7 @@ class Winch(AsyncBase):
 
         Parameters
         ----------
-        instance : uint32_t
+        instance : int
 
         Raises
         ------
@@ -827,7 +827,7 @@ class Winch(AsyncBase):
 
         Parameters
         ----------
-        instance : uint32_t
+        instance : int
 
         Raises
         ------

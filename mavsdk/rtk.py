@@ -12,7 +12,7 @@ class RtcmData:
 
     Parameters
     ----------
-    data_base64 : std::string
+    data_base64 : str
          The data encoded as a base64 string
 
     """
@@ -57,7 +57,7 @@ class RtkResult:
     result : Result
          Result enum value
 
-    result_str : std::string
+    result_str : str
          Human-readable English string describing the result
 
     """

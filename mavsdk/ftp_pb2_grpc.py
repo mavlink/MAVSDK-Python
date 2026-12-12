@@ -46,10 +46,22 @@ class FtpServiceStub(object):
             response_deserializer=ftp_dot_ftp__pb2.DownloadResponse.FromString,
             _registered_method=True,
         )
+        self.CancelDownload = channel.unary_unary(
+            "/mavsdk.rpc.ftp.FtpService/CancelDownload",
+            request_serializer=ftp_dot_ftp__pb2.CancelDownloadRequest.SerializeToString,
+            response_deserializer=ftp_dot_ftp__pb2.CancelDownloadResponse.FromString,
+            _registered_method=True,
+        )
         self.SubscribeUpload = channel.unary_stream(
             "/mavsdk.rpc.ftp.FtpService/SubscribeUpload",
             request_serializer=ftp_dot_ftp__pb2.SubscribeUploadRequest.SerializeToString,
             response_deserializer=ftp_dot_ftp__pb2.UploadResponse.FromString,
+            _registered_method=True,
+        )
+        self.CancelUpload = channel.unary_unary(
+            "/mavsdk.rpc.ftp.FtpService/CancelUpload",
+            request_serializer=ftp_dot_ftp__pb2.CancelUploadRequest.SerializeToString,
+            response_deserializer=ftp_dot_ftp__pb2.CancelUploadResponse.FromString,
             _registered_method=True,
         )
         self.ListDirectory = channel.unary_unary(
@@ -109,9 +121,35 @@ class FtpServiceServicer(object):
         context.set_details("Method not implemented!")
         raise NotImplementedError("Method not implemented!")
 
+    def CancelDownload(self, request, context):
+        """
+        Cancels the downloads started with this plugin: the one in progress and the queued ones.
+
+        Returns Success, also if there is nothing to cancel. The callback of each
+        cancelled download is called once with Cancelled: a queued one right away,
+        the one in progress once the vehicle has closed the file or stopped
+        answering. The partially downloaded local file is deleted.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details("Method not implemented!")
+        raise NotImplementedError("Method not implemented!")
+
     def SubscribeUpload(self, request, context):
         """
         Uploads local file to remote directory.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details("Method not implemented!")
+        raise NotImplementedError("Method not implemented!")
+
+    def CancelUpload(self, request, context):
+        """
+        Cancels the uploads started with this plugin: the one in progress and the queued ones.
+
+        Returns Success, also if there is nothing to cancel. The callback of each
+        cancelled upload is called once with Cancelled: a queued one right away,
+        the one in progress once the vehicle has closed the file or stopped
+        answering. The partially written file stays on the vehicle.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details("Method not implemented!")
@@ -181,10 +219,20 @@ def add_FtpServiceServicer_to_server(servicer, server):
             request_deserializer=ftp_dot_ftp__pb2.SubscribeDownloadRequest.FromString,
             response_serializer=ftp_dot_ftp__pb2.DownloadResponse.SerializeToString,
         ),
+        "CancelDownload": grpc.unary_unary_rpc_method_handler(
+            servicer.CancelDownload,
+            request_deserializer=ftp_dot_ftp__pb2.CancelDownloadRequest.FromString,
+            response_serializer=ftp_dot_ftp__pb2.CancelDownloadResponse.SerializeToString,
+        ),
         "SubscribeUpload": grpc.unary_stream_rpc_method_handler(
             servicer.SubscribeUpload,
             request_deserializer=ftp_dot_ftp__pb2.SubscribeUploadRequest.FromString,
             response_serializer=ftp_dot_ftp__pb2.UploadResponse.SerializeToString,
+        ),
+        "CancelUpload": grpc.unary_unary_rpc_method_handler(
+            servicer.CancelUpload,
+            request_deserializer=ftp_dot_ftp__pb2.CancelUploadRequest.FromString,
+            response_serializer=ftp_dot_ftp__pb2.CancelUploadResponse.SerializeToString,
         ),
         "ListDirectory": grpc.unary_unary_rpc_method_handler(
             servicer.ListDirectory,
@@ -268,6 +316,36 @@ class FtpService(object):
         )
 
     @staticmethod
+    def CancelDownload(
+        request,
+        target,
+        options=(),
+        channel_credentials=None,
+        call_credentials=None,
+        insecure=False,
+        compression=None,
+        wait_for_ready=None,
+        timeout=None,
+        metadata=None,
+    ):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            "/mavsdk.rpc.ftp.FtpService/CancelDownload",
+            ftp_dot_ftp__pb2.CancelDownloadRequest.SerializeToString,
+            ftp_dot_ftp__pb2.CancelDownloadResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True,
+        )
+
+    @staticmethod
     def SubscribeUpload(
         request,
         target,
@@ -286,6 +364,36 @@ class FtpService(object):
             "/mavsdk.rpc.ftp.FtpService/SubscribeUpload",
             ftp_dot_ftp__pb2.SubscribeUploadRequest.SerializeToString,
             ftp_dot_ftp__pb2.UploadResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True,
+        )
+
+    @staticmethod
+    def CancelUpload(
+        request,
+        target,
+        options=(),
+        channel_credentials=None,
+        call_credentials=None,
+        insecure=False,
+        compression=None,
+        wait_for_ready=None,
+        timeout=None,
+        metadata=None,
+    ):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            "/mavsdk.rpc.ftp.FtpService/CancelUpload",
+            ftp_dot_ftp__pb2.CancelUploadRequest.SerializeToString,
+            ftp_dot_ftp__pb2.CancelUploadResponse.FromString,
             options,
             channel_credentials,
             insecure,

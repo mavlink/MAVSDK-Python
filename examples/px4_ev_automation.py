@@ -13,7 +13,7 @@ More information:
 """
 
 import asyncio
-from mavsdk import System
+from mavsdk_grpc import System
 
 
 async def set_params(system, params, announcement):
@@ -90,8 +90,6 @@ async def main():
 
     # Wait for the tasks to complete
     await asyncio.gather(*running_tasks)
-
-    await drone.close()
 
 
 if __name__ == "__main__":
