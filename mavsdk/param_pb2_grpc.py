@@ -86,6 +86,12 @@ class ParamServiceStub(object):
             response_deserializer=param_dot_param__pb2.SelectComponentResponse.FromString,
             _registered_method=True,
         )
+        self.ClearCache = channel.unary_unary(
+            "/mavsdk.rpc.param.ParamService/ClearCache",
+            request_serializer=param_dot_param__pb2.ClearCacheRequest.SerializeToString,
+            response_deserializer=param_dot_param__pb2.ClearCacheResponse.FromString,
+            _registered_method=True,
+        )
 
 
 class ParamServiceServicer(object):
@@ -169,6 +175,18 @@ class ParamServiceServicer(object):
         context.set_details("Method not implemented!")
         raise NotImplementedError("Method not implemented!")
 
+    def ClearCache(self, request, context):
+        """
+        Clear the parameter cache of the selected component.
+
+        Parameters are cached on disk so that GetAllParams can skip the download
+        if they have not changed. After clearing the cache, the next GetAllParams
+        downloads all parameters from the vehicle again.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details("Method not implemented!")
+        raise NotImplementedError("Method not implemented!")
+
 
 def add_ParamServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -211,6 +229,11 @@ def add_ParamServiceServicer_to_server(servicer, server):
             servicer.SelectComponent,
             request_deserializer=param_dot_param__pb2.SelectComponentRequest.FromString,
             response_serializer=param_dot_param__pb2.SelectComponentResponse.SerializeToString,
+        ),
+        "ClearCache": grpc.unary_unary_rpc_method_handler(
+            servicer.ClearCache,
+            request_deserializer=param_dot_param__pb2.ClearCacheRequest.FromString,
+            response_serializer=param_dot_param__pb2.ClearCacheResponse.SerializeToString,
         ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -455,6 +478,36 @@ class ParamService(object):
             "/mavsdk.rpc.param.ParamService/SelectComponent",
             param_dot_param__pb2.SelectComponentRequest.SerializeToString,
             param_dot_param__pb2.SelectComponentResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True,
+        )
+
+    @staticmethod
+    def ClearCache(
+        request,
+        target,
+        options=(),
+        channel_credentials=None,
+        call_credentials=None,
+        insecure=False,
+        compression=None,
+        wait_for_ready=None,
+        timeout=None,
+        metadata=None,
+    ):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            "/mavsdk.rpc.param.ParamService/ClearCache",
+            param_dot_param__pb2.ClearCacheRequest.SerializeToString,
+            param_dot_param__pb2.ClearCacheResponse.FromString,
             options,
             channel_credentials,
             insecure,

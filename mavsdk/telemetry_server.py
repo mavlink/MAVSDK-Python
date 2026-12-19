@@ -2219,7 +2219,7 @@ class MagneticFieldFrd:
          Magnetic field in forward direction measured in Gauss
 
     right_gauss : float
-         Magnetic field in East direction measured in Gauss
+         Magnetic field in right direction measured in Gauss
 
     down_gauss : float
          Magnetic field in Down direction measured in Gauss

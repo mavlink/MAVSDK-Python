@@ -74,6 +74,12 @@ class CalibrationServiceStub(object):
             response_deserializer=calibration_dot_calibration__pb2.CancelResponse.FromString,
             _registered_method=True,
         )
+        self.ConfirmVehiclePosition = channel.unary_unary(
+            "/mavsdk.rpc.calibration.CalibrationService/ConfirmVehiclePosition",
+            request_serializer=calibration_dot_calibration__pb2.ConfirmVehiclePositionRequest.SerializeToString,
+            response_deserializer=calibration_dot_calibration__pb2.ConfirmVehiclePositionResponse.FromString,
+            _registered_method=True,
+        )
 
 
 class CalibrationServiceServicer(object):
@@ -115,6 +121,19 @@ class CalibrationServiceServicer(object):
         context.set_details("Method not implemented!")
         raise NotImplementedError("Method not implemented!")
 
+    def ConfirmVehiclePosition(self, request, context):
+        """
+        Confirm that the vehicle is in the position requested during accelerometer calibration.
+
+        ArduPilot waits for this confirmation before it samples each position. Call it once the
+        vehicle is placed and still, whenever the progress data has 'awaiting_confirmation' set.
+
+        Not used for PX4, which detects the vehicle position by itself. Returns 'Unsupported' there.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details("Method not implemented!")
+        raise NotImplementedError("Method not implemented!")
+
 
 def add_CalibrationServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -147,6 +166,11 @@ def add_CalibrationServiceServicer_to_server(servicer, server):
             servicer.Cancel,
             request_deserializer=calibration_dot_calibration__pb2.CancelRequest.FromString,
             response_serializer=calibration_dot_calibration__pb2.CancelResponse.SerializeToString,
+        ),
+        "ConfirmVehiclePosition": grpc.unary_unary_rpc_method_handler(
+            servicer.ConfirmVehiclePosition,
+            request_deserializer=calibration_dot_calibration__pb2.ConfirmVehiclePositionRequest.FromString,
+            response_serializer=calibration_dot_calibration__pb2.ConfirmVehiclePositionResponse.SerializeToString,
         ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -331,6 +355,36 @@ class CalibrationService(object):
             "/mavsdk.rpc.calibration.CalibrationService/Cancel",
             calibration_dot_calibration__pb2.CancelRequest.SerializeToString,
             calibration_dot_calibration__pb2.CancelResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True,
+        )
+
+    @staticmethod
+    def ConfirmVehiclePosition(
+        request,
+        target,
+        options=(),
+        channel_credentials=None,
+        call_credentials=None,
+        insecure=False,
+        compression=None,
+        wait_for_ready=None,
+        timeout=None,
+        metadata=None,
+    ):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            "/mavsdk.rpc.calibration.CalibrationService/ConfirmVehiclePosition",
+            calibration_dot_calibration__pb2.ConfirmVehiclePositionRequest.SerializeToString,
+            calibration_dot_calibration__pb2.ConfirmVehiclePositionResponse.FromString,
             options,
             channel_credentials,
             insecure,

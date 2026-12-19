@@ -45,3 +45,4 @@ Plugins
    mavlink_direct_server
    modes
    modes_server
+   remote_id
