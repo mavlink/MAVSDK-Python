@@ -53,19 +53,32 @@ class IntParam:
     value : int
          Value of the parameter
 
+    default_value : int
+         Default value of the parameter, only valid if has_default_value is set
+
+    has_default_value : bool
+         Whether the default value is known
+
     """
 
-    def __init__(self, name, value):
+    def __init__(self, name, value, default_value, has_default_value):
         """Initializes the IntParam object"""
         self.name = name
         self.value = value
+        self.default_value = default_value
+        self.has_default_value = has_default_value
 
     def __eq__(self, to_compare):
         """Checks if two IntParam are the same"""
         try:
             # Try to compare - this likely fails when it is compared to a non
             # IntParam object
-            return (self.name == to_compare.name) and (self.value == to_compare.value)
+            return (
+                (self.name == to_compare.name)
+                and (self.value == to_compare.value)
+                and (self.default_value == to_compare.default_value)
+                and (self.has_default_value == to_compare.has_default_value)
+            )
 
         except AttributeError:
             return False
@@ -73,7 +86,12 @@ class IntParam:
     def __str__(self):
         """IntParam in string representation"""
         struct_repr = ", ".join(
-            ["name: " + str(self.name), "value: " + str(self.value)]
+            [
+                "name: " + str(self.name),
+                "value: " + str(self.value),
+                "default_value: " + str(self.default_value),
+                "has_default_value: " + str(self.has_default_value),
+            ]
         )
 
         return f"IntParam: [{struct_repr}]"
@@ -81,7 +99,12 @@ class IntParam:
     @staticmethod
     def translate_from_rpc(rpcIntParam):
         """Translates a gRPC struct to the SDK equivalent"""
-        return IntParam(rpcIntParam.name, rpcIntParam.value)
+        return IntParam(
+            rpcIntParam.name,
+            rpcIntParam.value,
+            rpcIntParam.default_value,
+            rpcIntParam.has_default_value,
+        )
 
     def translate_to_rpc(self, rpcIntParam):
         """Translates this SDK object into its gRPC equivalent"""
@@ -89,6 +112,10 @@ class IntParam:
         rpcIntParam.name = self.name
 
         rpcIntParam.value = self.value
+
+        rpcIntParam.default_value = self.default_value
+
+        rpcIntParam.has_default_value = self.has_default_value
 
 
 class FloatParam:
@@ -103,19 +130,32 @@ class FloatParam:
     value : float
          Value of the parameter
 
+    default_value : float
+         Default value of the parameter, only valid if has_default_value is set
+
+    has_default_value : bool
+         Whether the default value is known
+
     """
 
-    def __init__(self, name, value):
+    def __init__(self, name, value, default_value, has_default_value):
         """Initializes the FloatParam object"""
         self.name = name
         self.value = value
+        self.default_value = default_value
+        self.has_default_value = has_default_value
 
     def __eq__(self, to_compare):
         """Checks if two FloatParam are the same"""
         try:
             # Try to compare - this likely fails when it is compared to a non
             # FloatParam object
-            return (self.name == to_compare.name) and (self.value == to_compare.value)
+            return (
+                (self.name == to_compare.name)
+                and (self.value == to_compare.value)
+                and (self.default_value == to_compare.default_value)
+                and (self.has_default_value == to_compare.has_default_value)
+            )
 
         except AttributeError:
             return False
@@ -123,7 +163,12 @@ class FloatParam:
     def __str__(self):
         """FloatParam in string representation"""
         struct_repr = ", ".join(
-            ["name: " + str(self.name), "value: " + str(self.value)]
+            [
+                "name: " + str(self.name),
+                "value: " + str(self.value),
+                "default_value: " + str(self.default_value),
+                "has_default_value: " + str(self.has_default_value),
+            ]
         )
 
         return f"FloatParam: [{struct_repr}]"
@@ -131,7 +176,12 @@ class FloatParam:
     @staticmethod
     def translate_from_rpc(rpcFloatParam):
         """Translates a gRPC struct to the SDK equivalent"""
-        return FloatParam(rpcFloatParam.name, rpcFloatParam.value)
+        return FloatParam(
+            rpcFloatParam.name,
+            rpcFloatParam.value,
+            rpcFloatParam.default_value,
+            rpcFloatParam.has_default_value,
+        )
 
     def translate_to_rpc(self, rpcFloatParam):
         """Translates this SDK object into its gRPC equivalent"""
@@ -139,6 +189,10 @@ class FloatParam:
         rpcFloatParam.name = self.name
 
         rpcFloatParam.value = self.value
+
+        rpcFloatParam.default_value = self.default_value
+
+        rpcFloatParam.has_default_value = self.has_default_value
 
 
 class CustomParam:
@@ -764,3 +818,25 @@ class Param(AsyncBase):
             raise ParamError(
                 result, "select_component()", component_id, protocol_version
             )
+
+    async def clear_cache(self):
+        """
+        Clear the parameter cache of the selected component.
+
+        Parameters are cached on disk so that GetAllParams can skip the download
+        if they have not changed. After clearing the cache, the next GetAllParams
+        downloads all parameters from the vehicle again.
+
+        Raises
+        ------
+        ParamError
+            If the request fails. The error contains the reason for the failure.
+        """
+
+        request = param_pb2.ClearCacheRequest()
+        response = await self._stub.ClearCache(request)
+
+        result = self._extract_result(response)
+
+        if result.result != ParamResult.Result.SUCCESS:
+            raise ParamError(result, "clear_cache()")

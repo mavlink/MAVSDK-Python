@@ -108,7 +108,7 @@ class FloatParam:
 
 class CustomParam:
     """
-    Type for float parameters.
+    Type for custom parameters.
 
     Parameters
     ----------
@@ -284,7 +284,7 @@ class ParamServerResult:
              No system available
 
         PARAM_VALUE_TOO_LONG
-             Parameter name too long (> 128)
+             Parameter value too long (> 128)
 
         PARAM_PROVIDED_TOO_LATE
              New params have to be provided before the param set is locked down
