@@ -201,14 +201,25 @@ class ProgressData:
     status_text : str
          Instruction text
 
+    awaiting_confirmation : bool
+         Whether the vehicle waits for 'confirm_vehicle_position' (ArduPilot accelerometer calibration only, never set for PX4)
+
     """
 
-    def __init__(self, has_progress, progress, has_status_text, status_text):
+    def __init__(
+        self,
+        has_progress,
+        progress,
+        has_status_text,
+        status_text,
+        awaiting_confirmation,
+    ):
         """Initializes the ProgressData object"""
         self.has_progress = has_progress
         self.progress = progress
         self.has_status_text = has_status_text
         self.status_text = status_text
+        self.awaiting_confirmation = awaiting_confirmation
 
     def __eq__(self, to_compare):
         """Checks if two ProgressData are the same"""
@@ -220,6 +231,7 @@ class ProgressData:
                 and (self.progress == to_compare.progress)
                 and (self.has_status_text == to_compare.has_status_text)
                 and (self.status_text == to_compare.status_text)
+                and (self.awaiting_confirmation == to_compare.awaiting_confirmation)
             )
 
         except AttributeError:
@@ -233,6 +245,7 @@ class ProgressData:
                 "progress: " + str(self.progress),
                 "has_status_text: " + str(self.has_status_text),
                 "status_text: " + str(self.status_text),
+                "awaiting_confirmation: " + str(self.awaiting_confirmation),
             ]
         )
 
@@ -246,6 +259,7 @@ class ProgressData:
             rpcProgressData.progress,
             rpcProgressData.has_status_text,
             rpcProgressData.status_text,
+            rpcProgressData.awaiting_confirmation,
         )
 
     def translate_to_rpc(self, rpcProgressData):
@@ -258,6 +272,8 @@ class ProgressData:
         rpcProgressData.has_status_text = self.has_status_text
 
         rpcProgressData.status_text = self.status_text
+
+        rpcProgressData.awaiting_confirmation = self.awaiting_confirmation
 
 
 class CalibrationError(Exception):
@@ -510,3 +526,26 @@ class Calibration(AsyncBase):
 
         if result.result != CalibrationResult.Result.SUCCESS:
             raise CalibrationError(result, "cancel()")
+
+    async def confirm_vehicle_position(self):
+        """
+        Confirm that the vehicle is in the position requested during accelerometer calibration.
+
+        ArduPilot waits for this confirmation before it samples each position. Call it once the
+        vehicle is placed and still, whenever the progress data has 'awaiting_confirmation' set.
+
+        Not used for PX4, which detects the vehicle position by itself. Returns 'Unsupported' there.
+
+        Raises
+        ------
+        CalibrationError
+            If the request fails. The error contains the reason for the failure.
+        """
+
+        request = calibration_pb2.ConfirmVehiclePositionRequest()
+        response = await self._stub.ConfirmVehiclePosition(request)
+
+        result = self._extract_result(response)
+
+        if result.result != CalibrationResult.Result.SUCCESS:
+            raise CalibrationError(result, "confirm_vehicle_position()")

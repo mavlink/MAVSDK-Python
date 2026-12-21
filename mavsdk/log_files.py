@@ -128,7 +128,7 @@ class LogFilesResult:
 
     class Result(Enum):
         """
-        Possible results returned for calibration commands
+        Possible results returned for log file requests
 
         Values
         ------

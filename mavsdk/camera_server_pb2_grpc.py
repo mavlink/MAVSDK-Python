@@ -458,7 +458,7 @@ class CameraServerServiceServicer(object):
         raise NotImplementedError("Method not implemented!")
 
     def RespondStartVideo(self, request, context):
-        """Subscribe to stop video requests. Each request received should respond using StopVideoResponse"""
+        """Respond to start video request from SubscribeStartVideo."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details("Method not implemented!")
         raise NotImplementedError("Method not implemented!")

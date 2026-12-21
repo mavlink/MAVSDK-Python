@@ -72,10 +72,10 @@ class RelayCommand(Enum):
     Values
     ------
     ON
-         Turn the relay off
+         Turn the relay on
 
     OFF
-         Turn the relay on.
+         Turn the relay off.
 
     """
 

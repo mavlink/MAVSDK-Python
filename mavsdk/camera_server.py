@@ -297,7 +297,7 @@ class VideoStreaming:
     Parameters
     ----------
     has_rtsp_server : bool
-         True if the capture was successful
+         True if the camera has an RTSP server
 
     rtsp_uri : str
          RTSP URI (e.g. rtsp://192.168.1.42:8554/live)
@@ -1234,7 +1234,7 @@ class TrackPoint:
          Point to track y value (normalized 0..1, 0 is top, 1 is bottom).
 
     radius : float
-         Point to track y value (normalized 0..1, 0 is top, 1 is bottom).
+         Point radius (normalized 0..1, 0 is one pixel, 1 is full image width).
 
     """
 
@@ -1552,7 +1552,7 @@ class CameraServer(AsyncBase):
 
     async def respond_start_video(self, start_video_feedback):
         """
-        Subscribe to stop video requests. Each request received should respond using StopVideoResponse
+        Respond to start video request from SubscribeStartVideo.
 
         Parameters
         ----------
@@ -2732,7 +2732,7 @@ class CameraServer(AsyncBase):
         Yields
         -------
         track_rectangle : TrackRectangle
-             The point to track if a point is to be tracked
+             The rectangle to track if a rectangle is to be tracked
 
 
         """
