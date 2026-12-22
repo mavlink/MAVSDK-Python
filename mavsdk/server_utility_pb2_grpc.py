@@ -32,6 +32,8 @@ if _version_not_supported:
 class ServerUtilityServiceStub(object):
     """
     Utility for onboard MAVSDK instances for common "server" tasks.
+
+    SendStatusText is deprecated, use TelemetryServer.PublishStatusText instead.
     """
 
     def __init__(self, channel):
@@ -51,10 +53,12 @@ class ServerUtilityServiceStub(object):
 class ServerUtilityServiceServicer(object):
     """
     Utility for onboard MAVSDK instances for common "server" tasks.
+
+    SendStatusText is deprecated, use TelemetryServer.PublishStatusText instead.
     """
 
     def SendStatusText(self, request, context):
-        """Sends a statustext."""
+        """Sends a statustext (deprecated, use TelemetryServer.PublishStatusText instead)"""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details("Method not implemented!")
         raise NotImplementedError("Method not implemented!")
@@ -81,6 +85,8 @@ def add_ServerUtilityServiceServicer_to_server(servicer, server):
 class ServerUtilityService(object):
     """
     Utility for onboard MAVSDK instances for common "server" tasks.
+
+    SendStatusText is deprecated, use TelemetryServer.PublishStatusText instead.
     """
 
     @staticmethod
