@@ -170,7 +170,7 @@ async def run():
     print("-- Performing trajectory")
     total_duration = waypoints[-1][0]
     # Total duration is the time of the last waypoint
-    t = 0  # Initialize time variable
+    t = 0.0  # Initialize time variable
     last_mode = 0
     while t <= total_duration:
         current_waypoint = get_current_waypoint(waypoints, t)
@@ -190,9 +190,11 @@ async def run():
         # in the default build for MAVSDK-Python Installation with pip3
         # If you need to input acceleration,
         # you should build MAVSDK for yourself.
+        north_m, east_m, down_m = position
+        north_m_s, east_m_s, down_m_s = velocity
         await drone.offboard.set_position_velocity_ned(
-            PositionNedYaw(*position, current_waypoint[10]),
-            VelocityNedYaw(*velocity, current_waypoint[10]),
+            PositionNedYaw(north_m, east_m, down_m, current_waypoint[10]),
+            VelocityNedYaw(north_m_s, east_m_s, down_m_s, current_waypoint[10]),
         )
         # await drone.offboard.set_position_velocity_acceleration_ned(
         #     PositionNedYaw(*position, current_waypoint[10]),

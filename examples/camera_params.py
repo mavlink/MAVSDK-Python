@@ -4,7 +4,7 @@ import asyncio
 
 from aioconsole import ainput
 from mavsdk_grpc import System
-from mavsdk_grpc.camera import CameraError, Mode, Option, Setting
+from mavsdk_grpc.camera import CameraError, Mode, Option, Setting, SettingOptions
 
 
 usage_str = """
@@ -16,8 +16,8 @@ Usage:
 """
 
 camera_mode = Mode.UNKNOWN
-current_settings = []
-possible_setting_options = []
+current_settings: list[Setting] = []
+possible_setting_options: list[SettingOptions] = []
 
 
 async def run():
