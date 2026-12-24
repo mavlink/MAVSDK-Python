@@ -38,6 +38,7 @@ from . import modes_server
 from . import offboard
 from . import param
 from . import param_server
+from . import remote_id
 from . import rtk
 from . import server_utility
 from . import shell
@@ -281,6 +282,7 @@ class System:
         self._plugins["offboard"] = offboard.Offboard(plugin_manager)
         self._plugins["param"] = param.Param(plugin_manager)
         self._plugins["param_server"] = param_server.ParamServer(plugin_manager)
+        self._plugins["remote_id"] = remote_id.RemoteId(plugin_manager)
         self._plugins["rtk"] = rtk.Rtk(plugin_manager)
         self._plugins["server_utility"] = server_utility.ServerUtility(plugin_manager)
         self._plugins["shell"] = shell.Shell(plugin_manager)
@@ -492,6 +494,12 @@ class System:
         if "param_server" not in self._plugins:
             raise RuntimeError(self.error_uninitialized("ParamServer"))
         return self._plugins["param_server"]
+
+    @property
+    def remote_id(self) -> remote_id.RemoteId:
+        if "remote_id" not in self._plugins:
+            raise RuntimeError(self.error_uninitialized("RemoteId"))
+        return self._plugins["remote_id"]
 
     @property
     def rtk(self) -> rtk.Rtk:
