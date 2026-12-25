@@ -1,0 +1,9 @@
+{#- Python type annotation for a TypeInfo (see protoc_gen_mavsdk/type_info.py) -#}
+{% macro pytype(t) -%}
+{%- if t.is_primitive -%}
+{%- set base = t.inner_name -%}
+{%- else -%}
+{%- set base = (t.parent_type.upper_camel_case ~ "." if t.parent_type else "") ~ t.inner_name.upper_camel_case -%}
+{%- endif -%}
+{%- if t.is_repeated -%}list[{{ base }}]{%- else -%}{{ base }}{%- endif -%}
+{%- endmacro %}

@@ -1,3 +1,4 @@
+{% import "types.j2" as t %}
 class {{ name.upper_camel_case }}:
     """
  {{ indent(struct_description, 1) }}
@@ -17,7 +18,7 @@ class {{ name.upper_camel_case }}:
     def __init__(
             self,
             {%- for field in fields %}
-            {{ field.name.lower_snake_case }}{{ "," if not loop.last }}
+            {{ field.name.lower_snake_case }}: {{ t.pytype(field.type_info) }}{{ "," if not loop.last }}
             {%- endfor %}):
         """ Initializes the {{ name.upper_camel_case }} object """
         {%- for field in fields %}
@@ -69,15 +70,13 @@ class {{ name.upper_camel_case }}:
         {% for field in fields %}
         {% if field.type_info.is_repeated %}
             {% if field.type_info.is_primitive %}
-        for elem in self.{{ field.name.lower_snake_case}}:
-          rpc{{ name.upper_camel_case }}.{{ field.name.lower_snake_case }}.append(elem)
+        rpc{{ name.upper_camel_case }}.{{ field.name.lower_snake_case }}.extend(self.{{ field.name.lower_snake_case }})
             {% else %}
                 {% if field.type_info.is_enum %}
-        rpc_elems_list = [elem.translate_to_rpc() for elem in self.{{ field.name.lower_snake_case }}]
-        rpc{{ name.upper_camel_case }}.{{ field.name.lower_snake_case }}.extend(rpc_elems_list)
+        rpc{{ name.upper_camel_case }}.{{ field.name.lower_snake_case }}.extend(elem.translate_to_rpc() for elem in self.{{ field.name.lower_snake_case }})
                 {% else %}
-        for elem in self.{{ field.name.lower_snake_case }}:
-            elem.translate_to_rpc(rpc{{ name.upper_camel_case }}.{{ field.name.lower_snake_case }}.add())
+        for {{ field.name.lower_snake_case }}_elem in self.{{ field.name.lower_snake_case }}:
+            {{ field.name.lower_snake_case }}_elem.translate_to_rpc(rpc{{ name.upper_camel_case }}.{{ field.name.lower_snake_case }}.add())
                 {% endif %}
             {% endif %}
         {% else %}
