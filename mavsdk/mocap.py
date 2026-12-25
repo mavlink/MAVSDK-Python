@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import mocap_pb2, mocap_pb2_grpc
 from enum import Enum
@@ -23,7 +27,7 @@ class PositionBody:
 
     """
 
-    def __init__(self, x_m, y_m, z_m):
+    def __init__(self, x_m: float, y_m: float, z_m: float):
         """Initializes the PositionBody object"""
         self.x_m = x_m
         self.y_m = y_m
@@ -85,7 +89,7 @@ class AngleBody:
 
     """
 
-    def __init__(self, roll_rad, pitch_rad, yaw_rad):
+    def __init__(self, roll_rad: float, pitch_rad: float, yaw_rad: float):
         """Initializes the AngleBody object"""
         self.roll_rad = roll_rad
         self.pitch_rad = pitch_rad
@@ -151,7 +155,7 @@ class SpeedBody:
 
     """
 
-    def __init__(self, x_m_s, y_m_s, z_m_s):
+    def __init__(self, x_m_s: float, y_m_s: float, z_m_s: float):
         """Initializes the SpeedBody object"""
         self.x_m_s = x_m_s
         self.y_m_s = y_m_s
@@ -215,7 +219,7 @@ class SpeedNed:
 
     """
 
-    def __init__(self, north_m_s, east_m_s, down_m_s):
+    def __init__(self, north_m_s: float, east_m_s: float, down_m_s: float):
         """Initializes the SpeedNed object"""
         self.north_m_s = north_m_s
         self.east_m_s = east_m_s
@@ -281,7 +285,7 @@ class AngularVelocityBody:
 
     """
 
-    def __init__(self, roll_rad_s, pitch_rad_s, yaw_rad_s):
+    def __init__(self, roll_rad_s: float, pitch_rad_s: float, yaw_rad_s: float):
         """Initializes the AngularVelocityBody object"""
         self.roll_rad_s = roll_rad_s
         self.pitch_rad_s = pitch_rad_s
@@ -346,7 +350,7 @@ class Covariance:
 
     """
 
-    def __init__(self, covariance_matrix):
+    def __init__(self, covariance_matrix: list[float]):
         """Initializes the Covariance object"""
         self.covariance_matrix = covariance_matrix
 
@@ -374,8 +378,7 @@ class Covariance:
     def translate_to_rpc(self, rpcCovariance):
         """Translates this SDK object into its gRPC equivalent"""
 
-        for elem in self.covariance_matrix:
-            rpcCovariance.covariance_matrix.append(elem)
+        rpcCovariance.covariance_matrix.extend(self.covariance_matrix)
 
 
 class Quaternion:
@@ -405,7 +408,7 @@ class Quaternion:
 
     """
 
-    def __init__(self, w, x, y, z):
+    def __init__(self, w: float, x: float, y: float, z: float):
         """Initializes the Quaternion object"""
         self.w = w
         self.x = x
@@ -483,7 +486,12 @@ class VisionPositionEstimate:
     """
 
     def __init__(
-        self, time_usec, position_body, angle_body, pose_covariance, reset_counter
+        self,
+        time_usec: int,
+        position_body: PositionBody,
+        angle_body: AngleBody,
+        pose_covariance: Covariance,
+        reset_counter: int,
     ):
         """Initializes the VisionPositionEstimate object"""
         self.time_usec = time_usec
@@ -567,7 +575,13 @@ class VisionSpeedEstimate:
 
     """
 
-    def __init__(self, time_usec, speed_ned, speed_covariance, reset_counter):
+    def __init__(
+        self,
+        time_usec: int,
+        speed_ned: SpeedNed,
+        speed_covariance: Covariance,
+        reset_counter: int,
+    ):
         """Initializes the VisionSpeedEstimate object"""
         self.time_usec = time_usec
         self.speed_ned = speed_ned
@@ -644,7 +658,13 @@ class AttitudePositionMocap:
 
     """
 
-    def __init__(self, time_usec, q, position_body, pose_covariance):
+    def __init__(
+        self,
+        time_usec: int,
+        q: Quaternion,
+        position_body: PositionBody,
+        pose_covariance: Covariance,
+    ):
         """Initializes the AttitudePositionMocap object"""
         self.time_usec = time_usec
         self.q = q
@@ -868,17 +888,17 @@ class Odometry:
 
     def __init__(
         self,
-        time_usec,
-        frame_id,
-        position_body,
-        q,
-        speed_body,
-        angular_velocity_body,
-        pose_covariance,
-        velocity_covariance,
-        reset_counter,
-        estimator_type,
-        quality_percent,
+        time_usec: int,
+        frame_id: Odometry.MavFrame,
+        position_body: PositionBody,
+        q: Quaternion,
+        speed_body: SpeedBody,
+        angular_velocity_body: AngularVelocityBody,
+        pose_covariance: Covariance,
+        velocity_covariance: Covariance,
+        reset_counter: int,
+        estimator_type: Odometry.MavEstimatorType,
+        quality_percent: int,
     ):
         """Initializes the Odometry object"""
         self.time_usec = time_usec
@@ -1058,7 +1078,7 @@ class MocapResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: MocapResult.Result, result_str: str):
         """Initializes the MocapResult object"""
         self.result = result
         self.result_str = result_str
@@ -1131,7 +1151,9 @@ class Mocap(AsyncBase):
         """Returns the response status and description"""
         return MocapResult.translate_from_rpc(response.mocap_result)
 
-    async def set_vision_position_estimate(self, vision_position_estimate):
+    async def set_vision_position_estimate(
+        self, vision_position_estimate: VisionPositionEstimate
+    ) -> None:
         """
         Send Global position/attitude estimate from a vision source.
 
@@ -1159,7 +1181,9 @@ class Mocap(AsyncBase):
                 result, "set_vision_position_estimate()", vision_position_estimate
             )
 
-    async def set_vision_speed_estimate(self, vision_speed_estimate):
+    async def set_vision_speed_estimate(
+        self, vision_speed_estimate: VisionSpeedEstimate
+    ) -> None:
         """
         Send Global speed estimate from a vision source.
 
@@ -1187,7 +1211,9 @@ class Mocap(AsyncBase):
                 result, "set_vision_speed_estimate()", vision_speed_estimate
             )
 
-    async def set_attitude_position_mocap(self, attitude_position_mocap):
+    async def set_attitude_position_mocap(
+        self, attitude_position_mocap: AttitudePositionMocap
+    ) -> None:
         """
         Send motion capture attitude and position.
 
@@ -1215,7 +1241,7 @@ class Mocap(AsyncBase):
                 result, "set_attitude_position_mocap()", attitude_position_mocap
             )
 
-    async def set_odometry(self, odometry):
+    async def set_odometry(self, odometry: Odometry) -> None:
         """
         Send odometry information with an external interface.
 

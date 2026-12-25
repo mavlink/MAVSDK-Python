@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import mission_raw_pb2, mission_raw_pb2_grpc
 from enum import Enum
@@ -55,19 +59,19 @@ class MissionItem:
 
     def __init__(
         self,
-        seq,
-        frame,
-        command,
-        current,
-        autocontinue,
-        param1,
-        param2,
-        param3,
-        param4,
-        x,
-        y,
-        z,
-        mission_type,
+        seq: int,
+        frame: int,
+        command: int,
+        current: int,
+        autocontinue: int,
+        param1: float,
+        param2: float,
+        param3: float,
+        param4: float,
+        x: int,
+        y: int,
+        z: float,
+        mission_type: int,
     ):
         """Initializes the MissionItem object"""
         self.seq = seq
@@ -190,7 +194,7 @@ class MissionPlan:
 
     """
 
-    def __init__(self, mission_items):
+    def __init__(self, mission_items: list[MissionItem]):
         """Initializes the MissionPlan object"""
         self.mission_items = mission_items
 
@@ -223,8 +227,8 @@ class MissionPlan:
     def translate_to_rpc(self, rpcMissionPlan):
         """Translates this SDK object into its gRPC equivalent"""
 
-        for elem in self.mission_items:
-            elem.translate_to_rpc(rpcMissionPlan.mission_items.add())
+        for mission_items_elem in self.mission_items:
+            mission_items_elem.translate_to_rpc(rpcMissionPlan.mission_items.add())
 
 
 class MissionProgress:
@@ -241,7 +245,7 @@ class MissionProgress:
 
     """
 
-    def __init__(self, current, total):
+    def __init__(self, current: int, total: int):
         """Initializes the MissionProgress object"""
         self.current = current
         self.total = total
@@ -296,7 +300,12 @@ class MissionImportData:
 
     """
 
-    def __init__(self, mission_items, geofence_items, rally_items):
+    def __init__(
+        self,
+        mission_items: list[MissionItem],
+        geofence_items: list[MissionItem],
+        rally_items: list[MissionItem],
+    ):
         """Initializes the MissionImportData object"""
         self.mission_items = mission_items
         self.geofence_items = geofence_items
@@ -349,14 +358,18 @@ class MissionImportData:
     def translate_to_rpc(self, rpcMissionImportData):
         """Translates this SDK object into its gRPC equivalent"""
 
-        for elem in self.mission_items:
-            elem.translate_to_rpc(rpcMissionImportData.mission_items.add())
+        for mission_items_elem in self.mission_items:
+            mission_items_elem.translate_to_rpc(
+                rpcMissionImportData.mission_items.add()
+            )
 
-        for elem in self.geofence_items:
-            elem.translate_to_rpc(rpcMissionImportData.geofence_items.add())
+        for geofence_items_elem in self.geofence_items:
+            geofence_items_elem.translate_to_rpc(
+                rpcMissionImportData.geofence_items.add()
+            )
 
-        for elem in self.rally_items:
-            elem.translate_to_rpc(rpcMissionImportData.rally_items.add())
+        for rally_items_elem in self.rally_items:
+            rally_items_elem.translate_to_rpc(rpcMissionImportData.rally_items.add())
 
 
 class MissionRawResult:
@@ -607,7 +620,7 @@ class MissionRawResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: MissionRawResult.Result, result_str: str):
         """Initializes the MissionRawResult object"""
         self.result = result
         self.result_str = result_str
@@ -659,7 +672,7 @@ class ProgressData:
 
     """
 
-    def __init__(self, progress):
+    def __init__(self, progress: float):
         """Initializes the ProgressData object"""
         self.progress = progress
 
@@ -720,7 +733,7 @@ class MissionRaw(AsyncBase):
         """Returns the response status and description"""
         return MissionRawResult.translate_from_rpc(response.mission_raw_result)
 
-    async def upload_mission(self, mission_items):
+    async def upload_mission(self, mission_items: list[MissionItem]) -> None:
         """
         Upload a list of raw mission items to the system.
 
@@ -740,8 +753,8 @@ class MissionRaw(AsyncBase):
 
         request = mission_raw_pb2.UploadMissionRequest()
 
-        for elem in mission_items:
-            elem.translate_to_rpc(request.mission_items.add())
+        for mission_items_elem in mission_items:
+            mission_items_elem.translate_to_rpc(request.mission_items.add())
 
         response = await self._stub.UploadMission(request)
 
@@ -750,7 +763,9 @@ class MissionRaw(AsyncBase):
         if result.result != MissionRawResult.Result.SUCCESS:
             raise MissionRawError(result, "upload_mission()", mission_items)
 
-    async def upload_mission_with_progress(self, mission_plan):
+    async def upload_mission_with_progress(
+        self, mission_plan: MissionPlan
+    ) -> AsyncIterator[ProgressData]:
         """
         Upload a list of raw mission items and report upload progress.
 
@@ -801,7 +816,7 @@ class MissionRaw(AsyncBase):
         finally:
             upload_mission_with_progress_stream.cancel()
 
-    async def upload_geofence(self, mission_items):
+    async def upload_geofence(self, mission_items: list[MissionItem]) -> None:
         """
         Upload a list of geofence items to the system.
 
@@ -818,8 +833,8 @@ class MissionRaw(AsyncBase):
 
         request = mission_raw_pb2.UploadGeofenceRequest()
 
-        for elem in mission_items:
-            elem.translate_to_rpc(request.mission_items.add())
+        for mission_items_elem in mission_items:
+            mission_items_elem.translate_to_rpc(request.mission_items.add())
 
         response = await self._stub.UploadGeofence(request)
 
@@ -828,7 +843,7 @@ class MissionRaw(AsyncBase):
         if result.result != MissionRawResult.Result.SUCCESS:
             raise MissionRawError(result, "upload_geofence()", mission_items)
 
-    async def upload_rally_points(self, mission_items):
+    async def upload_rally_points(self, mission_items: list[MissionItem]) -> None:
         """
         Upload a list of rally point items to the system.
 
@@ -845,8 +860,8 @@ class MissionRaw(AsyncBase):
 
         request = mission_raw_pb2.UploadRallyPointsRequest()
 
-        for elem in mission_items:
-            elem.translate_to_rpc(request.mission_items.add())
+        for mission_items_elem in mission_items:
+            mission_items_elem.translate_to_rpc(request.mission_items.add())
 
         response = await self._stub.UploadRallyPoints(request)
 
@@ -855,7 +870,7 @@ class MissionRaw(AsyncBase):
         if result.result != MissionRawResult.Result.SUCCESS:
             raise MissionRawError(result, "upload_rally_points()", mission_items)
 
-    async def cancel_mission_upload(self):
+    async def cancel_mission_upload(self) -> None:
         """
         Cancel an ongoing mission upload.
 
@@ -873,7 +888,7 @@ class MissionRaw(AsyncBase):
         if result.result != MissionRawResult.Result.SUCCESS:
             raise MissionRawError(result, "cancel_mission_upload()")
 
-    async def download_mission(self):
+    async def download_mission(self) -> list[MissionItem]:
         """
         Download a list of raw mission items from the system (asynchronous).
 
@@ -898,7 +913,7 @@ class MissionRaw(AsyncBase):
 
         return [MissionItem.translate_from_rpc(elem) for elem in response.mission_items]
 
-    async def download_geofence(self):
+    async def download_geofence(self) -> list[MissionItem]:
         """
         Download a list of raw geofence items from the system (asynchronous).
 
@@ -925,7 +940,7 @@ class MissionRaw(AsyncBase):
             MissionItem.translate_from_rpc(elem) for elem in response.geofence_items
         ]
 
-    async def download_rallypoints(self):
+    async def download_rallypoints(self) -> list[MissionItem]:
         """
         Download a list of raw rallypoint items from the system (asynchronous).
 
@@ -952,7 +967,7 @@ class MissionRaw(AsyncBase):
             MissionItem.translate_from_rpc(elem) for elem in response.rallypoint_items
         ]
 
-    async def cancel_mission_download(self):
+    async def cancel_mission_download(self) -> None:
         """
         Cancel an ongoing mission download.
 
@@ -970,7 +985,7 @@ class MissionRaw(AsyncBase):
         if result.result != MissionRawResult.Result.SUCCESS:
             raise MissionRawError(result, "cancel_mission_download()")
 
-    async def start_mission(self):
+    async def start_mission(self) -> None:
         """
         Start the mission.
 
@@ -990,7 +1005,7 @@ class MissionRaw(AsyncBase):
         if result.result != MissionRawResult.Result.SUCCESS:
             raise MissionRawError(result, "start_mission()")
 
-    async def pause_mission(self):
+    async def pause_mission(self) -> None:
         """
         Pause the mission.
 
@@ -1013,7 +1028,7 @@ class MissionRaw(AsyncBase):
         if result.result != MissionRawResult.Result.SUCCESS:
             raise MissionRawError(result, "pause_mission()")
 
-    async def clear_mission(self):
+    async def clear_mission(self) -> None:
         """
         Clear the mission saved on the vehicle.
 
@@ -1031,7 +1046,7 @@ class MissionRaw(AsyncBase):
         if result.result != MissionRawResult.Result.SUCCESS:
             raise MissionRawError(result, "clear_mission()")
 
-    async def set_current_mission_item(self, index):
+    async def set_current_mission_item(self, index: int) -> None:
         """
         Sets the raw mission item index to go to.
 
@@ -1058,7 +1073,7 @@ class MissionRaw(AsyncBase):
         if result.result != MissionRawResult.Result.SUCCESS:
             raise MissionRawError(result, "set_current_mission_item()", index)
 
-    async def mission_progress(self):
+    async def mission_progress(self) -> AsyncIterator[MissionProgress]:
         """
         Subscribe to mission progress updates.
 
@@ -1079,7 +1094,7 @@ class MissionRaw(AsyncBase):
         finally:
             mission_progress_stream.cancel()
 
-    async def mission_changed(self):
+    async def mission_changed(self) -> AsyncIterator[bool]:
         """
         Subscribes to mission changed.
 
@@ -1105,7 +1120,7 @@ class MissionRaw(AsyncBase):
         finally:
             mission_changed_stream.cancel()
 
-    async def geofence_changed(self):
+    async def geofence_changed(self) -> AsyncIterator[bool]:
         """
         Subscribes to geofence changed.
 
@@ -1131,7 +1146,7 @@ class MissionRaw(AsyncBase):
         finally:
             geofence_changed_stream.cancel()
 
-    async def rally_points_changed(self):
+    async def rally_points_changed(self) -> AsyncIterator[bool]:
         """
         Subscribes to rally points changed.
 
@@ -1157,7 +1172,9 @@ class MissionRaw(AsyncBase):
         finally:
             rally_points_changed_stream.cancel()
 
-    async def import_qgroundcontrol_mission(self, qgc_plan_path):
+    async def import_qgroundcontrol_mission(
+        self, qgc_plan_path: str
+    ) -> MissionImportData:
         """
         Import a QGroundControl missions in JSON .plan format, from a file.
 
@@ -1200,7 +1217,9 @@ class MissionRaw(AsyncBase):
 
         return MissionImportData.translate_from_rpc(response.mission_import_data)
 
-    async def import_qgroundcontrol_mission_from_string(self, qgc_plan):
+    async def import_qgroundcontrol_mission_from_string(
+        self, qgc_plan: str
+    ) -> MissionImportData:
         """
         Import a QGroundControl missions in JSON .plan format, from a string.
 
@@ -1243,7 +1262,9 @@ class MissionRaw(AsyncBase):
 
         return MissionImportData.translate_from_rpc(response.mission_import_data)
 
-    async def import_mission_planner_mission(self, mission_planner_path):
+    async def import_mission_planner_mission(
+        self, mission_planner_path: str
+    ) -> MissionImportData:
         """
         Import a Mission Planner mission in QGC WPL 110 format, from a file.
 
@@ -1282,7 +1303,9 @@ class MissionRaw(AsyncBase):
 
         return MissionImportData.translate_from_rpc(response.mission_import_data)
 
-    async def import_mission_planner_mission_from_string(self, mission_planner_mission):
+    async def import_mission_planner_mission_from_string(
+        self, mission_planner_mission: str
+    ) -> MissionImportData:
         """
         Import a Mission Planner mission in QGC WPL 110 format, from a string.
 
@@ -1323,7 +1346,7 @@ class MissionRaw(AsyncBase):
 
         return MissionImportData.translate_from_rpc(response.mission_import_data)
 
-    async def is_mission_finished(self):
+    async def is_mission_finished(self) -> bool:
         """
         Check if the mission is finished.
 

@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import modes_pb2, modes_pb2_grpc
 from enum import Enum
@@ -34,12 +38,12 @@ class Mode:
 
     def __init__(
         self,
-        name,
-        custom_mode,
-        is_standard,
-        is_user_selectable,
-        is_advanced,
-        is_auto_mode,
+        name: str,
+        custom_mode: int,
+        is_standard: bool,
+        is_user_selectable: bool,
+        is_advanced: bool,
+        is_auto_mode: bool,
     ):
         """Initializes the Mode object"""
         self.name = name
@@ -229,7 +233,7 @@ class ModesResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: ModesResult.Result, result_str: str):
         """Initializes the ModesResult object"""
         self.result = result
         self.result_str = result_str
@@ -308,7 +312,7 @@ class Modes(AsyncBase):
         """Returns the response status and description"""
         return ModesResult.translate_from_rpc(response.modes_result)
 
-    async def available_modes(self):
+    async def available_modes(self) -> AsyncIterator[list[Mode]]:
         """
         Subscribe to the list of available modes.
 
@@ -331,7 +335,7 @@ class Modes(AsyncBase):
         finally:
             available_modes_stream.cancel()
 
-    async def current_mode(self):
+    async def current_mode(self) -> AsyncIterator[Mode]:
         """
         Subscribe to the current mode.
 
@@ -352,7 +356,7 @@ class Modes(AsyncBase):
         finally:
             current_mode_stream.cancel()
 
-    async def set_mode(self, name):
+    async def set_mode(self, name: str) -> None:
         """
         Set mode by name.
 

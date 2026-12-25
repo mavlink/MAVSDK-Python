@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import manual_control_pb2, manual_control_pb2_grpc
 from enum import Enum
@@ -125,7 +129,7 @@ class ManualControlResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: ManualControlResult.Result, result_str: str):
         """Initializes the ManualControlResult object"""
         self.result = result
         self.result_str = result_str
@@ -198,7 +202,7 @@ class ManualControl(AsyncBase):
         """Returns the response status and description"""
         return ManualControlResult.translate_from_rpc(response.manual_control_result)
 
-    async def start_position_control(self):
+    async def start_position_control(self) -> None:
         """
         Start position control using e.g. joystick input.
 
@@ -219,7 +223,7 @@ class ManualControl(AsyncBase):
         if result.result != ManualControlResult.Result.SUCCESS:
             raise ManualControlError(result, "start_position_control()")
 
-    async def start_altitude_control(self):
+    async def start_altitude_control(self) -> None:
         """
         Start altitude control
 
@@ -240,7 +244,9 @@ class ManualControl(AsyncBase):
         if result.result != ManualControlResult.Result.SUCCESS:
             raise ManualControlError(result, "start_altitude_control()")
 
-    async def set_manual_control_input(self, x, y, z, r):
+    async def set_manual_control_input(
+        self, x: float, y: float, z: float, r: float
+    ) -> None:
         """
         Set manual control input
 

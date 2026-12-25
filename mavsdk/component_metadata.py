@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import component_metadata_pb2, component_metadata_pb2_grpc
 from enum import Enum
@@ -68,7 +72,7 @@ class MetadataData:
 
     """
 
-    def __init__(self, json_metadata):
+    def __init__(self, json_metadata: str):
         """Initializes the MetadataData object"""
         self.json_metadata = json_metadata
 
@@ -234,7 +238,7 @@ class ComponentMetadataResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: ComponentMetadataResult.Result, result_str: str):
         """Initializes the ComponentMetadataResult object"""
         self.result = result
         self.result_str = result_str
@@ -294,7 +298,7 @@ class MetadataUpdate:
 
     """
 
-    def __init__(self, compid, type, json_metadata):
+    def __init__(self, compid: int, type: MetadataType, json_metadata: str):
         """Initializes the MetadataUpdate object"""
         self.compid = compid
         self.type = type
@@ -377,7 +381,7 @@ class ComponentMetadata(AsyncBase):
             response.component_metadata_result
         )
 
-    async def request_component(self, compid):
+    async def request_component(self, compid: int) -> None:
         """
         Request metadata from a specific component. This is used to start requesting metadata from a component.
         The metadata can later be accessed via subscription (see below) or GetMetadata.
@@ -394,7 +398,7 @@ class ComponentMetadata(AsyncBase):
         request.compid = compid
         response = await self._stub.RequestComponent(request)
 
-    async def request_autopilot_component(self):
+    async def request_autopilot_component(self) -> None:
         """
         Request metadata from the autopilot component. This is used to start requesting metadata from the autopilot.
         The metadata can later be accessed via subscription (see below) or GetMetadata.
@@ -405,7 +409,7 @@ class ComponentMetadata(AsyncBase):
         request = component_metadata_pb2.RequestAutopilotComponentRequest()
         response = await self._stub.RequestAutopilotComponent(request)
 
-    async def metadata_available(self):
+    async def metadata_available(self) -> AsyncIterator[MetadataUpdate]:
         """
         Register a callback that gets called when metadata is available
 
@@ -426,7 +430,9 @@ class ComponentMetadata(AsyncBase):
         finally:
             metadata_available_stream.cancel()
 
-    async def get_metadata(self, compid, metadata_type):
+    async def get_metadata(
+        self, compid: int, metadata_type: MetadataType
+    ) -> MetadataData:
         """
         Access metadata. This can be used if you know the metadata is available already, otherwise use
         the subscription to get notified when it becomes available.

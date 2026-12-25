@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import failure_pb2, failure_pb2_grpc
 from enum import Enum
@@ -388,7 +392,7 @@ class FailureResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: FailureResult.Result, result_str: str):
         """Initializes the FailureResult object"""
         self.result = result
         self.result_str = result_str
@@ -459,7 +463,9 @@ class Failure(AsyncBase):
         """Returns the response status and description"""
         return FailureResult.translate_from_rpc(response.failure_result)
 
-    async def inject(self, failure_unit, failure_type, instance):
+    async def inject(
+        self, failure_unit: FailureUnit, failure_type: FailureType, instance: int
+    ) -> None:
         """
         Injects a failure.
 

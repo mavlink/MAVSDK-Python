@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import core_pb2, core_pb2_grpc
 from enum import Enum
@@ -17,7 +21,7 @@ class ConnectionState:
 
     """
 
-    def __init__(self, is_connected):
+    def __init__(self, is_connected: bool):
         """Initializes the ConnectionState object"""
         self.is_connected = is_connected
 
@@ -62,7 +66,7 @@ class Core(AsyncBase):
         """Setups the api stub"""
         self._stub = core_pb2_grpc.CoreServiceStub(channel)
 
-    async def connection_state(self):
+    async def connection_state(self) -> AsyncIterator[ConnectionState]:
         """
         Subscribe to 'connection state' updates.
 
@@ -83,7 +87,7 @@ class Core(AsyncBase):
         finally:
             connection_state_stream.cancel()
 
-    async def set_mavlink_timeout(self, timeout_s):
+    async def set_mavlink_timeout(self, timeout_s: float) -> None:
         """
         Set timeout of MAVLink transfers.
 
@@ -104,7 +108,7 @@ class Core(AsyncBase):
         request.timeout_s = timeout_s
         response = await self._stub.SetMavlinkTimeout(request)
 
-    async def feed_heartbeat_watchdog(self):
+    async def feed_heartbeat_watchdog(self) -> None:
         """
         Feed the heartbeat watchdog.
 
@@ -131,7 +135,7 @@ class Core(AsyncBase):
         request = core_pb2.FeedHeartbeatWatchdogRequest()
         response = await self._stub.FeedHeartbeatWatchdog(request)
 
-    async def set_heartbeat_watchdog_timeout(self, timeout_s):
+    async def set_heartbeat_watchdog_timeout(self, timeout_s: float) -> None:
         """
         Set the heartbeat watchdog timeout.
 

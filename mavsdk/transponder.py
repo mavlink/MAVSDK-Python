@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import transponder_pb2, transponder_pb2_grpc
 from enum import Enum
@@ -266,18 +270,18 @@ class AdsbVehicle:
 
     def __init__(
         self,
-        icao_address,
-        latitude_deg,
-        longitude_deg,
-        altitude_type,
-        absolute_altitude_m,
-        heading_deg,
-        horizontal_velocity_m_s,
-        vertical_velocity_m_s,
-        callsign,
-        emitter_type,
-        squawk,
-        tslc_s,
+        icao_address: int,
+        latitude_deg: float,
+        longitude_deg: float,
+        altitude_type: AdsbAltitudeType,
+        absolute_altitude_m: float,
+        heading_deg: float,
+        horizontal_velocity_m_s: float,
+        vertical_velocity_m_s: float,
+        callsign: str,
+        emitter_type: AdsbEmitterType,
+        squawk: int,
+        tslc_s: int,
     ):
         """Initializes the AdsbVehicle object"""
         self.icao_address = icao_address
@@ -477,7 +481,7 @@ class TransponderResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: TransponderResult.Result, result_str: str):
         """Initializes the TransponderResult object"""
         self.result = result
         self.result_str = result_str
@@ -549,7 +553,7 @@ class Transponder(AsyncBase):
         """Returns the response status and description"""
         return TransponderResult.translate_from_rpc(response.transponder_result)
 
-    async def transponder(self):
+    async def transponder(self) -> AsyncIterator[AdsbVehicle]:
         """
         Subscribe to 'transponder' updates.
 
@@ -570,7 +574,7 @@ class Transponder(AsyncBase):
         finally:
             transponder_stream.cancel()
 
-    async def set_rate_transponder(self, rate_hz):
+    async def set_rate_transponder(self, rate_hz: float) -> None:
         """
         Set rate to 'transponder' updates.
 

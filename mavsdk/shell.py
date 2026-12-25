@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import shell_pb2, shell_pb2_grpc
 from enum import Enum
@@ -159,7 +163,7 @@ class Receive:
 
     """
 
-    def __init__(self, data, device):
+    def __init__(self, data: str, device: Device):
         """Initializes the Receive object"""
         self.data = data
         self.device = device
@@ -283,7 +287,7 @@ class ShellResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: ShellResult.Result, result_str: str):
         """Initializes the ShellResult object"""
         self.result = result
         self.result_str = result_str
@@ -359,7 +363,7 @@ class Shell(AsyncBase):
         """Returns the response status and description"""
         return ShellResult.translate_from_rpc(response.shell_result)
 
-    async def send(self, command, device):
+    async def send(self, command: str, device: Device) -> None:
         """
         Send a command line.
 
@@ -388,7 +392,7 @@ class Shell(AsyncBase):
         if result.result != ShellResult.Result.SUCCESS:
             raise ShellError(result, "send()", command, device)
 
-    async def receive(self):
+    async def receive(self) -> AsyncIterator[Receive]:
         """
         Receive feedback from a sent command line.
 

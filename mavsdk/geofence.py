@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import geofence_pb2, geofence_pb2_grpc
 from enum import Enum
@@ -55,7 +59,7 @@ class Point:
 
     """
 
-    def __init__(self, latitude_deg, longitude_deg):
+    def __init__(self, latitude_deg: float, longitude_deg: float):
         """Initializes the Point object"""
         self.latitude_deg = latitude_deg
         self.longitude_deg = longitude_deg
@@ -110,7 +114,7 @@ class Polygon:
 
     """
 
-    def __init__(self, points, fence_type):
+    def __init__(self, points: list[Point], fence_type: FenceType):
         """Initializes the Polygon object"""
         self.points = points
         self.fence_type = fence_type
@@ -146,8 +150,8 @@ class Polygon:
     def translate_to_rpc(self, rpcPolygon):
         """Translates this SDK object into its gRPC equivalent"""
 
-        for elem in self.points:
-            elem.translate_to_rpc(rpcPolygon.points.add())
+        for points_elem in self.points:
+            points_elem.translate_to_rpc(rpcPolygon.points.add())
 
         rpcPolygon.fence_type = self.fence_type.translate_to_rpc()
 
@@ -169,7 +173,7 @@ class Circle:
 
     """
 
-    def __init__(self, point, radius, fence_type):
+    def __init__(self, point: Point, radius: float, fence_type: FenceType):
         """Initializes the Circle object"""
         self.point = point
         self.radius = radius
@@ -234,7 +238,7 @@ class GeofenceData:
 
     """
 
-    def __init__(self, polygons, circles):
+    def __init__(self, polygons: list[Polygon], circles: list[Circle]):
         """Initializes the GeofenceData object"""
         self.polygons = polygons
         self.circles = circles
@@ -270,11 +274,11 @@ class GeofenceData:
     def translate_to_rpc(self, rpcGeofenceData):
         """Translates this SDK object into its gRPC equivalent"""
 
-        for elem in self.polygons:
-            elem.translate_to_rpc(rpcGeofenceData.polygons.add())
+        for polygons_elem in self.polygons:
+            polygons_elem.translate_to_rpc(rpcGeofenceData.polygons.add())
 
-        for elem in self.circles:
-            elem.translate_to_rpc(rpcGeofenceData.circles.add())
+        for circles_elem in self.circles:
+            circles_elem.translate_to_rpc(rpcGeofenceData.circles.add())
 
 
 class GeofenceResult:
@@ -376,7 +380,7 @@ class GeofenceResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: GeofenceResult.Result, result_str: str):
         """Initializes the GeofenceResult object"""
         self.result = result
         self.result_str = result_str
@@ -447,7 +451,7 @@ class Geofence(AsyncBase):
         """Returns the response status and description"""
         return GeofenceResult.translate_from_rpc(response.geofence_result)
 
-    async def upload_geofence(self, geofence_data):
+    async def upload_geofence(self, geofence_data: GeofenceData) -> None:
         """
         Upload geofences.
 
@@ -476,7 +480,7 @@ class Geofence(AsyncBase):
         if result.result != GeofenceResult.Result.SUCCESS:
             raise GeofenceError(result, "upload_geofence()", geofence_data)
 
-    async def download_geofence(self):
+    async def download_geofence(self) -> GeofenceData:
         """
         Download geofences from the vehicle.
 
@@ -503,7 +507,7 @@ class Geofence(AsyncBase):
 
         return GeofenceData.translate_from_rpc(response.geofence_data)
 
-    async def clear_geofence(self):
+    async def clear_geofence(self) -> None:
         """
         Clear all geofences saved on the vehicle.
 

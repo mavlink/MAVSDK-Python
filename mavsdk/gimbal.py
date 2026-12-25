@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import gimbal_pb2, gimbal_pb2_grpc
 from enum import Enum
@@ -146,7 +150,7 @@ class Quaternion:
 
     """
 
-    def __init__(self, w, x, y, z):
+    def __init__(self, w: float, x: float, y: float, z: float):
         """Initializes the Quaternion object"""
         self.w = w
         self.x = x
@@ -223,7 +227,7 @@ class EulerAngle:
 
     """
 
-    def __init__(self, roll_deg, pitch_deg, yaw_deg):
+    def __init__(self, roll_deg: float, pitch_deg: float, yaw_deg: float):
         """Initializes the EulerAngle object"""
         self.roll_deg = roll_deg
         self.pitch_deg = pitch_deg
@@ -289,7 +293,7 @@ class AngularVelocityBody:
 
     """
 
-    def __init__(self, roll_rad_s, pitch_rad_s, yaw_rad_s):
+    def __init__(self, roll_rad_s: float, pitch_rad_s: float, yaw_rad_s: float):
         """Initializes the AngularVelocityBody object"""
         self.roll_rad_s = roll_rad_s
         self.pitch_rad_s = pitch_rad_s
@@ -371,13 +375,13 @@ class Attitude:
 
     def __init__(
         self,
-        gimbal_id,
-        euler_angle_forward,
-        quaternion_forward,
-        euler_angle_north,
-        quaternion_north,
-        angular_velocity,
-        timestamp_us,
+        gimbal_id: int,
+        euler_angle_forward: EulerAngle,
+        quaternion_forward: Quaternion,
+        euler_angle_north: EulerAngle,
+        quaternion_north: Quaternion,
+        angular_velocity: AngularVelocityBody,
+        timestamp_us: int,
     ):
         """Initializes the Attitude object"""
         self.gimbal_id = gimbal_id
@@ -481,12 +485,12 @@ class GimbalItem:
 
     def __init__(
         self,
-        gimbal_id,
-        vendor_name,
-        model_name,
-        custom_name,
-        gimbal_manager_component_id,
-        gimbal_device_id,
+        gimbal_id: int,
+        vendor_name: str,
+        model_name: str,
+        custom_name: str,
+        gimbal_manager_component_id: int,
+        gimbal_device_id: int,
     ):
         """Initializes the GimbalItem object"""
         self.gimbal_id = gimbal_id
@@ -570,7 +574,7 @@ class GimbalList:
 
     """
 
-    def __init__(self, gimbals):
+    def __init__(self, gimbals: list[GimbalItem]):
         """Initializes the GimbalList object"""
         self.gimbals = gimbals
 
@@ -600,8 +604,8 @@ class GimbalList:
     def translate_to_rpc(self, rpcGimbalList):
         """Translates this SDK object into its gRPC equivalent"""
 
-        for elem in self.gimbals:
-            elem.translate_to_rpc(rpcGimbalList.gimbals.add())
+        for gimbals_elem in self.gimbals:
+            gimbals_elem.translate_to_rpc(rpcGimbalList.gimbals.add())
 
 
 class ControlStatus:
@@ -632,12 +636,12 @@ class ControlStatus:
 
     def __init__(
         self,
-        gimbal_id,
-        control_mode,
-        sysid_primary_control,
-        compid_primary_control,
-        sysid_secondary_control,
-        compid_secondary_control,
+        gimbal_id: int,
+        control_mode: ControlMode,
+        sysid_primary_control: int,
+        compid_primary_control: int,
+        sysid_secondary_control: int,
+        compid_secondary_control: int,
     ):
         """Initializes the ControlStatus object"""
         self.gimbal_id = gimbal_id
@@ -797,7 +801,7 @@ class GimbalResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: GimbalResult.Result, result_str: str):
         """Initializes the GimbalResult object"""
         self.result = result
         self.result_str = result_str
@@ -870,8 +874,14 @@ class Gimbal(AsyncBase):
         return GimbalResult.translate_from_rpc(response.gimbal_result)
 
     async def set_angles(
-        self, gimbal_id, roll_deg, pitch_deg, yaw_deg, gimbal_mode, send_mode
-    ):
+        self,
+        gimbal_id: int,
+        roll_deg: float,
+        pitch_deg: float,
+        yaw_deg: float,
+        gimbal_mode: GimbalMode,
+        send_mode: SendMode,
+    ) -> None:
         """
         Set gimbal roll, pitch and yaw angles.
 
@@ -935,13 +945,13 @@ class Gimbal(AsyncBase):
 
     async def set_angular_rates(
         self,
-        gimbal_id,
-        roll_rate_deg_s,
-        pitch_rate_deg_s,
-        yaw_rate_deg_s,
-        gimbal_mode,
-        send_mode,
-    ):
+        gimbal_id: int,
+        roll_rate_deg_s: float,
+        pitch_rate_deg_s: float,
+        yaw_rate_deg_s: float,
+        gimbal_mode: GimbalMode,
+        send_mode: SendMode,
+    ) -> None:
         """
         Set gimbal angular rates.
 
@@ -1004,8 +1014,12 @@ class Gimbal(AsyncBase):
             )
 
     async def set_roi_location(
-        self, gimbal_id, latitude_deg, longitude_deg, altitude_m
-    ):
+        self,
+        gimbal_id: int,
+        latitude_deg: float,
+        longitude_deg: float,
+        altitude_m: float,
+    ) -> None:
         """
         Set gimbal region of interest (ROI).
 
@@ -1054,7 +1068,7 @@ class Gimbal(AsyncBase):
                 altitude_m,
             )
 
-    async def take_control(self, gimbal_id, control_mode):
+    async def take_control(self, gimbal_id: int, control_mode: ControlMode) -> None:
         """
         Take control.
 
@@ -1092,7 +1106,7 @@ class Gimbal(AsyncBase):
         if result.result != GimbalResult.Result.SUCCESS:
             raise GimbalError(result, "take_control()", gimbal_id, control_mode)
 
-    async def release_control(self, gimbal_id):
+    async def release_control(self, gimbal_id: int) -> None:
         """
         Release control.
 
@@ -1118,7 +1132,7 @@ class Gimbal(AsyncBase):
         if result.result != GimbalResult.Result.SUCCESS:
             raise GimbalError(result, "release_control()", gimbal_id)
 
-    async def gimbal_list(self):
+    async def gimbal_list(self) -> AsyncIterator[GimbalList]:
         """
         Subscribe to list of gimbals.
 
@@ -1142,7 +1156,7 @@ class Gimbal(AsyncBase):
         finally:
             gimbal_list_stream.cancel()
 
-    async def control_status(self):
+    async def control_status(self) -> AsyncIterator[ControlStatus]:
         """
         Subscribe to control status updates.
 
@@ -1167,7 +1181,7 @@ class Gimbal(AsyncBase):
         finally:
             control_status_stream.cancel()
 
-    async def get_control_status(self, gimbal_id):
+    async def get_control_status(self, gimbal_id: int) -> ControlStatus:
         """
         Get control status for specific gimbal.
 
@@ -1200,7 +1214,7 @@ class Gimbal(AsyncBase):
 
         return ControlStatus.translate_from_rpc(response.control_status)
 
-    async def attitude(self):
+    async def attitude(self) -> AsyncIterator[Attitude]:
         """
         Subscribe to attitude updates.
 
@@ -1223,7 +1237,7 @@ class Gimbal(AsyncBase):
         finally:
             attitude_stream.cancel()
 
-    async def get_attitude(self, gimbal_id):
+    async def get_attitude(self, gimbal_id: int) -> Attitude:
         """
         Get attitude for specific gimbal.
 
