@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import mission_raw_server_pb2, mission_raw_server_pb2_grpc
 from enum import Enum
@@ -55,19 +59,19 @@ class MissionItem:
 
     def __init__(
         self,
-        seq,
-        frame,
-        command,
-        current,
-        autocontinue,
-        param1,
-        param2,
-        param3,
-        param4,
-        x,
-        y,
-        z,
-        mission_type,
+        seq: int,
+        frame: int,
+        command: int,
+        current: int,
+        autocontinue: int,
+        param1: float,
+        param2: float,
+        param3: float,
+        param4: float,
+        x: int,
+        y: int,
+        z: float,
+        mission_type: int,
     ):
         """Initializes the MissionItem object"""
         self.seq = seq
@@ -190,7 +194,7 @@ class MissionPlan:
 
     """
 
-    def __init__(self, mission_items):
+    def __init__(self, mission_items: list[MissionItem]):
         """Initializes the MissionPlan object"""
         self.mission_items = mission_items
 
@@ -223,8 +227,8 @@ class MissionPlan:
     def translate_to_rpc(self, rpcMissionPlan):
         """Translates this SDK object into its gRPC equivalent"""
 
-        for elem in self.mission_items:
-            elem.translate_to_rpc(rpcMissionPlan.mission_items.add())
+        for mission_items_elem in self.mission_items:
+            mission_items_elem.translate_to_rpc(rpcMissionPlan.mission_items.add())
 
 
 class MissionProgress:
@@ -241,7 +245,7 @@ class MissionProgress:
 
     """
 
-    def __init__(self, current, total):
+    def __init__(self, current: int, total: int):
         """Initializes the MissionProgress object"""
         self.current = current
         self.total = total
@@ -454,7 +458,7 @@ class MissionRawServerResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: MissionRawServerResult.Result, result_str: str):
         """Initializes the MissionRawServerResult object"""
         self.result = result
         self.result_str = result_str
@@ -530,7 +534,7 @@ class MissionRawServer(AsyncBase):
             response.mission_raw_server_result
         )
 
-    async def incoming_mission(self):
+    async def incoming_mission(self) -> AsyncIterator[MissionPlan]:
         """
         Subscribe to when a new mission is uploaded (asynchronous).
 
@@ -569,7 +573,7 @@ class MissionRawServer(AsyncBase):
         finally:
             incoming_mission_stream.cancel()
 
-    async def current_item_changed(self):
+    async def current_item_changed(self) -> AsyncIterator[MissionItem]:
         """
         Subscribe to when a new current item is set
 
@@ -589,7 +593,7 @@ class MissionRawServer(AsyncBase):
         finally:
             current_item_changed_stream.cancel()
 
-    async def set_current_item_complete(self):
+    async def set_current_item_complete(self) -> None:
         """
         Set Current item as completed
 
@@ -599,7 +603,7 @@ class MissionRawServer(AsyncBase):
         request = mission_raw_server_pb2.SetCurrentItemCompleteRequest()
         response = await self._stub.SetCurrentItemComplete(request)
 
-    async def clear_all(self):
+    async def clear_all(self) -> AsyncIterator[int]:
         """
         Subscribe when a MISSION_CLEAR_ALL is received
 

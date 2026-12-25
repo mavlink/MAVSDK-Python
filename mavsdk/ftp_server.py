@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import ftp_server_pb2, ftp_server_pb2_grpc
 from enum import Enum
@@ -70,7 +74,7 @@ class FtpServerResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: FtpServerResult.Result, result_str: str):
         """Initializes the FtpServerResult object"""
         self.result = result
         self.result_str = result_str
@@ -141,7 +145,7 @@ class FtpServer(AsyncBase):
         """Returns the response status and description"""
         return FtpServerResult.translate_from_rpc(response.ftp_server_result)
 
-    async def set_root_dir(self, path):
+    async def set_root_dir(self, path: str) -> None:
         """
         Set root directory.
 

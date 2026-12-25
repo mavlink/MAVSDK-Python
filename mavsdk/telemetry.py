@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import telemetry_pb2, telemetry_pb2_grpc
 from enum import Enum
@@ -504,7 +508,11 @@ class Position:
     """
 
     def __init__(
-        self, latitude_deg, longitude_deg, absolute_altitude_m, relative_altitude_m
+        self,
+        latitude_deg: float,
+        longitude_deg: float,
+        absolute_altitude_m: float,
+        relative_altitude_m: float,
     ):
         """Initializes the Position object"""
         self.latitude_deg = latitude_deg
@@ -573,7 +581,7 @@ class Heading:
 
     """
 
-    def __init__(self, heading_deg):
+    def __init__(self, heading_deg: float):
         """Initializes the Heading object"""
         self.heading_deg = heading_deg
 
@@ -634,7 +642,7 @@ class Quaternion:
 
     """
 
-    def __init__(self, w, x, y, z, timestamp_us):
+    def __init__(self, w: float, x: float, y: float, z: float, timestamp_us: int):
         """Initializes the Quaternion object"""
         self.w = w
         self.x = x
@@ -746,18 +754,18 @@ class HomePosition:
 
     def __init__(
         self,
-        timestamp_us,
-        latitude_deg,
-        longitude_deg,
-        absolute_altitude_m,
-        relative_altitude_m,
-        local_north_m,
-        local_east_m,
-        local_down_m,
-        q,
-        approach_north_m,
-        approach_east_m,
-        approach_down_m,
+        timestamp_us: int,
+        latitude_deg: float,
+        longitude_deg: float,
+        absolute_altitude_m: float,
+        relative_altitude_m: float,
+        local_north_m: float,
+        local_east_m: float,
+        local_down_m: float,
+        q: Quaternion,
+        approach_north_m: float,
+        approach_east_m: float,
+        approach_down_m: float,
     ):
         """Initializes the HomePosition object"""
         self.timestamp_us = timestamp_us
@@ -888,7 +896,9 @@ class EulerAngle:
 
     """
 
-    def __init__(self, roll_deg, pitch_deg, yaw_deg, timestamp_us):
+    def __init__(
+        self, roll_deg: float, pitch_deg: float, yaw_deg: float, timestamp_us: int
+    ):
         """Initializes the EulerAngle object"""
         self.roll_deg = roll_deg
         self.pitch_deg = pitch_deg
@@ -962,7 +972,7 @@ class AngularVelocityBody:
 
     """
 
-    def __init__(self, roll_rad_s, pitch_rad_s, yaw_rad_s):
+    def __init__(self, roll_rad_s: float, pitch_rad_s: float, yaw_rad_s: float):
         """Initializes the AngularVelocityBody object"""
         self.roll_rad_s = roll_rad_s
         self.pitch_rad_s = pitch_rad_s
@@ -1027,7 +1037,7 @@ class GpsInfo:
 
     """
 
-    def __init__(self, num_satellites, fix_type):
+    def __init__(self, num_satellites: int, fix_type: FixType):
         """Initializes the GpsInfo object"""
         self.num_satellites = num_satellites
         self.fix_type = fix_type
@@ -1125,20 +1135,20 @@ class RawGps:
 
     def __init__(
         self,
-        timestamp_us,
-        latitude_deg,
-        longitude_deg,
-        absolute_altitude_m,
-        hdop,
-        vdop,
-        velocity_m_s,
-        cog_deg,
-        altitude_ellipsoid_m,
-        horizontal_uncertainty_m,
-        vertical_uncertainty_m,
-        velocity_uncertainty_m_s,
-        heading_uncertainty_deg,
-        yaw_deg,
+        timestamp_us: int,
+        latitude_deg: float,
+        longitude_deg: float,
+        absolute_altitude_m: float,
+        hdop: float,
+        vdop: float,
+        velocity_m_s: float,
+        cog_deg: float,
+        altitude_ellipsoid_m: float,
+        horizontal_uncertainty_m: float,
+        vertical_uncertainty_m: float,
+        velocity_uncertainty_m_s: float,
+        heading_uncertainty_deg: float,
+        yaw_deg: float,
     ):
         """Initializes the RawGps object"""
         self.timestamp_us = timestamp_us
@@ -1294,14 +1304,14 @@ class Battery:
 
     def __init__(
         self,
-        id,
-        temperature_degc,
-        voltage_v,
-        current_battery_a,
-        capacity_consumed_ah,
-        remaining_percent,
-        time_remaining_s,
-        battery_function,
+        id: int,
+        temperature_degc: float,
+        voltage_v: float,
+        current_battery_a: float,
+        capacity_consumed_ah: float,
+        remaining_percent: float,
+        time_remaining_s: float,
+        battery_function: BatteryFunction,
     ):
         """Initializes the Battery object"""
         self.id = id
@@ -1414,13 +1424,13 @@ class Health:
 
     def __init__(
         self,
-        is_gyrometer_calibration_ok,
-        is_accelerometer_calibration_ok,
-        is_magnetometer_calibration_ok,
-        is_local_position_ok,
-        is_global_position_ok,
-        is_home_position_ok,
-        is_armable,
+        is_gyrometer_calibration_ok: bool,
+        is_accelerometer_calibration_ok: bool,
+        is_magnetometer_calibration_ok: bool,
+        is_local_position_ok: bool,
+        is_global_position_ok: bool,
+        is_home_position_ok: bool,
+        is_armable: bool,
     ):
         """Initializes the Health object"""
         self.is_gyrometer_calibration_ok = is_gyrometer_calibration_ok
@@ -1524,7 +1534,12 @@ class RcStatus:
 
     """
 
-    def __init__(self, was_available_once, is_available, signal_strength_percent):
+    def __init__(
+        self,
+        was_available_once: bool,
+        is_available: bool,
+        signal_strength_percent: float,
+    ):
         """Initializes the RcStatus object"""
         self.was_available_once = was_available_once
         self.is_available = is_available
@@ -1589,7 +1604,7 @@ class StatusText:
 
     """
 
-    def __init__(self, type, text):
+    def __init__(self, type: StatusTextType, text: str):
         """Initializes the StatusText object"""
         self.type = type
         self.text = text
@@ -1639,7 +1654,7 @@ class ActuatorControlTarget:
 
     """
 
-    def __init__(self, group, controls):
+    def __init__(self, group: int, controls: list[float]):
         """Initializes the ActuatorControlTarget object"""
         self.group = group
         self.controls = controls
@@ -1676,8 +1691,7 @@ class ActuatorControlTarget:
 
         rpcActuatorControlTarget.group = self.group
 
-        for elem in self.controls:
-            rpcActuatorControlTarget.controls.append(elem)
+        rpcActuatorControlTarget.controls.extend(self.controls)
 
 
 class ActuatorOutputStatus:
@@ -1694,7 +1708,7 @@ class ActuatorOutputStatus:
 
     """
 
-    def __init__(self, active, actuator):
+    def __init__(self, active: int, actuator: list[float]):
         """Initializes the ActuatorOutputStatus object"""
         self.active = active
         self.actuator = actuator
@@ -1731,8 +1745,7 @@ class ActuatorOutputStatus:
 
         rpcActuatorOutputStatus.active = self.active
 
-        for elem in self.actuator:
-            rpcActuatorOutputStatus.actuator.append(elem)
+        rpcActuatorOutputStatus.actuator.extend(self.actuator)
 
 
 class Covariance:
@@ -1750,7 +1763,7 @@ class Covariance:
 
     """
 
-    def __init__(self, covariance_matrix):
+    def __init__(self, covariance_matrix: list[float]):
         """Initializes the Covariance object"""
         self.covariance_matrix = covariance_matrix
 
@@ -1778,8 +1791,7 @@ class Covariance:
     def translate_to_rpc(self, rpcCovariance):
         """Translates this SDK object into its gRPC equivalent"""
 
-        for elem in self.covariance_matrix:
-            rpcCovariance.covariance_matrix.append(elem)
+        rpcCovariance.covariance_matrix.extend(self.covariance_matrix)
 
 
 class VelocityBody:
@@ -1799,7 +1811,7 @@ class VelocityBody:
 
     """
 
-    def __init__(self, x_m_s, y_m_s, z_m_s):
+    def __init__(self, x_m_s: float, y_m_s: float, z_m_s: float):
         """Initializes the VelocityBody object"""
         self.x_m_s = x_m_s
         self.y_m_s = y_m_s
@@ -1865,7 +1877,7 @@ class PositionBody:
 
     """
 
-    def __init__(self, x_m, y_m, z_m):
+    def __init__(self, x_m: float, y_m: float, z_m: float):
         """Initializes the PositionBody object"""
         self.x_m = x_m
         self.y_m = y_m
@@ -1997,15 +2009,15 @@ class Odometry:
 
     def __init__(
         self,
-        time_usec,
-        frame_id,
-        child_frame_id,
-        position_body,
-        q,
-        velocity_body,
-        angular_velocity_body,
-        pose_covariance,
-        velocity_covariance,
+        time_usec: int,
+        frame_id: Odometry.MavFrame,
+        child_frame_id: Odometry.MavFrame,
+        position_body: PositionBody,
+        q: Quaternion,
+        velocity_body: VelocityBody,
+        angular_velocity_body: AngularVelocityBody,
+        pose_covariance: Covariance,
+        velocity_covariance: Covariance,
     ):
         """Initializes the Odometry object"""
         self.time_usec = time_usec
@@ -2114,7 +2126,11 @@ class DistanceSensor:
     """
 
     def __init__(
-        self, minimum_distance_m, maximum_distance_m, current_distance_m, orientation
+        self,
+        minimum_distance_m: float,
+        maximum_distance_m: float,
+        current_distance_m: float,
+        orientation: EulerAngle,
     ):
         """Initializes the DistanceSensor object"""
         self.minimum_distance_m = minimum_distance_m
@@ -2197,11 +2213,11 @@ class ScaledPressure:
 
     def __init__(
         self,
-        timestamp_us,
-        absolute_pressure_hpa,
-        differential_pressure_hpa,
-        temperature_deg,
-        differential_pressure_temperature_deg,
+        timestamp_us: int,
+        absolute_pressure_hpa: float,
+        differential_pressure_hpa: float,
+        temperature_deg: float,
+        differential_pressure_temperature_deg: float,
     ):
         """Initializes the ScaledPressure object"""
         self.timestamp_us = timestamp_us
@@ -2293,7 +2309,7 @@ class PositionNed:
 
     """
 
-    def __init__(self, north_m, east_m, down_m):
+    def __init__(self, north_m: float, east_m: float, down_m: float):
         """Initializes the PositionNed object"""
         self.north_m = north_m
         self.east_m = east_m
@@ -2359,7 +2375,7 @@ class VelocityNed:
 
     """
 
-    def __init__(self, north_m_s, east_m_s, down_m_s):
+    def __init__(self, north_m_s: float, east_m_s: float, down_m_s: float):
         """Initializes the VelocityNed object"""
         self.north_m_s = north_m_s
         self.east_m_s = east_m_s
@@ -2422,7 +2438,7 @@ class PositionVelocityNed:
 
     """
 
-    def __init__(self, position, velocity):
+    def __init__(self, position: PositionNed, velocity: VelocityNed):
         """Initializes the PositionVelocityNed object"""
         self.position = position
         self.velocity = velocity
@@ -2483,7 +2499,13 @@ class GroundTruth:
 
     """
 
-    def __init__(self, latitude_deg, longitude_deg, absolute_altitude_m, timestamp_us):
+    def __init__(
+        self,
+        latitude_deg: float,
+        longitude_deg: float,
+        absolute_altitude_m: float,
+        timestamp_us: int,
+    ):
         """Initializes the GroundTruth object"""
         self.latitude_deg = latitude_deg
         self.longitude_deg = longitude_deg
@@ -2568,12 +2590,12 @@ class FixedwingMetrics:
 
     def __init__(
         self,
-        airspeed_m_s,
-        throttle_percentage,
-        climb_rate_m_s,
-        groundspeed_m_s,
-        heading_deg,
-        absolute_altitude_m,
+        airspeed_m_s: float,
+        throttle_percentage: float,
+        climb_rate_m_s: float,
+        groundspeed_m_s: float,
+        heading_deg: float,
+        absolute_altitude_m: float,
     ):
         """Initializes the FixedwingMetrics object"""
         self.airspeed_m_s = airspeed_m_s
@@ -2660,7 +2682,7 @@ class AccelerationFrd:
 
     """
 
-    def __init__(self, forward_m_s2, right_m_s2, down_m_s2):
+    def __init__(self, forward_m_s2: float, right_m_s2: float, down_m_s2: float):
         """Initializes the AccelerationFrd object"""
         self.forward_m_s2 = forward_m_s2
         self.right_m_s2 = right_m_s2
@@ -2728,7 +2750,7 @@ class AngularVelocityFrd:
 
     """
 
-    def __init__(self, forward_rad_s, right_rad_s, down_rad_s):
+    def __init__(self, forward_rad_s: float, right_rad_s: float, down_rad_s: float):
         """Initializes the AngularVelocityFrd object"""
         self.forward_rad_s = forward_rad_s
         self.right_rad_s = right_rad_s
@@ -2796,7 +2818,7 @@ class MagneticFieldFrd:
 
     """
 
-    def __init__(self, forward_gauss, right_gauss, down_gauss):
+    def __init__(self, forward_gauss: float, right_gauss: float, down_gauss: float):
         """Initializes the MagneticFieldFrd object"""
         self.forward_gauss = forward_gauss
         self.right_gauss = right_gauss
@@ -2872,11 +2894,11 @@ class Imu:
 
     def __init__(
         self,
-        acceleration_frd,
-        angular_velocity_frd,
-        magnetic_field_frd,
-        temperature_degc,
-        timestamp_us,
+        acceleration_frd: AccelerationFrd,
+        angular_velocity_frd: AngularVelocityFrd,
+        magnetic_field_frd: MagneticFieldFrd,
+        temperature_degc: float,
+        timestamp_us: int,
     ):
         """Initializes the Imu object"""
         self.acceleration_frd = acceleration_frd
@@ -2957,7 +2979,7 @@ class GpsGlobalOrigin:
 
     """
 
-    def __init__(self, latitude_deg, longitude_deg, altitude_m):
+    def __init__(self, latitude_deg: float, longitude_deg: float, altitude_m: float):
         """Initializes the GpsGlobalOrigin object"""
         self.latitude_deg = latitude_deg
         self.longitude_deg = longitude_deg
@@ -3039,13 +3061,13 @@ class Altitude:
 
     def __init__(
         self,
-        altitude_monotonic_m,
-        altitude_amsl_m,
-        altitude_local_m,
-        altitude_relative_m,
-        altitude_terrain_m,
-        bottom_clearance_m,
-        timestamp_us,
+        altitude_monotonic_m: float,
+        altitude_amsl_m: float,
+        altitude_local_m: float,
+        altitude_relative_m: float,
+        altitude_terrain_m: float,
+        bottom_clearance_m: float,
+        timestamp_us: int,
     ):
         """Initializes the Altitude object"""
         self.altitude_monotonic_m = altitude_monotonic_m
@@ -3155,14 +3177,14 @@ class Wind:
 
     def __init__(
         self,
-        wind_x_ned_m_s,
-        wind_y_ned_m_s,
-        wind_z_ned_m_s,
-        horizontal_variability_stddev_m_s,
-        vertical_variability_stddev_m_s,
-        wind_altitude_msl_m,
-        horizontal_wind_speed_accuracy_m_s,
-        vertical_wind_speed_accuracy_m_s,
+        wind_x_ned_m_s: float,
+        wind_y_ned_m_s: float,
+        wind_z_ned_m_s: float,
+        horizontal_variability_stddev_m_s: float,
+        vertical_variability_stddev_m_s: float,
+        wind_altitude_msl_m: float,
+        horizontal_wind_speed_accuracy_m_s: float,
+        vertical_wind_speed_accuracy_m_s: float,
     ):
         """Initializes the Wind object"""
         self.wind_x_ned_m_s = wind_x_ned_m_s
@@ -3360,7 +3382,7 @@ class TelemetryResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: TelemetryResult.Result, result_str: str):
         """Initializes the TelemetryResult object"""
         self.result = result
         self.result_str = result_str
@@ -3433,7 +3455,7 @@ class Telemetry(AsyncBase):
         """Returns the response status and description"""
         return TelemetryResult.translate_from_rpc(response.telemetry_result)
 
-    async def position(self):
+    async def position(self) -> AsyncIterator[Position]:
         """
         Subscribe to 'position' updates.
 
@@ -3454,7 +3476,7 @@ class Telemetry(AsyncBase):
         finally:
             position_stream.cancel()
 
-    async def home(self):
+    async def home(self) -> AsyncIterator[HomePosition]:
         """
         Subscribe to 'home position' updates.
 
@@ -3475,7 +3497,7 @@ class Telemetry(AsyncBase):
         finally:
             home_stream.cancel()
 
-    async def in_air(self):
+    async def in_air(self) -> AsyncIterator[bool]:
         """
         Subscribe to in-air updates.
 
@@ -3496,7 +3518,7 @@ class Telemetry(AsyncBase):
         finally:
             in_air_stream.cancel()
 
-    async def landed_state(self):
+    async def landed_state(self) -> AsyncIterator[LandedState]:
         """
         Subscribe to landed state updates
 
@@ -3517,7 +3539,7 @@ class Telemetry(AsyncBase):
         finally:
             landed_state_stream.cancel()
 
-    async def armed(self):
+    async def armed(self) -> AsyncIterator[bool]:
         """
         Subscribe to armed updates.
 
@@ -3538,7 +3560,7 @@ class Telemetry(AsyncBase):
         finally:
             armed_stream.cancel()
 
-    async def vtol_state(self):
+    async def vtol_state(self) -> AsyncIterator[VtolState]:
         """
         subscribe to vtol state Updates
 
@@ -3559,7 +3581,7 @@ class Telemetry(AsyncBase):
         finally:
             vtol_state_stream.cancel()
 
-    async def attitude_quaternion(self):
+    async def attitude_quaternion(self) -> AsyncIterator[Quaternion]:
         """
         Subscribe to 'attitude' updates (quaternion).
 
@@ -3580,7 +3602,7 @@ class Telemetry(AsyncBase):
         finally:
             attitude_quaternion_stream.cancel()
 
-    async def attitude_euler(self):
+    async def attitude_euler(self) -> AsyncIterator[EulerAngle]:
         """
         Subscribe to 'attitude' updates (Euler).
 
@@ -3601,7 +3623,9 @@ class Telemetry(AsyncBase):
         finally:
             attitude_euler_stream.cancel()
 
-    async def attitude_angular_velocity_body(self):
+    async def attitude_angular_velocity_body(
+        self,
+    ) -> AsyncIterator[AngularVelocityBody]:
         """
         Subscribe to 'attitude' updates (angular velocity)
 
@@ -3626,7 +3650,7 @@ class Telemetry(AsyncBase):
         finally:
             attitude_angular_velocity_body_stream.cancel()
 
-    async def velocity_ned(self):
+    async def velocity_ned(self) -> AsyncIterator[VelocityNed]:
         """
         Subscribe to 'ground speed' updates (NED).
 
@@ -3647,7 +3671,7 @@ class Telemetry(AsyncBase):
         finally:
             velocity_ned_stream.cancel()
 
-    async def gps_info(self):
+    async def gps_info(self) -> AsyncIterator[GpsInfo]:
         """
         Subscribe to 'GPS info' updates.
 
@@ -3668,7 +3692,7 @@ class Telemetry(AsyncBase):
         finally:
             gps_info_stream.cancel()
 
-    async def raw_gps(self):
+    async def raw_gps(self) -> AsyncIterator[RawGps]:
         """
         Subscribe to 'Raw GPS' updates.
 
@@ -3689,7 +3713,7 @@ class Telemetry(AsyncBase):
         finally:
             raw_gps_stream.cancel()
 
-    async def battery(self):
+    async def battery(self) -> AsyncIterator[Battery]:
         """
         Subscribe to 'battery' updates.
 
@@ -3710,7 +3734,7 @@ class Telemetry(AsyncBase):
         finally:
             battery_stream.cancel()
 
-    async def flight_mode(self):
+    async def flight_mode(self) -> AsyncIterator[FlightMode]:
         """
         Subscribe to 'flight mode' updates.
 
@@ -3731,7 +3755,7 @@ class Telemetry(AsyncBase):
         finally:
             flight_mode_stream.cancel()
 
-    async def health(self):
+    async def health(self) -> AsyncIterator[Health]:
         """
         Subscribe to 'health' updates.
 
@@ -3752,7 +3776,7 @@ class Telemetry(AsyncBase):
         finally:
             health_stream.cancel()
 
-    async def rc_status(self):
+    async def rc_status(self) -> AsyncIterator[RcStatus]:
         """
         Subscribe to 'RC status' updates.
 
@@ -3773,7 +3797,7 @@ class Telemetry(AsyncBase):
         finally:
             rc_status_stream.cancel()
 
-    async def status_text(self):
+    async def status_text(self) -> AsyncIterator[StatusText]:
         """
         Subscribe to 'status text' updates.
 
@@ -3794,7 +3818,7 @@ class Telemetry(AsyncBase):
         finally:
             status_text_stream.cancel()
 
-    async def actuator_control_target(self):
+    async def actuator_control_target(self) -> AsyncIterator[ActuatorControlTarget]:
         """
         Subscribe to 'actuator control target' updates.
 
@@ -3819,7 +3843,7 @@ class Telemetry(AsyncBase):
         finally:
             actuator_control_target_stream.cancel()
 
-    async def actuator_output_status(self):
+    async def actuator_output_status(self) -> AsyncIterator[ActuatorOutputStatus]:
         """
         Subscribe to 'actuator output status' updates.
 
@@ -3844,7 +3868,7 @@ class Telemetry(AsyncBase):
         finally:
             actuator_output_status_stream.cancel()
 
-    async def odometry(self):
+    async def odometry(self) -> AsyncIterator[Odometry]:
         """
         Subscribe to 'odometry' updates.
 
@@ -3865,7 +3889,7 @@ class Telemetry(AsyncBase):
         finally:
             odometry_stream.cancel()
 
-    async def position_velocity_ned(self):
+    async def position_velocity_ned(self) -> AsyncIterator[PositionVelocityNed]:
         """
         Subscribe to 'position velocity' updates.
 
@@ -3888,7 +3912,7 @@ class Telemetry(AsyncBase):
         finally:
             position_velocity_ned_stream.cancel()
 
-    async def ground_truth(self):
+    async def ground_truth(self) -> AsyncIterator[GroundTruth]:
         """
         Subscribe to 'ground truth' updates.
 
@@ -3909,7 +3933,7 @@ class Telemetry(AsyncBase):
         finally:
             ground_truth_stream.cancel()
 
-    async def fixedwing_metrics(self):
+    async def fixedwing_metrics(self) -> AsyncIterator[FixedwingMetrics]:
         """
         Subscribe to 'fixedwing metrics' updates.
 
@@ -3930,7 +3954,7 @@ class Telemetry(AsyncBase):
         finally:
             fixedwing_metrics_stream.cancel()
 
-    async def imu(self):
+    async def imu(self) -> AsyncIterator[Imu]:
         """
         Subscribe to 'IMU' updates (in SI units in NED body frame).
 
@@ -3951,7 +3975,7 @@ class Telemetry(AsyncBase):
         finally:
             imu_stream.cancel()
 
-    async def scaled_imu(self):
+    async def scaled_imu(self) -> AsyncIterator[Imu]:
         """
         Subscribe to 'Scaled IMU' updates.
 
@@ -3972,7 +3996,7 @@ class Telemetry(AsyncBase):
         finally:
             scaled_imu_stream.cancel()
 
-    async def raw_imu(self):
+    async def raw_imu(self) -> AsyncIterator[Imu]:
         """
         Subscribe to 'Raw IMU' updates (note that units are are incorrect and "raw" as provided by the sensor)
 
@@ -3993,7 +4017,7 @@ class Telemetry(AsyncBase):
         finally:
             raw_imu_stream.cancel()
 
-    async def health_all_ok(self):
+    async def health_all_ok(self) -> AsyncIterator[bool]:
         """
         Subscribe to 'HealthAllOk' updates.
 
@@ -4014,7 +4038,7 @@ class Telemetry(AsyncBase):
         finally:
             health_all_ok_stream.cancel()
 
-    async def unix_epoch_time(self):
+    async def unix_epoch_time(self) -> AsyncIterator[int]:
         """
         Subscribe to 'unix epoch time' updates.
 
@@ -4035,7 +4059,7 @@ class Telemetry(AsyncBase):
         finally:
             unix_epoch_time_stream.cancel()
 
-    async def distance_sensor(self):
+    async def distance_sensor(self) -> AsyncIterator[DistanceSensor]:
         """
         Subscribe to 'Distance Sensor' updates.
 
@@ -4056,7 +4080,7 @@ class Telemetry(AsyncBase):
         finally:
             distance_sensor_stream.cancel()
 
-    async def scaled_pressure(self):
+    async def scaled_pressure(self) -> AsyncIterator[ScaledPressure]:
         """
         Subscribe to 'Scaled Pressure' updates.
 
@@ -4077,7 +4101,7 @@ class Telemetry(AsyncBase):
         finally:
             scaled_pressure_stream.cancel()
 
-    async def heading(self):
+    async def heading(self) -> AsyncIterator[Heading]:
         """
         Subscribe to 'Heading' updates.
 
@@ -4098,7 +4122,7 @@ class Telemetry(AsyncBase):
         finally:
             heading_stream.cancel()
 
-    async def altitude(self):
+    async def altitude(self) -> AsyncIterator[Altitude]:
         """
         Subscribe to 'Altitude' updates.
 
@@ -4119,7 +4143,7 @@ class Telemetry(AsyncBase):
         finally:
             altitude_stream.cancel()
 
-    async def wind(self):
+    async def wind(self) -> AsyncIterator[Wind]:
         """
         Subscribe to 'Wind Estimated' updates.
 
@@ -4140,7 +4164,7 @@ class Telemetry(AsyncBase):
         finally:
             wind_stream.cancel()
 
-    async def set_rate_position(self, rate_hz):
+    async def set_rate_position(self, rate_hz: float) -> None:
         """
         Set rate to 'position' updates.
 
@@ -4164,7 +4188,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_position()", rate_hz)
 
-    async def set_rate_home(self, rate_hz):
+    async def set_rate_home(self, rate_hz: float) -> None:
         """
         Set rate to 'home position' updates.
 
@@ -4188,7 +4212,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_home()", rate_hz)
 
-    async def set_rate_in_air(self, rate_hz):
+    async def set_rate_in_air(self, rate_hz: float) -> None:
         """
         Set rate to in-air updates.
 
@@ -4212,7 +4236,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_in_air()", rate_hz)
 
-    async def set_rate_landed_state(self, rate_hz):
+    async def set_rate_landed_state(self, rate_hz: float) -> None:
         """
         Set rate to landed state updates
 
@@ -4236,7 +4260,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_landed_state()", rate_hz)
 
-    async def set_rate_vtol_state(self, rate_hz):
+    async def set_rate_vtol_state(self, rate_hz: float) -> None:
         """
         Set rate to VTOL state updates
 
@@ -4260,7 +4284,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_vtol_state()", rate_hz)
 
-    async def set_rate_attitude_quaternion(self, rate_hz):
+    async def set_rate_attitude_quaternion(self, rate_hz: float) -> None:
         """
         Set rate to 'attitude euler angle' updates.
 
@@ -4284,7 +4308,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_attitude_quaternion()", rate_hz)
 
-    async def set_rate_attitude_euler(self, rate_hz):
+    async def set_rate_attitude_euler(self, rate_hz: float) -> None:
         """
         Set rate to 'attitude quaternion' updates.
 
@@ -4308,7 +4332,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_attitude_euler()", rate_hz)
 
-    async def set_rate_velocity_ned(self, rate_hz):
+    async def set_rate_velocity_ned(self, rate_hz: float) -> None:
         """
         Set rate of camera attitude updates.
         Set rate to 'ground speed' updates (NED).
@@ -4333,7 +4357,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_velocity_ned()", rate_hz)
 
-    async def set_rate_gps_info(self, rate_hz):
+    async def set_rate_gps_info(self, rate_hz: float) -> None:
         """
         Set rate to 'GPS info' updates.
 
@@ -4357,7 +4381,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_gps_info()", rate_hz)
 
-    async def set_rate_raw_gps(self, rate_hz):
+    async def set_rate_raw_gps(self, rate_hz: float) -> None:
         """
         Set rate to 'Raw GPS' updates.
 
@@ -4381,7 +4405,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_raw_gps()", rate_hz)
 
-    async def set_rate_battery(self, rate_hz):
+    async def set_rate_battery(self, rate_hz: float) -> None:
         """
         Set rate to 'battery' updates.
 
@@ -4405,7 +4429,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_battery()", rate_hz)
 
-    async def set_rate_rc_status(self, rate_hz):
+    async def set_rate_rc_status(self, rate_hz: float) -> None:
         """
         Set rate to 'RC status' updates.
 
@@ -4429,7 +4453,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_rc_status()", rate_hz)
 
-    async def set_rate_actuator_control_target(self, rate_hz):
+    async def set_rate_actuator_control_target(self, rate_hz: float) -> None:
         """
         Set rate to 'actuator control target' updates.
 
@@ -4453,7 +4477,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_actuator_control_target()", rate_hz)
 
-    async def set_rate_actuator_output_status(self, rate_hz):
+    async def set_rate_actuator_output_status(self, rate_hz: float) -> None:
         """
         Set rate to 'actuator output status' updates.
 
@@ -4477,7 +4501,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_actuator_output_status()", rate_hz)
 
-    async def set_rate_odometry(self, rate_hz):
+    async def set_rate_odometry(self, rate_hz: float) -> None:
         """
         Set rate to 'odometry' updates.
 
@@ -4501,7 +4525,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_odometry()", rate_hz)
 
-    async def set_rate_position_velocity_ned(self, rate_hz):
+    async def set_rate_position_velocity_ned(self, rate_hz: float) -> None:
         """
         Set rate to 'position velocity' updates.
 
@@ -4525,7 +4549,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_position_velocity_ned()", rate_hz)
 
-    async def set_rate_ground_truth(self, rate_hz):
+    async def set_rate_ground_truth(self, rate_hz: float) -> None:
         """
         Set rate to 'ground truth' updates.
 
@@ -4549,7 +4573,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_ground_truth()", rate_hz)
 
-    async def set_rate_fixedwing_metrics(self, rate_hz):
+    async def set_rate_fixedwing_metrics(self, rate_hz: float) -> None:
         """
         Set rate to 'fixedwing metrics' updates.
 
@@ -4573,7 +4597,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_fixedwing_metrics()", rate_hz)
 
-    async def set_rate_imu(self, rate_hz):
+    async def set_rate_imu(self, rate_hz: float) -> None:
         """
         Set rate to 'IMU' updates.
 
@@ -4597,7 +4621,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_imu()", rate_hz)
 
-    async def set_rate_scaled_imu(self, rate_hz):
+    async def set_rate_scaled_imu(self, rate_hz: float) -> None:
         """
         Set rate to 'Scaled IMU' updates.
 
@@ -4621,7 +4645,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_scaled_imu()", rate_hz)
 
-    async def set_rate_raw_imu(self, rate_hz):
+    async def set_rate_raw_imu(self, rate_hz: float) -> None:
         """
         Set rate to 'Raw IMU' updates.
 
@@ -4645,7 +4669,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_raw_imu()", rate_hz)
 
-    async def set_rate_unix_epoch_time(self, rate_hz):
+    async def set_rate_unix_epoch_time(self, rate_hz: float) -> None:
         """
         Set rate to 'unix epoch time' updates.
 
@@ -4669,7 +4693,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_unix_epoch_time()", rate_hz)
 
-    async def set_rate_distance_sensor(self, rate_hz):
+    async def set_rate_distance_sensor(self, rate_hz: float) -> None:
         """
         Set rate to 'Distance Sensor' updates.
 
@@ -4693,7 +4717,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_distance_sensor()", rate_hz)
 
-    async def set_rate_altitude(self, rate_hz):
+    async def set_rate_altitude(self, rate_hz: float) -> None:
         """
         Set rate to 'Altitude' updates.
 
@@ -4717,7 +4741,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_altitude()", rate_hz)
 
-    async def set_rate_health(self, rate_hz):
+    async def set_rate_health(self, rate_hz: float) -> None:
         """
         Set rate to 'Health' updates.
 
@@ -4741,7 +4765,7 @@ class Telemetry(AsyncBase):
         if result.result != TelemetryResult.Result.SUCCESS:
             raise TelemetryError(result, "set_rate_health()", rate_hz)
 
-    async def get_gps_global_origin(self):
+    async def get_gps_global_origin(self) -> GpsGlobalOrigin:
         """
         Get the GPS location of where the estimator has been initialized.
 

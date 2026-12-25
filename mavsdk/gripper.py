@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import gripper_pb2, gripper_pb2_grpc
 from enum import Enum
@@ -132,7 +136,7 @@ class GripperResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: GripperResult.Result, result_str: str):
         """Initializes the GripperResult object"""
         self.result = result
         self.result_str = result_str
@@ -203,7 +207,7 @@ class Gripper(AsyncBase):
         """Returns the response status and description"""
         return GripperResult.translate_from_rpc(response.gripper_result)
 
-    async def grab(self, instance):
+    async def grab(self, instance: int) -> None:
         """
         Gripper grab cargo.
 
@@ -226,7 +230,7 @@ class Gripper(AsyncBase):
         if result.result != GripperResult.Result.SUCCESS:
             raise GripperError(result, "grab()", instance)
 
-    async def release(self, instance):
+    async def release(self, instance: int) -> None:
         """
         Gripper release cargo.
 

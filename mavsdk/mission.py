@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import mission_pb2, mission_pb2_grpc
 from enum import Enum
@@ -221,20 +225,20 @@ class MissionItem:
 
     def __init__(
         self,
-        latitude_deg,
-        longitude_deg,
-        relative_altitude_m,
-        speed_m_s,
-        is_fly_through,
-        gimbal_pitch_deg,
-        gimbal_yaw_deg,
-        camera_action,
-        loiter_time_s,
-        camera_photo_interval_s,
-        acceptance_radius_m,
-        yaw_deg,
-        camera_photo_distance_m,
-        vehicle_action,
+        latitude_deg: float,
+        longitude_deg: float,
+        relative_altitude_m: float,
+        speed_m_s: float,
+        is_fly_through: bool,
+        gimbal_pitch_deg: float,
+        gimbal_yaw_deg: float,
+        camera_action: MissionItem.CameraAction,
+        loiter_time_s: float,
+        camera_photo_interval_s: float,
+        acceptance_radius_m: float,
+        yaw_deg: float,
+        camera_photo_distance_m: float,
+        vehicle_action: MissionItem.VehicleAction,
     ):
         """Initializes the MissionItem object"""
         self.latitude_deg = latitude_deg
@@ -363,7 +367,7 @@ class MissionPlan:
 
     """
 
-    def __init__(self, mission_items):
+    def __init__(self, mission_items: list[MissionItem]):
         """Initializes the MissionPlan object"""
         self.mission_items = mission_items
 
@@ -396,8 +400,8 @@ class MissionPlan:
     def translate_to_rpc(self, rpcMissionPlan):
         """Translates this SDK object into its gRPC equivalent"""
 
-        for elem in self.mission_items:
-            elem.translate_to_rpc(rpcMissionPlan.mission_items.add())
+        for mission_items_elem in self.mission_items:
+            mission_items_elem.translate_to_rpc(rpcMissionPlan.mission_items.add())
 
 
 class MissionProgress:
@@ -414,7 +418,7 @@ class MissionProgress:
 
     """
 
-    def __init__(self, current, total):
+    def __init__(self, current: int, total: int):
         """Initializes the MissionProgress object"""
         self.current = current
         self.total = total
@@ -621,7 +625,7 @@ class MissionResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: MissionResult.Result, result_str: str):
         """Initializes the MissionResult object"""
         self.result = result
         self.result_str = result_str
@@ -673,7 +677,7 @@ class ProgressData:
 
     """
 
-    def __init__(self, progress):
+    def __init__(self, progress: float):
         """Initializes the ProgressData object"""
         self.progress = progress
 
@@ -724,7 +728,13 @@ class ProgressDataOrMission:
 
     """
 
-    def __init__(self, has_progress, progress, has_mission, mission_plan):
+    def __init__(
+        self,
+        has_progress: bool,
+        progress: float,
+        has_mission: bool,
+        mission_plan: MissionPlan,
+    ):
         """Initializes the ProgressDataOrMission object"""
         self.has_progress = has_progress
         self.progress = progress
@@ -811,7 +821,7 @@ class Mission(AsyncBase):
         """Returns the response status and description"""
         return MissionResult.translate_from_rpc(response.mission_result)
 
-    async def upload_mission(self, mission_plan):
+    async def upload_mission(self, mission_plan: MissionPlan) -> None:
         """
         Upload a list of mission items to the system.
 
@@ -840,7 +850,9 @@ class Mission(AsyncBase):
         if result.result != MissionResult.Result.SUCCESS:
             raise MissionError(result, "upload_mission()", mission_plan)
 
-    async def upload_mission_with_progress(self, mission_plan):
+    async def upload_mission_with_progress(
+        self, mission_plan: MissionPlan
+    ) -> AsyncIterator[ProgressData]:
         """
         Upload a list of mission items to the system and report upload progress.
 
@@ -892,7 +904,7 @@ class Mission(AsyncBase):
         finally:
             upload_mission_with_progress_stream.cancel()
 
-    async def cancel_mission_upload(self):
+    async def cancel_mission_upload(self) -> None:
         """
         Cancel an ongoing mission upload.
 
@@ -910,7 +922,7 @@ class Mission(AsyncBase):
         if result.result != MissionResult.Result.SUCCESS:
             raise MissionError(result, "cancel_mission_upload()")
 
-    async def download_mission(self):
+    async def download_mission(self) -> MissionPlan:
         """
         Download a list of mission items from the system (asynchronous).
 
@@ -938,7 +950,9 @@ class Mission(AsyncBase):
 
         return MissionPlan.translate_from_rpc(response.mission_plan)
 
-    async def download_mission_with_progress(self):
+    async def download_mission_with_progress(
+        self,
+    ) -> AsyncIterator[ProgressDataOrMission]:
         """
         Download a list of mission items from the system (asynchronous) and report progress.
 
@@ -980,7 +994,7 @@ class Mission(AsyncBase):
         finally:
             download_mission_with_progress_stream.cancel()
 
-    async def cancel_mission_download(self):
+    async def cancel_mission_download(self) -> None:
         """
         Cancel an ongoing mission download.
 
@@ -998,7 +1012,7 @@ class Mission(AsyncBase):
         if result.result != MissionResult.Result.SUCCESS:
             raise MissionError(result, "cancel_mission_download()")
 
-    async def start_mission(self):
+    async def start_mission(self) -> None:
         """
         Start the mission.
 
@@ -1018,7 +1032,7 @@ class Mission(AsyncBase):
         if result.result != MissionResult.Result.SUCCESS:
             raise MissionError(result, "start_mission()")
 
-    async def pause_mission(self):
+    async def pause_mission(self) -> None:
         """
         Pause the mission.
 
@@ -1041,7 +1055,7 @@ class Mission(AsyncBase):
         if result.result != MissionResult.Result.SUCCESS:
             raise MissionError(result, "pause_mission()")
 
-    async def clear_mission(self):
+    async def clear_mission(self) -> None:
         """
         Clear the mission saved on the vehicle.
 
@@ -1059,7 +1073,7 @@ class Mission(AsyncBase):
         if result.result != MissionResult.Result.SUCCESS:
             raise MissionError(result, "clear_mission()")
 
-    async def set_current_mission_item(self, index):
+    async def set_current_mission_item(self, index: int) -> None:
         """
         Sets the mission item index to go to.
 
@@ -1089,7 +1103,7 @@ class Mission(AsyncBase):
         if result.result != MissionResult.Result.SUCCESS:
             raise MissionError(result, "set_current_mission_item()", index)
 
-    async def is_mission_finished(self):
+    async def is_mission_finished(self) -> bool:
         """
         Check if the mission has been finished.
 
@@ -1114,7 +1128,7 @@ class Mission(AsyncBase):
 
         return response.is_finished
 
-    async def mission_progress(self):
+    async def mission_progress(self) -> AsyncIterator[MissionProgress]:
         """
         Subscribe to mission progress updates.
 
@@ -1135,7 +1149,7 @@ class Mission(AsyncBase):
         finally:
             mission_progress_stream.cancel()
 
-    async def get_return_to_launch_after_mission(self):
+    async def get_return_to_launch_after_mission(self) -> bool:
         """
         Get whether to trigger Return-to-Launch (RTL) after mission is complete.
 
@@ -1163,7 +1177,7 @@ class Mission(AsyncBase):
 
         return response.enable
 
-    async def set_return_to_launch_after_mission(self, enable):
+    async def set_return_to_launch_after_mission(self, enable: bool) -> None:
         """
         Set whether to trigger Return-to-Launch (RTL) after the mission is complete.
 

@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import action_server_pb2, action_server_pb2_grpc
 from enum import Enum
@@ -172,13 +176,13 @@ class AllowableFlightModes:
 
     def __init__(
         self,
-        can_auto_mode,
-        can_guided_mode,
-        can_stabilize_mode,
-        can_auto_rtl_mode,
-        can_auto_takeoff_mode,
-        can_auto_land_mode,
-        can_auto_loiter_mode,
+        can_auto_mode: bool,
+        can_guided_mode: bool,
+        can_stabilize_mode: bool,
+        can_auto_rtl_mode: bool,
+        can_auto_takeoff_mode: bool,
+        can_auto_land_mode: bool,
+        can_auto_loiter_mode: bool,
     ):
         """Initializes the AllowableFlightModes object"""
         self.can_auto_mode = can_auto_mode
@@ -268,7 +272,7 @@ class ArmDisarm:
 
     """
 
-    def __init__(self, arm, force):
+    def __init__(self, arm: bool, force: bool):
         """Initializes the ArmDisarm object"""
         self.arm = arm
         self.force = force
@@ -459,7 +463,7 @@ class ActionServerResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: ActionServerResult.Result, result_str: str):
         """Initializes the ActionServerResult object"""
         self.result = result
         self.result_str = result_str
@@ -533,7 +537,7 @@ class ActionServer(AsyncBase):
         """Returns the response status and description"""
         return ActionServerResult.translate_from_rpc(response.action_server_result)
 
-    async def arm_disarm(self):
+    async def arm_disarm(self) -> AsyncIterator[ArmDisarm]:
         """
         Subscribe to ARM/DISARM commands
 
@@ -571,7 +575,7 @@ class ActionServer(AsyncBase):
         finally:
             arm_disarm_stream.cancel()
 
-    async def flight_mode_change(self):
+    async def flight_mode_change(self) -> AsyncIterator[FlightMode]:
         """
         Subscribe to DO_SET_MODE (deprecated, use the ModesServer plugin instead)
 
@@ -609,7 +613,7 @@ class ActionServer(AsyncBase):
         finally:
             flight_mode_change_stream.cancel()
 
-    async def takeoff(self):
+    async def takeoff(self) -> AsyncIterator[bool]:
         """
         Subscribe to takeoff command
 
@@ -647,7 +651,7 @@ class ActionServer(AsyncBase):
         finally:
             takeoff_stream.cancel()
 
-    async def land(self):
+    async def land(self) -> AsyncIterator[bool]:
         """
         Subscribe to land command
 
@@ -685,7 +689,7 @@ class ActionServer(AsyncBase):
         finally:
             land_stream.cancel()
 
-    async def reboot(self):
+    async def reboot(self) -> AsyncIterator[bool]:
         """
         Subscribe to reboot command
 
@@ -723,7 +727,7 @@ class ActionServer(AsyncBase):
         finally:
             reboot_stream.cancel()
 
-    async def shutdown(self):
+    async def shutdown(self) -> AsyncIterator[bool]:
         """
         Subscribe to shutdown command
 
@@ -761,7 +765,7 @@ class ActionServer(AsyncBase):
         finally:
             shutdown_stream.cancel()
 
-    async def terminate(self):
+    async def terminate(self) -> AsyncIterator[bool]:
         """
         Subscribe to terminate command
 
@@ -799,7 +803,7 @@ class ActionServer(AsyncBase):
         finally:
             terminate_stream.cancel()
 
-    async def set_allow_takeoff(self, allow_takeoff):
+    async def set_allow_takeoff(self, allow_takeoff: bool) -> None:
         """
         Can the vehicle takeoff
 
@@ -823,7 +827,7 @@ class ActionServer(AsyncBase):
         if result.result != ActionServerResult.Result.SUCCESS:
             raise ActionServerError(result, "set_allow_takeoff()", allow_takeoff)
 
-    async def set_armable(self, armable, force_armable):
+    async def set_armable(self, armable: bool, force_armable: bool) -> None:
         """
         Can the vehicle arm when requested
 
@@ -851,7 +855,7 @@ class ActionServer(AsyncBase):
         if result.result != ActionServerResult.Result.SUCCESS:
             raise ActionServerError(result, "set_armable()", armable, force_armable)
 
-    async def set_disarmable(self, disarmable, force_disarmable):
+    async def set_disarmable(self, disarmable: bool, force_disarmable: bool) -> None:
         """
         Can the vehicle disarm when requested
 
@@ -881,7 +885,9 @@ class ActionServer(AsyncBase):
                 result, "set_disarmable()", disarmable, force_disarmable
             )
 
-    async def set_allowable_flight_modes(self, flight_modes):
+    async def set_allowable_flight_modes(
+        self, flight_modes: AllowableFlightModes
+    ) -> None:
         """
         Set which modes the vehicle can transition to (Manual always allowed) (deprecated, use the ModesServer plugin instead)
 
@@ -908,7 +914,7 @@ class ActionServer(AsyncBase):
                 result, "set_allowable_flight_modes()", flight_modes
             )
 
-    async def get_allowable_flight_modes(self):
+    async def get_allowable_flight_modes(self) -> AllowableFlightModes:
         """
         Get which modes the vehicle can transition to (Manual always allowed) (deprecated, use the ModesServer plugin instead)
 
@@ -924,7 +930,7 @@ class ActionServer(AsyncBase):
 
         return AllowableFlightModes.translate_from_rpc(response.flight_modes)
 
-    async def set_armed_state(self, is_armed):
+    async def set_armed_state(self, is_armed: bool) -> None:
         """
         Set/override the armed/disarmed state of the vehicle directly, and notify subscribers
 
@@ -948,7 +954,7 @@ class ActionServer(AsyncBase):
         if result.result != ActionServerResult.Result.SUCCESS:
             raise ActionServerError(result, "set_armed_state()", is_armed)
 
-    async def set_flight_mode(self, flight_mode):
+    async def set_flight_mode(self, flight_mode: FlightMode) -> None:
         """
         Set/override the flight mode of the vehicle directly, and notify subscribers (deprecated, use the ModesServer plugin instead)
 
@@ -974,7 +980,7 @@ class ActionServer(AsyncBase):
         if result.result != ActionServerResult.Result.SUCCESS:
             raise ActionServerError(result, "set_flight_mode()", flight_mode)
 
-    async def set_flight_mode_internal(self, flight_mode):
+    async def set_flight_mode_internal(self, flight_mode: FlightMode) -> None:
         """
         Set/override the flight mode of the vehicle directly, and *do not* notify subscribers (deprecated, use the ModesServer plugin instead)
 

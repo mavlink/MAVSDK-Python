@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import tune_pb2, tune_pb2_grpc
 from enum import Enum
@@ -207,7 +211,7 @@ class TuneDescription:
 
     """
 
-    def __init__(self, song_elements, tempo):
+    def __init__(self, song_elements: list[SongElement], tempo: int):
         """Initializes the TuneDescription object"""
         self.song_elements = song_elements
         self.tempo = tempo
@@ -246,8 +250,9 @@ class TuneDescription:
     def translate_to_rpc(self, rpcTuneDescription):
         """Translates this SDK object into its gRPC equivalent"""
 
-        rpc_elems_list = [elem.translate_to_rpc() for elem in self.song_elements]
-        rpcTuneDescription.song_elements.extend(rpc_elems_list)
+        rpcTuneDescription.song_elements.extend(
+            elem.translate_to_rpc() for elem in self.song_elements
+        )
 
         rpcTuneDescription.tempo = self.tempo
 
@@ -332,7 +337,7 @@ class TuneResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: TuneResult.Result, result_str: str):
         """Initializes the TuneResult object"""
         self.result = result
         self.result_str = result_str
@@ -403,7 +408,7 @@ class Tune(AsyncBase):
         """Returns the response status and description"""
         return TuneResult.translate_from_rpc(response.tune_result)
 
-    async def play_tune(self, tune_description):
+    async def play_tune(self, tune_description: TuneDescription) -> None:
         """
         Send a tune to be played by the system.
 

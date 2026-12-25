@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import log_streaming_pb2, log_streaming_pb2_grpc
 from enum import Enum
@@ -17,7 +21,7 @@ class LogStreamingRaw:
 
     """
 
-    def __init__(self, data_base64):
+    def __init__(self, data_base64: str):
         """Initializes the LogStreamingRaw object"""
         self.data_base64 = data_base64
 
@@ -153,7 +157,7 @@ class LogStreamingResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: LogStreamingResult.Result, result_str: str):
         """Initializes the LogStreamingResult object"""
         self.result = result
         self.result_str = result_str
@@ -224,7 +228,7 @@ class LogStreaming(AsyncBase):
         """Returns the response status and description"""
         return LogStreamingResult.translate_from_rpc(response.log_streaming_result)
 
-    async def start_log_streaming(self):
+    async def start_log_streaming(self) -> None:
         """
         Start streaming logging data.
 
@@ -242,7 +246,7 @@ class LogStreaming(AsyncBase):
         if result.result != LogStreamingResult.Result.SUCCESS:
             raise LogStreamingError(result, "start_log_streaming()")
 
-    async def stop_log_streaming(self):
+    async def stop_log_streaming(self) -> None:
         """
         Stop streaming logging data.
 
@@ -260,7 +264,7 @@ class LogStreaming(AsyncBase):
         if result.result != LogStreamingResult.Result.SUCCESS:
             raise LogStreamingError(result, "stop_log_streaming()")
 
-    async def log_streaming_raw(self):
+    async def log_streaming_raw(self) -> AsyncIterator[LogStreamingRaw]:
         """
         Subscribe to logging messages
 
