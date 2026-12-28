@@ -231,6 +231,11 @@ jobs:
           python3 -m pip install -r requirements.txt
           python3 -m pip install "setuptools<77" twine wheel
 
+      - name: Run tests
+        run: |
+          python3 -m pip install -r requirements-test.txt
+          python3 -m pytest tests -v
+
       - name: Create wheel
         run: |
           $env:MAVSDK_SERVER_ARCH = "${{ matrix.arch }}"
