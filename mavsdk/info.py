@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import info_pb2, info_pb2_grpc
 from enum import Enum
@@ -28,10 +32,10 @@ class FlightInfo:
 
     def __init__(
         self,
-        time_boot_ms,
-        flight_uid,
-        duration_since_arming_ms,
-        duration_since_takeoff_ms,
+        time_boot_ms: int,
+        flight_uid: int,
+        duration_since_arming_ms: int,
+        duration_since_takeoff_ms: int,
     ):
         """Initializes the FlightInfo object"""
         self.time_boot_ms = time_boot_ms
@@ -108,7 +112,7 @@ class Identification:
 
     """
 
-    def __init__(self, hardware_uid, legacy_uid):
+    def __init__(self, hardware_uid: str, legacy_uid: int):
         """Initializes the Identification object"""
         self.hardware_uid = hardware_uid
         self.legacy_uid = legacy_uid
@@ -171,7 +175,9 @@ class Product:
 
     """
 
-    def __init__(self, vendor_id, vendor_name, product_id, product_name):
+    def __init__(
+        self, vendor_id: int, vendor_name: str, product_id: int, product_name: str
+    ):
         """Initializes the Product object"""
         self.vendor_id = vendor_id
         self.vendor_name = vendor_name
@@ -340,18 +346,18 @@ class Version:
 
     def __init__(
         self,
-        flight_sw_major,
-        flight_sw_minor,
-        flight_sw_patch,
-        flight_sw_vendor_major,
-        flight_sw_vendor_minor,
-        flight_sw_vendor_patch,
-        os_sw_major,
-        os_sw_minor,
-        os_sw_patch,
-        flight_sw_git_hash,
-        os_sw_git_hash,
-        flight_sw_version_type,
+        flight_sw_major: int,
+        flight_sw_minor: int,
+        flight_sw_patch: int,
+        flight_sw_vendor_major: int,
+        flight_sw_vendor_minor: int,
+        flight_sw_vendor_patch: int,
+        os_sw_major: int,
+        os_sw_minor: int,
+        os_sw_patch: int,
+        flight_sw_git_hash: str,
+        os_sw_git_hash: str,
+        flight_sw_version_type: Version.FlightSoftwareVersionType,
     ):
         """Initializes the Version object"""
         self.flight_sw_major = flight_sw_major
@@ -528,7 +534,7 @@ class InfoResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: InfoResult.Result, result_str: str):
         """Initializes the InfoResult object"""
         self.result = result
         self.result_str = result_str
@@ -599,7 +605,7 @@ class Info(AsyncBase):
         """Returns the response status and description"""
         return InfoResult.translate_from_rpc(response.info_result)
 
-    async def get_identification(self):
+    async def get_identification(self) -> Identification:
         """
         Get the identification of the system.
 
@@ -624,7 +630,7 @@ class Info(AsyncBase):
 
         return Identification.translate_from_rpc(response.identification)
 
-    async def get_product(self):
+    async def get_product(self) -> Product:
         """
         Get product information of the system.
 
@@ -649,7 +655,7 @@ class Info(AsyncBase):
 
         return Product.translate_from_rpc(response.product)
 
-    async def get_version(self):
+    async def get_version(self) -> Version:
         """
         Get the version information of the system.
 
@@ -674,7 +680,7 @@ class Info(AsyncBase):
 
         return Version.translate_from_rpc(response.version)
 
-    async def get_speed_factor(self):
+    async def get_speed_factor(self) -> float:
         """
         Get the speed factor of a simulation (with lockstep a simulation can run faster or slower than realtime).
 
@@ -699,7 +705,7 @@ class Info(AsyncBase):
 
         return response.speed_factor
 
-    async def flight_information(self):
+    async def flight_information(self) -> AsyncIterator[FlightInfo]:
         """
         Subscribe to 'flight information' updates.
 

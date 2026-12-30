@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import component_metadata_server_pb2, component_metadata_server_pb2_grpc
 from enum import Enum
@@ -63,7 +67,7 @@ class Metadata:
 
     """
 
-    def __init__(self, type, json_metadata):
+    def __init__(self, type: MetadataType, json_metadata: str):
         """Initializes the Metadata object"""
         self.type = type
         self.json_metadata = json_metadata
@@ -121,7 +125,7 @@ class ComponentMetadataServer(AsyncBase):
             )
         )
 
-    async def set_metadata(self, metadata):
+    async def set_metadata(self, metadata: list[Metadata]) -> None:
         """
         Provide metadata (can only be called once)
 
@@ -135,12 +139,7 @@ class ComponentMetadataServer(AsyncBase):
 
         request = component_metadata_server_pb2.SetMetadataRequest()
 
-        rpc_elems_list = []
-        for elem in metadata:
-            rpc_elem = component_metadata_server_pb2.Metadata()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        request.metadata.extend(rpc_elems_list)
+        for metadata_elem in metadata:
+            metadata_elem.translate_to_rpc(request.metadata.add())
 
         response = await self._stub.SetMetadata(request)

@@ -17,7 +17,7 @@ import random
 from mavsdk_grpc import System
 
 # Test set of manual inputs. Format: [roll, pitch, throttle, yaw]
-manual_inputs = [
+manual_inputs: list[list[float]] = [
     [0, 0, 0.5, 0],  # no movement
     [-1, 0, 0.5, 0],  # minimum roll
     [1, 0, 0.5, 0],  # maximum roll

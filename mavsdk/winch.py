@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import winch_pb2, winch_pb2_grpc
 from enum import Enum
@@ -163,20 +167,20 @@ class StatusFlags:
 
     def __init__(
         self,
-        healthy,
-        fully_retracted,
-        moving,
-        clutch_engaged,
-        locked,
-        dropping,
-        arresting,
-        ground_sense,
-        retracting,
-        redeliver,
-        abandon_line,
-        locking,
-        load_line,
-        load_payload,
+        healthy: bool,
+        fully_retracted: bool,
+        moving: bool,
+        clutch_engaged: bool,
+        locked: bool,
+        dropping: bool,
+        arresting: bool,
+        ground_sense: bool,
+        retracting: bool,
+        redeliver: bool,
+        abandon_line: bool,
+        locking: bool,
+        load_line: bool,
+        load_payload: bool,
     ):
         """Initializes the StatusFlags object"""
         self.healthy = healthy
@@ -328,14 +332,14 @@ class Status:
 
     def __init__(
         self,
-        time_usec,
-        line_length_m,
-        speed_m_s,
-        tension_kg,
-        voltage_v,
-        current_a,
-        temperature_c,
-        status_flags,
+        time_usec: int,
+        line_length_m: float,
+        speed_m_s: float,
+        tension_kg: float,
+        voltage_v: float,
+        current_a: float,
+        temperature_c: int,
+        status_flags: StatusFlags,
     ):
         """Initializes the Status object"""
         self.time_usec = time_usec
@@ -505,7 +509,7 @@ class WinchResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: WinchResult.Result, result_str: str):
         """Initializes the WinchResult object"""
         self.result = result
         self.result_str = result_str
@@ -576,7 +580,7 @@ class Winch(AsyncBase):
         """Returns the response status and description"""
         return WinchResult.translate_from_rpc(response.winch_result)
 
-    async def status(self):
+    async def status(self) -> AsyncIterator[Status]:
         """
         Subscribe to 'winch status' updates.
 
@@ -597,7 +601,7 @@ class Winch(AsyncBase):
         finally:
             status_stream.cancel()
 
-    async def relax(self, instance):
+    async def relax(self, instance: int) -> None:
         """
         Allow motor to freewheel.
 
@@ -620,7 +624,9 @@ class Winch(AsyncBase):
         if result.result != WinchResult.Result.SUCCESS:
             raise WinchError(result, "relax()", instance)
 
-    async def relative_length_control(self, instance, length_m, rate_m_s):
+    async def relative_length_control(
+        self, instance: int, length_m: float, rate_m_s: float
+    ) -> None:
         """
         Wind or unwind specified length of line, optionally using specified rate.
 
@@ -654,7 +660,7 @@ class Winch(AsyncBase):
                 result, "relative_length_control()", instance, length_m, rate_m_s
             )
 
-    async def rate_control(self, instance, rate_m_s):
+    async def rate_control(self, instance: int, rate_m_s: float) -> None:
         """
         Wind or unwind line at specified rate.
 
@@ -681,7 +687,7 @@ class Winch(AsyncBase):
         if result.result != WinchResult.Result.SUCCESS:
             raise WinchError(result, "rate_control()", instance, rate_m_s)
 
-    async def lock(self, instance):
+    async def lock(self, instance: int) -> None:
         """
         Perform the locking sequence to relieve motor while in the fully retracted position.
 
@@ -704,7 +710,7 @@ class Winch(AsyncBase):
         if result.result != WinchResult.Result.SUCCESS:
             raise WinchError(result, "lock()", instance)
 
-    async def deliver(self, instance):
+    async def deliver(self, instance: int) -> None:
         """
         Sequence of drop, slow down, touch down, reel up, lock.
 
@@ -727,7 +733,7 @@ class Winch(AsyncBase):
         if result.result != WinchResult.Result.SUCCESS:
             raise WinchError(result, "deliver()", instance)
 
-    async def hold(self, instance):
+    async def hold(self, instance: int) -> None:
         """
         Engage motor and hold current position.
 
@@ -750,7 +756,7 @@ class Winch(AsyncBase):
         if result.result != WinchResult.Result.SUCCESS:
             raise WinchError(result, "hold()", instance)
 
-    async def retract(self, instance):
+    async def retract(self, instance: int) -> None:
         """
         Return the reel to the fully retracted position.
 
@@ -773,7 +779,7 @@ class Winch(AsyncBase):
         if result.result != WinchResult.Result.SUCCESS:
             raise WinchError(result, "retract()", instance)
 
-    async def load_line(self, instance):
+    async def load_line(self, instance: int) -> None:
         """
         Load the reel with line.
 
@@ -798,7 +804,7 @@ class Winch(AsyncBase):
         if result.result != WinchResult.Result.SUCCESS:
             raise WinchError(result, "load_line()", instance)
 
-    async def abandon_line(self, instance):
+    async def abandon_line(self, instance: int) -> None:
         """
         Spool out the entire length of the line.
 
@@ -821,7 +827,7 @@ class Winch(AsyncBase):
         if result.result != WinchResult.Result.SUCCESS:
             raise WinchError(result, "abandon_line()", instance)
 
-    async def load_payload(self, instance):
+    async def load_payload(self, instance: int) -> None:
         """
         Spools out just enough to present the hook to the user to load the payload.
 

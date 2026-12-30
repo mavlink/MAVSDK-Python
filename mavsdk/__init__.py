@@ -1,15 +1,17 @@
 # -*- coding: utf-8 -*-
 
 import asyncio
+import importlib
 import importlib.metadata
 import warnings
+from typing import Optional
 
 from .system import System, MavsdkServerExitedError
 
 # Written by setup.py at build time. Absent when running from a source checkout,
 # in which case there is nothing to warn about and no version to report.
 try:
-    from ._dist import DIST_NAME as _dist_name
+    _dist_name: Optional[str] = importlib.import_module("._dist", __name__).DIST_NAME
 except ImportError:
     _dist_name = None
 
@@ -44,7 +46,7 @@ if _dist_name == "mavsdk":
 try:
     # Try to import uvloop, provides _MUCH_ better performance compared to the
     # standard unix selector event loop
-    import uvloop
+    import uvloop  # type: ignore[import-not-found]
 
     asyncio.set_event_loop_policy(uvloop.EventLoopPolicy())
 except ImportError:

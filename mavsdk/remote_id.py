@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import remote_id_pb2, remote_id_pb2_grpc
 from enum import Enum
@@ -554,7 +558,7 @@ class BasicId:
 
     """
 
-    def __init__(self, id_type, ua_type, uas_id):
+    def __init__(self, id_type: IdType, ua_type: UaType, uas_id: str):
         """Initializes the BasicId object"""
         self.id_type = id_type
         self.ua_type = ua_type
@@ -619,7 +623,7 @@ class OperatorId:
 
     """
 
-    def __init__(self, operator_id_type, operator_id):
+    def __init__(self, operator_id_type: OperatorIdType, operator_id: str):
         """Initializes the OperatorId object"""
         self.operator_id_type = operator_id_type
         self.operator_id = operator_id
@@ -677,7 +681,7 @@ class SelfId:
 
     """
 
-    def __init__(self, description_type, description):
+    def __init__(self, description_type: DescriptionType, description: str):
         """Initializes the SelfId object"""
         self.description_type = description_type
         self.description = description
@@ -767,18 +771,18 @@ class OperatorLocation:
 
     def __init__(
         self,
-        location_type,
-        latitude_deg,
-        longitude_deg,
-        altitude_geodetic_m,
-        classification_type,
-        category_eu,
-        class_eu,
-        area_count,
-        area_radius_m,
-        area_ceiling_m,
-        area_floor_m,
-        time_utc_us,
+        location_type: OperatorLocationType,
+        latitude_deg: float,
+        longitude_deg: float,
+        altitude_geodetic_m: float,
+        classification_type: ClassificationType,
+        category_eu: CategoryEu,
+        class_eu: ClassEu,
+        area_count: int,
+        area_radius_m: int,
+        area_ceiling_m: float,
+        area_floor_m: float,
+        time_utc_us: int,
     ):
         """Initializes the OperatorLocation object"""
         self.location_type = location_type
@@ -902,7 +906,7 @@ class ArmStatusInfo:
 
     """
 
-    def __init__(self, status, error):
+    def __init__(self, status: ArmStatus, error: str):
         """Initializes the ArmStatusInfo object"""
         self.status = status
         self.error = error
@@ -1023,7 +1027,7 @@ class RemoteIdResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: RemoteIdResult.Result, result_str: str):
         """Initializes the RemoteIdResult object"""
         self.result = result
         self.result_str = result_str
@@ -1100,7 +1104,7 @@ class RemoteId(AsyncBase):
         """Returns the response status and description"""
         return RemoteIdResult.translate_from_rpc(response.remote_id_result)
 
-    async def set_basic_id(self, basic_id):
+    async def set_basic_id(self, basic_id: BasicId) -> None:
         """
         Set the unmanned aircraft basic identification (OPEN_DRONE_ID_BASIC_ID).
 
@@ -1130,7 +1134,7 @@ class RemoteId(AsyncBase):
         if result.result != RemoteIdResult.Result.SUCCESS:
             raise RemoteIdError(result, "set_basic_id()", basic_id)
 
-    async def set_operator_id(self, operator_id):
+    async def set_operator_id(self, operator_id: OperatorId) -> None:
         """
         Set the CAA-registered operator ID (OPEN_DRONE_ID_OPERATOR_ID).
 
@@ -1158,7 +1162,7 @@ class RemoteId(AsyncBase):
         if result.result != RemoteIdResult.Result.SUCCESS:
             raise RemoteIdError(result, "set_operator_id()", operator_id)
 
-    async def set_self_id(self, self_id):
+    async def set_self_id(self, self_id: SelfId) -> None:
         """
         Set the optional self-ID flight description or emergency text (OPEN_DRONE_ID_SELF_ID).
 
@@ -1186,7 +1190,7 @@ class RemoteId(AsyncBase):
         if result.result != RemoteIdResult.Result.SUCCESS:
             raise RemoteIdError(result, "set_self_id()", self_id)
 
-    async def set_operator_location(self, operator_location):
+    async def set_operator_location(self, operator_location: OperatorLocation) -> None:
         """
         Set operator location, UA classification, and optional swarm area info (OPEN_DRONE_ID_SYSTEM).
 
@@ -1216,7 +1220,7 @@ class RemoteId(AsyncBase):
         if result.result != RemoteIdResult.Result.SUCCESS:
             raise RemoteIdError(result, "set_operator_location()", operator_location)
 
-    async def arm_status(self):
+    async def arm_status(self) -> AsyncIterator[ArmStatusInfo]:
         """
         Subscribe to Remote ID arm status updates (OPEN_DRONE_ID_ARM_STATUS).
 

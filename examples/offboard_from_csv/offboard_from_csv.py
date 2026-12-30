@@ -37,6 +37,7 @@ This file contains the trajectory data. The CSV structure is as follows:
     - px, py, pz: position in NED (North-East-Down) coordinates
     - vx, vy, vz: velocity in NED coordinates
     - ax, ay, az: acceleration in NED coordinates
+    - yaw: yaw angle in degrees
     - mode: mode code representing different stages of the drone's movement
      (see Mode Codes below for more details)
 - An image "trajectory_plot.png" located in the
@@ -162,6 +163,7 @@ async def run():
             float(row["ax"]),
             float(row["ay"]),
             float(row["az"]),
+            float(row["yaw"]),
             int(row["mode"]),
         )
         for row in csv.DictReader(io.StringIO(content))
@@ -170,7 +172,7 @@ async def run():
     print("-- Performing trajectory")
     total_duration = waypoints[-1][0]
     # Total duration is the time of the last waypoint
-    t = 0  # Initialize time variable
+    t = 0.0  # Initialize time variable
     last_mode = 0
     while t <= total_duration:
         current_waypoint = get_current_waypoint(waypoints, t)
@@ -190,9 +192,11 @@ async def run():
         # in the default build for MAVSDK-Python Installation with pip3
         # If you need to input acceleration,
         # you should build MAVSDK for yourself.
+        north_m, east_m, down_m = position
+        north_m_s, east_m_s, down_m_s = velocity
         await drone.offboard.set_position_velocity_ned(
-            PositionNedYaw(*position, current_waypoint[10]),
-            VelocityNedYaw(*velocity, current_waypoint[10]),
+            PositionNedYaw(north_m, east_m, down_m, current_waypoint[10]),
+            VelocityNedYaw(north_m_s, east_m_s, down_m_s, current_waypoint[10]),
         )
         # await drone.offboard.set_position_velocity_acceleration_ned(
         #     PositionNedYaw(*position, current_waypoint[10]),
@@ -209,8 +213,8 @@ async def run():
     print("-- Landing")
     await drone.action.land()
 
-    async for state in drone.telemetry.landed_state():
-        if state == LandedState.ON_GROUND:
+    async for landed_state in drone.telemetry.landed_state():
+        if landed_state == LandedState.ON_GROUND:
             break
 
     print("-- Stopping offboard")

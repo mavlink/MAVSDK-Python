@@ -31,8 +31,15 @@ function generate {
     # Generate our extensions
     python3 -m grpc_tools.protoc -I${PROTO_DIR}/protos \
                                  --python_out=${GENERATED_DIR} \
+                                 --pyi_out=${GENERATED_DIR} \
                                  --grpc_python_out=${GENERATED_DIR} \
                                  mavsdk_options.proto
+
+    # protoc emits module-level extension field numbers as ClassVar, which is
+    # only valid inside a class body.
+    sed -i'.sedoriginal' -e 's/^\([A-Z_]*_FIELD_NUMBER\): _ClassVar\[int\]$/\1: int/' \
+        "${GENERATED_DIR}/mavsdk_options_pb2.pyi"
+    rm -f "${GENERATED_DIR}/mavsdk_options_pb2.pyi.sedoriginal"
 
     for plugin in ${PLUGIN_LIST}; do
 
@@ -40,19 +47,22 @@ function generate {
         # Generate protobuf and gRPC files
         python3 -m grpc_tools.protoc -I${PROTO_DIR}/protos \
                                      --python_out=${GENERATED_DIR} \
+                                     --pyi_out=${GENERATED_DIR} \
                                      --grpc_python_out=${GENERATED_DIR} \
                                      ${plugin}/${plugin}.proto
 
         # We need to create the .original backup files, otherwise we're not compatible with
         # BSD sed.
         sed -i'.sedoriginal' -e "s/import mavsdk_options_pb2/from . import mavsdk_options_pb2/" \
-            "${GENERATED_DIR}/${plugin}/${plugin}_pb2.py"
+            "${GENERATED_DIR}/${plugin}/${plugin}_pb2.py" \
+            "${GENERATED_DIR}/${plugin}/${plugin}_pb2.pyi"
         sed -i'.sedoriginal' -e "s/from ${plugin} import ${plugin}_pb2/from . import ${plugin}_pb2/" \
             "${GENERATED_DIR}/${plugin}/${plugin}_pb2_grpc.py"
         # Clean up the backup files.
         find ${GENERATED_DIR} -name '*.sedoriginal' -delete
 
         mv "${GENERATED_DIR}/${plugin}/${plugin}_pb2.py" "${GENERATED_DIR}/${plugin}_pb2.py"
+        mv "${GENERATED_DIR}/${plugin}/${plugin}_pb2.pyi" "${GENERATED_DIR}/${plugin}_pb2.pyi"
         mv "${GENERATED_DIR}/${plugin}/${plugin}_pb2_grpc.py" "${GENERATED_DIR}/${plugin}_pb2_grpc.py"
 
         echo " -> [+] Generated protobuf and gRPC bindings for ${plugin}"

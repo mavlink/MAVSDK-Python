@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import offboard_pb2, offboard_pb2_grpc
 from enum import Enum
@@ -26,7 +30,9 @@ class Attitude:
 
     """
 
-    def __init__(self, roll_deg, pitch_deg, yaw_deg, thrust_value):
+    def __init__(
+        self, roll_deg: float, pitch_deg: float, yaw_deg: float, thrust_value: float
+    ):
         """Initializes the Attitude object"""
         self.roll_deg = roll_deg
         self.pitch_deg = pitch_deg
@@ -95,7 +101,7 @@ class ActuatorControlGroup:
 
     """
 
-    def __init__(self, controls):
+    def __init__(self, controls: list[float]):
         """Initializes the ActuatorControlGroup object"""
         self.controls = controls
 
@@ -118,13 +124,12 @@ class ActuatorControlGroup:
     @staticmethod
     def translate_from_rpc(rpcActuatorControlGroup):
         """Translates a gRPC struct to the SDK equivalent"""
-        return ActuatorControlGroup(rpcActuatorControlGroup.controls)
+        return ActuatorControlGroup(list(rpcActuatorControlGroup.controls))
 
     def translate_to_rpc(self, rpcActuatorControlGroup):
         """Translates this SDK object into its gRPC equivalent"""
 
-        for elem in self.controls:
-            rpcActuatorControlGroup.controls.append(elem)
+        rpcActuatorControlGroup.controls.extend(self.controls)
 
 
 class ActuatorControl:
@@ -152,7 +157,7 @@ class ActuatorControl:
 
     """
 
-    def __init__(self, groups):
+    def __init__(self, groups: list[ActuatorControlGroup]):
         """Initializes the ActuatorControl object"""
         self.groups = groups
 
@@ -185,13 +190,8 @@ class ActuatorControl:
     def translate_to_rpc(self, rpcActuatorControl):
         """Translates this SDK object into its gRPC equivalent"""
 
-        rpc_elems_list = []
-        for elem in self.groups:
-            rpc_elem = offboard_pb2.ActuatorControlGroup()
-            elem.translate_to_rpc(rpc_elem)
-            rpc_elems_list.append(rpc_elem)
-
-        rpcActuatorControl.groups.extend(rpc_elems_list)
+        for groups_elem in self.groups:
+            groups_elem.translate_to_rpc(rpcActuatorControl.groups.add())
 
 
 class AttitudeRate:
@@ -214,7 +214,13 @@ class AttitudeRate:
 
     """
 
-    def __init__(self, roll_deg_s, pitch_deg_s, yaw_deg_s, thrust_value):
+    def __init__(
+        self,
+        roll_deg_s: float,
+        pitch_deg_s: float,
+        yaw_deg_s: float,
+        thrust_value: float,
+    ):
         """Initializes the AttitudeRate object"""
         self.roll_deg_s = roll_deg_s
         self.pitch_deg_s = pitch_deg_s
@@ -291,7 +297,7 @@ class PositionNedYaw:
 
     """
 
-    def __init__(self, north_m, east_m, down_m, yaw_deg):
+    def __init__(self, north_m: float, east_m: float, down_m: float, yaw_deg: float):
         """Initializes the PositionNedYaw object"""
         self.north_m = north_m
         self.east_m = east_m
@@ -413,7 +419,14 @@ class PositionGlobalYaw:
         def __str__(self):
             return self.name
 
-    def __init__(self, lat_deg, lon_deg, alt_m, yaw_deg, altitude_type):
+    def __init__(
+        self,
+        lat_deg: float,
+        lon_deg: float,
+        alt_m: float,
+        yaw_deg: float,
+        altitude_type: PositionGlobalYaw.AltitudeType,
+    ):
         """Initializes the PositionGlobalYaw object"""
         self.lat_deg = lat_deg
         self.lon_deg = lon_deg
@@ -498,7 +511,13 @@ class VelocityBodyYawspeed:
 
     """
 
-    def __init__(self, forward_m_s, right_m_s, down_m_s, yawspeed_deg_s):
+    def __init__(
+        self,
+        forward_m_s: float,
+        right_m_s: float,
+        down_m_s: float,
+        yawspeed_deg_s: float,
+    ):
         """Initializes the VelocityBodyYawspeed object"""
         self.forward_m_s = forward_m_s
         self.right_m_s = right_m_s
@@ -575,7 +594,9 @@ class VelocityNedYaw:
 
     """
 
-    def __init__(self, north_m_s, east_m_s, down_m_s, yaw_deg):
+    def __init__(
+        self, north_m_s: float, east_m_s: float, down_m_s: float, yaw_deg: float
+    ):
         """Initializes the VelocityNedYaw object"""
         self.north_m_s = north_m_s
         self.east_m_s = east_m_s
@@ -649,7 +670,7 @@ class AccelerationNed:
 
     """
 
-    def __init__(self, north_m_s2, east_m_s2, down_m_s2):
+    def __init__(self, north_m_s2: float, east_m_s2: float, down_m_s2: float):
         """Initializes the AccelerationNed object"""
         self.north_m_s2 = north_m_s2
         self.east_m_s2 = east_m_s2
@@ -804,7 +825,7 @@ class OffboardResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: OffboardResult.Result, result_str: str):
         """Initializes the OffboardResult object"""
         self.result = result
         self.result_str = result_str
@@ -882,7 +903,7 @@ class Offboard(AsyncBase):
         """Returns the response status and description"""
         return OffboardResult.translate_from_rpc(response.offboard_result)
 
-    async def start(self):
+    async def start(self) -> None:
         """
         Start offboard control.
 
@@ -900,7 +921,7 @@ class Offboard(AsyncBase):
         if result.result != OffboardResult.Result.SUCCESS:
             raise OffboardError(result, "start()")
 
-    async def stop(self):
+    async def stop(self) -> None:
         """
         Stop offboard control.
 
@@ -920,7 +941,7 @@ class Offboard(AsyncBase):
         if result.result != OffboardResult.Result.SUCCESS:
             raise OffboardError(result, "stop()")
 
-    async def is_active(self):
+    async def is_active(self) -> bool:
         """
         Check if offboard control is active.
 
@@ -940,7 +961,7 @@ class Offboard(AsyncBase):
 
         return response.is_active
 
-    async def set_attitude(self, attitude):
+    async def set_attitude(self, attitude: Attitude) -> None:
         """
         Set the attitude in terms of roll, pitch and yaw in degrees with thrust.
 
@@ -966,7 +987,7 @@ class Offboard(AsyncBase):
         if result.result != OffboardResult.Result.SUCCESS:
             raise OffboardError(result, "set_attitude()", attitude)
 
-    async def set_actuator_control(self, actuator_control):
+    async def set_actuator_control(self, actuator_control: ActuatorControl) -> None:
         """
         Set direct actuator control values to groups #0 and #1.
 
@@ -995,7 +1016,7 @@ class Offboard(AsyncBase):
         if result.result != OffboardResult.Result.SUCCESS:
             raise OffboardError(result, "set_actuator_control()", actuator_control)
 
-    async def set_attitude_rate(self, attitude_rate):
+    async def set_attitude_rate(self, attitude_rate: AttitudeRate) -> None:
         """
         Set the attitude rate in terms of pitch, roll and yaw angular rate along with thrust.
 
@@ -1021,7 +1042,7 @@ class Offboard(AsyncBase):
         if result.result != OffboardResult.Result.SUCCESS:
             raise OffboardError(result, "set_attitude_rate()", attitude_rate)
 
-    async def set_position_ned(self, position_ned_yaw):
+    async def set_position_ned(self, position_ned_yaw: PositionNedYaw) -> None:
         """
         Set the position in NED coordinates and yaw.
 
@@ -1047,7 +1068,7 @@ class Offboard(AsyncBase):
         if result.result != OffboardResult.Result.SUCCESS:
             raise OffboardError(result, "set_position_ned()", position_ned_yaw)
 
-    async def set_position_global(self, position_global_yaw):
+    async def set_position_global(self, position_global_yaw: PositionGlobalYaw) -> None:
         """
         Set the position in Global coordinates (latitude, longitude, altitude) and yaw
 
@@ -1073,7 +1094,9 @@ class Offboard(AsyncBase):
         if result.result != OffboardResult.Result.SUCCESS:
             raise OffboardError(result, "set_position_global()", position_global_yaw)
 
-    async def set_velocity_body(self, velocity_body_yawspeed):
+    async def set_velocity_body(
+        self, velocity_body_yawspeed: VelocityBodyYawspeed
+    ) -> None:
         """
         Set the velocity in body coordinates and yaw angular rate. Not available for fixed-wing aircraft.
 
@@ -1099,7 +1122,7 @@ class Offboard(AsyncBase):
         if result.result != OffboardResult.Result.SUCCESS:
             raise OffboardError(result, "set_velocity_body()", velocity_body_yawspeed)
 
-    async def set_velocity_ned(self, velocity_ned_yaw):
+    async def set_velocity_ned(self, velocity_ned_yaw: VelocityNedYaw) -> None:
         """
         Set the velocity in NED coordinates and yaw. Not available for fixed-wing aircraft.
 
@@ -1125,7 +1148,9 @@ class Offboard(AsyncBase):
         if result.result != OffboardResult.Result.SUCCESS:
             raise OffboardError(result, "set_velocity_ned()", velocity_ned_yaw)
 
-    async def set_position_velocity_ned(self, position_ned_yaw, velocity_ned_yaw):
+    async def set_position_velocity_ned(
+        self, position_ned_yaw: PositionNedYaw, velocity_ned_yaw: VelocityNedYaw
+    ) -> None:
         """
         Set the position in NED coordinates, with the velocity to be used as feed-forward.
 
@@ -1162,8 +1187,11 @@ class Offboard(AsyncBase):
             )
 
     async def set_position_velocity_acceleration_ned(
-        self, position_ned_yaw, velocity_ned_yaw, acceleration_ned
-    ):
+        self,
+        position_ned_yaw: PositionNedYaw,
+        velocity_ned_yaw: VelocityNedYaw,
+        acceleration_ned: AccelerationNed,
+    ) -> None:
         """
         Set the position, velocity and acceleration in NED coordinates, with velocity and acceleration used as feed-forward.
 
@@ -1205,7 +1233,7 @@ class Offboard(AsyncBase):
                 acceleration_ned,
             )
 
-    async def set_acceleration_ned(self, acceleration_ned):
+    async def set_acceleration_ned(self, acceleration_ned: AccelerationNed) -> None:
         """
         Set the acceleration in NED coordinates.
 

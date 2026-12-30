@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import log_files_pb2, log_files_pb2_grpc
 from enum import Enum
@@ -17,7 +21,7 @@ class ProgressData:
 
     """
 
-    def __init__(self, progress):
+    def __init__(self, progress: float):
         """Initializes the ProgressData object"""
         self.progress = progress
 
@@ -65,7 +69,7 @@ class Entry:
 
     """
 
-    def __init__(self, id, date, size_bytes):
+    def __init__(self, id: int, date: str, size_bytes: int):
         """Initializes the Entry object"""
         self.id = id
         self.date = date
@@ -216,7 +220,7 @@ class LogFilesResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: LogFilesResult.Result, result_str: str):
         """Initializes the LogFilesResult object"""
         self.result = result
         self.result_str = result_str
@@ -288,7 +292,7 @@ class LogFiles(AsyncBase):
         """Returns the response status and description"""
         return LogFilesResult.translate_from_rpc(response.log_files_result)
 
-    async def get_entries(self):
+    async def get_entries(self) -> list[Entry]:
         """
         Get List of log files.
 
@@ -313,7 +317,9 @@ class LogFiles(AsyncBase):
 
         return [Entry.translate_from_rpc(elem) for elem in response.entries]
 
-    async def download_log_file(self, entry, path):
+    async def download_log_file(
+        self, entry: Entry, path: str
+    ) -> AsyncIterator[ProgressData]:
         """
         Download log file.
 
@@ -364,7 +370,7 @@ class LogFiles(AsyncBase):
         finally:
             download_log_file_stream.cancel()
 
-    async def cancel_download_log_file(self):
+    async def cancel_download_log_file(self) -> None:
         """
         Cancel an ongoing log file download.
 
@@ -386,7 +392,7 @@ class LogFiles(AsyncBase):
         if result.result != LogFilesResult.Result.SUCCESS:
             raise LogFilesError(result, "cancel_download_log_file()")
 
-    async def erase_all_log_files(self):
+    async def erase_all_log_files(self) -> None:
         """
         Erase all log files.
 

@@ -8,13 +8,16 @@ class AsyncPluginManager:
     Connects to a running mavsdk server or starts one and manages plugins
     """
 
-    @classmethod
-    async def create(cls, host, port=50051):
-        self = AsyncPluginManager()
+    _channel: aio.Channel
 
+    def __init__(self, host, port=50051):
         self.host = host
         self.port = port
         self.plugins = {}
+
+    @classmethod
+    async def create(cls, host, port=50051):
+        self = cls(host, port)
 
         await self._connect_backend()
 

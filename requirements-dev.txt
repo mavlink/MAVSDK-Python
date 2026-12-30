@@ -9,3 +9,8 @@
 grpcio-tools==1.75.0
 protoc-gen-mavsdk==2.1.0
 ruff==0.17.6
+
+# Type checking, configured in setup.cfg. Run with: python3 -m mypy
+mypy==1.17.0
+types-grpcio==1.85.0.20261122
+types-protobuf==6.32.1.20260221
