@@ -54,7 +54,11 @@ class {{ name.upper_camel_case }}:
         return {{ name.upper_camel_case }}(
                 {%- for field in fields %}
                 {% if field.type_info.is_primitive %}
+                    {%- if field.type_info.is_repeated %}
+                list(rpc{{ name.upper_camel_case }}.{{ field.name.lower_snake_case }}){{ "," if not loop.last }}
+                    {%- else %}
                 rpc{{ name.upper_camel_case }}.{{ field.name.lower_snake_case }}{{ "," if not loop.last }}
+                    {%- endif %}
                 {% else %}
                     {%- if field.type_info.is_repeated %}
                 [{{ field.type_info.inner_name.upper_camel_case }}.translate_from_rpc(elem) for elem in rpc{{ name.upper_camel_case }}.{{ field.name.lower_snake_case }}]{{ "," if not loop.last }}

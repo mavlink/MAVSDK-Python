@@ -373,7 +373,7 @@ class Covariance:
     @staticmethod
     def translate_from_rpc(rpcCovariance):
         """Translates a gRPC struct to the SDK equivalent"""
-        return Covariance(rpcCovariance.covariance_matrix)
+        return Covariance(list(rpcCovariance.covariance_matrix))
 
     def translate_to_rpc(self, rpcCovariance):
         """Translates this SDK object into its gRPC equivalent"""

@@ -1683,7 +1683,7 @@ class ActuatorControlTarget:
     def translate_from_rpc(rpcActuatorControlTarget):
         """Translates a gRPC struct to the SDK equivalent"""
         return ActuatorControlTarget(
-            rpcActuatorControlTarget.group, rpcActuatorControlTarget.controls
+            rpcActuatorControlTarget.group, list(rpcActuatorControlTarget.controls)
         )
 
     def translate_to_rpc(self, rpcActuatorControlTarget):
@@ -1737,7 +1737,7 @@ class ActuatorOutputStatus:
     def translate_from_rpc(rpcActuatorOutputStatus):
         """Translates a gRPC struct to the SDK equivalent"""
         return ActuatorOutputStatus(
-            rpcActuatorOutputStatus.active, rpcActuatorOutputStatus.actuator
+            rpcActuatorOutputStatus.active, list(rpcActuatorOutputStatus.actuator)
         )
 
     def translate_to_rpc(self, rpcActuatorOutputStatus):
@@ -1786,7 +1786,7 @@ class Covariance:
     @staticmethod
     def translate_from_rpc(rpcCovariance):
         """Translates a gRPC struct to the SDK equivalent"""
-        return Covariance(rpcCovariance.covariance_matrix)
+        return Covariance(list(rpcCovariance.covariance_matrix))
 
     def translate_to_rpc(self, rpcCovariance):
         """Translates this SDK object into its gRPC equivalent"""

@@ -124,7 +124,7 @@ class ActuatorControlGroup:
     @staticmethod
     def translate_from_rpc(rpcActuatorControlGroup):
         """Translates a gRPC struct to the SDK equivalent"""
-        return ActuatorControlGroup(rpcActuatorControlGroup.controls)
+        return ActuatorControlGroup(list(rpcActuatorControlGroup.controls))
 
     def translate_to_rpc(self, rpcActuatorControlGroup):
         """Translates this SDK object into its gRPC equivalent"""
