@@ -13,11 +13,11 @@ async def run():
     all_params = await drone.param.get_all_params()
 
     # Iterate through all int parameters
-    for param in all_params.int_params:
-        print(f"{param.name}: {param.value}")
+    for int_param in all_params.int_params:
+        print(f"{int_param.name}: {int_param.value}")
 
-    for param in all_params.float_params:
-        print(f"{param.name}: {param.value}")
+    for float_param in all_params.float_params:
+        print(f"{float_param.name}: {float_param.value}")
 
 
 # Run the asyncio loop

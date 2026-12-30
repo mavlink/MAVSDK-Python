@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import events_pb2, events_pb2_grpc
 from enum import Enum
@@ -116,7 +120,13 @@ class Event:
     """
 
     def __init__(
-        self, compid, message, description, log_level, event_namespace, event_name
+        self,
+        compid: int,
+        message: str,
+        description: str,
+        log_level: LogLevel,
+        event_namespace: str,
+        event_name: str,
     ):
         """Initializes the Event object"""
         self.compid = compid
@@ -206,7 +216,9 @@ class HealthAndArmingCheckProblem:
 
     """
 
-    def __init__(self, message, description, log_level, health_component):
+    def __init__(
+        self, message: str, description: str, log_level: LogLevel, health_component: str
+    ):
         """Initializes the HealthAndArmingCheckProblem object"""
         self.message = message
         self.description = description
@@ -280,7 +292,12 @@ class HealthAndArmingCheckMode:
 
     """
 
-    def __init__(self, mode_name, can_arm_or_run, problems):
+    def __init__(
+        self,
+        mode_name: str,
+        can_arm_or_run: bool,
+        problems: list[HealthAndArmingCheckProblem],
+    ):
         """Initializes the HealthAndArmingCheckMode object"""
         self.mode_name = mode_name
         self.can_arm_or_run = can_arm_or_run
@@ -331,8 +348,8 @@ class HealthAndArmingCheckMode:
 
         rpcHealthAndArmingCheckMode.can_arm_or_run = self.can_arm_or_run
 
-        for elem in self.problems:
-            elem.translate_to_rpc(rpcHealthAndArmingCheckMode.problems.add())
+        for problems_elem in self.problems:
+            problems_elem.translate_to_rpc(rpcHealthAndArmingCheckMode.problems.add())
 
 
 class HealthComponentReport:
@@ -358,7 +375,14 @@ class HealthComponentReport:
 
     """
 
-    def __init__(self, name, label, is_present, has_error, has_warning):
+    def __init__(
+        self,
+        name: str,
+        label: str,
+        is_present: bool,
+        has_error: bool,
+        has_warning: bool,
+    ):
         """Initializes the HealthComponentReport object"""
         self.name = name
         self.label = label
@@ -438,7 +462,12 @@ class HealthAndArmingCheckReport:
 
     """
 
-    def __init__(self, current_mode_intention, health_components, all_problems):
+    def __init__(
+        self,
+        current_mode_intention: HealthAndArmingCheckMode,
+        health_components: list[HealthComponentReport],
+        all_problems: list[HealthAndArmingCheckProblem],
+    ):
         """Initializes the HealthAndArmingCheckReport object"""
         self.current_mode_intention = current_mode_intention
         self.health_components = health_components
@@ -494,11 +523,15 @@ class HealthAndArmingCheckReport:
             rpcHealthAndArmingCheckReport.current_mode_intention
         )
 
-        for elem in self.health_components:
-            elem.translate_to_rpc(rpcHealthAndArmingCheckReport.health_components.add())
+        for health_components_elem in self.health_components:
+            health_components_elem.translate_to_rpc(
+                rpcHealthAndArmingCheckReport.health_components.add()
+            )
 
-        for elem in self.all_problems:
-            elem.translate_to_rpc(rpcHealthAndArmingCheckReport.all_problems.add())
+        for all_problems_elem in self.all_problems:
+            all_problems_elem.translate_to_rpc(
+                rpcHealthAndArmingCheckReport.all_problems.add()
+            )
 
 
 class EventsResult:
@@ -605,7 +638,7 @@ class EventsResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: EventsResult.Result, result_str: str):
         """Initializes the EventsResult object"""
         self.result = result
         self.result_str = result_str
@@ -676,7 +709,7 @@ class Events(AsyncBase):
         """Returns the response status and description"""
         return EventsResult.translate_from_rpc(response.events_result)
 
-    async def events(self):
+    async def events(self) -> AsyncIterator[Event]:
         """
         Subscribe to event updates.
 
@@ -697,7 +730,9 @@ class Events(AsyncBase):
         finally:
             events_stream.cancel()
 
-    async def health_and_arming_checks(self):
+    async def health_and_arming_checks(
+        self,
+    ) -> AsyncIterator[HealthAndArmingCheckReport]:
         """
         Subscribe to arming check updates.
 
@@ -720,7 +755,7 @@ class Events(AsyncBase):
         finally:
             health_and_arming_checks_stream.cancel()
 
-    async def get_health_and_arming_checks_report(self):
+    async def get_health_and_arming_checks_report(self) -> HealthAndArmingCheckReport:
         """
         Get the latest report.
 

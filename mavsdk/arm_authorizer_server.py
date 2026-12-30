@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import arm_authorizer_server_pb2, arm_authorizer_server_pb2_grpc
 from enum import Enum
@@ -145,7 +149,7 @@ class ArmAuthorizerServerResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: ArmAuthorizerServerResult.Result, result_str: str):
         """Initializes the ArmAuthorizerServerResult object"""
         self.result = result
         self.result_str = result_str
@@ -222,7 +226,7 @@ class ArmAuthorizerServer(AsyncBase):
             response.arm_authorizer_server_result
         )
 
-    async def arm_authorization(self):
+    async def arm_authorization(self) -> AsyncIterator[int]:
         """
         Subscribe to arm authorization request messages. Each request received should respond to using RespondArmAuthorization
 
@@ -243,7 +247,7 @@ class ArmAuthorizerServer(AsyncBase):
         finally:
             arm_authorization_stream.cancel()
 
-    async def accept_arm_authorization(self, valid_time_s):
+    async def accept_arm_authorization(self, valid_time_s: int) -> None:
         """
         Authorize arm for the specific time
 
@@ -269,7 +273,9 @@ class ArmAuthorizerServer(AsyncBase):
                 result, "accept_arm_authorization()", valid_time_s
             )
 
-    async def reject_arm_authorization(self, temporarily, reason, extra_info):
+    async def reject_arm_authorization(
+        self, temporarily: bool, reason: RejectionReason, extra_info: int
+    ) -> None:
         """
         Reject arm authorization request
 

@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import follow_me_pb2, follow_me_pb2_grpc
 from enum import Enum
@@ -76,12 +80,12 @@ class Config:
 
     def __init__(
         self,
-        follow_height_m,
-        follow_distance_m,
-        responsiveness,
-        altitude_mode,
-        max_tangential_vel_m_s,
-        follow_angle_deg,
+        follow_height_m: float,
+        follow_distance_m: float,
+        responsiveness: float,
+        altitude_mode: Config.FollowAltitudeMode,
+        max_tangential_vel_m_s: float,
+        follow_angle_deg: float,
     ):
         """Initializes the Config object"""
         self.follow_height_m = follow_height_m
@@ -179,12 +183,12 @@ class TargetLocation:
 
     def __init__(
         self,
-        latitude_deg,
-        longitude_deg,
-        absolute_altitude_m,
-        velocity_x_m_s,
-        velocity_y_m_s,
-        velocity_z_m_s,
+        latitude_deg: float,
+        longitude_deg: float,
+        absolute_altitude_m: float,
+        velocity_x_m_s: float,
+        velocity_y_m_s: float,
+        velocity_z_m_s: float,
     ):
         """Initializes the TargetLocation object"""
         self.latitude_deg = latitude_deg
@@ -358,7 +362,7 @@ class FollowMeResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: FollowMeResult.Result, result_str: str):
         """Initializes the FollowMeResult object"""
         self.result = result
         self.result_str = result_str
@@ -430,7 +434,7 @@ class FollowMe(AsyncBase):
         """Returns the response status and description"""
         return FollowMeResult.translate_from_rpc(response.follow_me_result)
 
-    async def get_config(self):
+    async def get_config(self) -> Config:
         """
         Get current configuration.
 
@@ -447,7 +451,7 @@ class FollowMe(AsyncBase):
 
         return Config.translate_from_rpc(response.config)
 
-    async def set_config(self, config):
+    async def set_config(self, config: Config) -> None:
         """
         Apply configuration by sending it to the system.
 
@@ -473,7 +477,7 @@ class FollowMe(AsyncBase):
         if result.result != FollowMeResult.Result.SUCCESS:
             raise FollowMeError(result, "set_config()", config)
 
-    async def is_active(self):
+    async def is_active(self) -> bool:
         """
         Check if FollowMe is active.
 
@@ -490,7 +494,7 @@ class FollowMe(AsyncBase):
 
         return response.is_active
 
-    async def set_target_location(self, location):
+    async def set_target_location(self, location: TargetLocation) -> None:
         """
         Set location of the moving target.
 
@@ -516,7 +520,7 @@ class FollowMe(AsyncBase):
         if result.result != FollowMeResult.Result.SUCCESS:
             raise FollowMeError(result, "set_target_location()", location)
 
-    async def get_last_location(self):
+    async def get_last_location(self) -> TargetLocation:
         """
         Get the last location of the target.
 
@@ -533,7 +537,7 @@ class FollowMe(AsyncBase):
 
         return TargetLocation.translate_from_rpc(response.location)
 
-    async def start(self):
+    async def start(self) -> None:
         """
         Start FollowMe mode.
 
@@ -551,7 +555,7 @@ class FollowMe(AsyncBase):
         if result.result != FollowMeResult.Result.SUCCESS:
             raise FollowMeError(result, "start()")
 
-    async def stop(self):
+    async def stop(self) -> None:
         """
         Stop FollowMe mode.
 

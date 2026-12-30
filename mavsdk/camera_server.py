@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import camera_server_pb2, camera_server_pb2_grpc
 from enum import Enum
@@ -149,19 +153,19 @@ class Information:
 
     def __init__(
         self,
-        vendor_name,
-        model_name,
-        firmware_version,
-        focal_length_mm,
-        horizontal_sensor_size_mm,
-        vertical_sensor_size_mm,
-        horizontal_resolution_px,
-        vertical_resolution_px,
-        lens_id,
-        definition_file_version,
-        definition_file_uri,
-        image_in_video_mode_supported,
-        video_in_image_mode_supported,
+        vendor_name: str,
+        model_name: str,
+        firmware_version: str,
+        focal_length_mm: float,
+        horizontal_sensor_size_mm: float,
+        vertical_sensor_size_mm: float,
+        horizontal_resolution_px: int,
+        vertical_resolution_px: int,
+        lens_id: int,
+        definition_file_version: int,
+        definition_file_uri: str,
+        image_in_video_mode_supported: bool,
+        video_in_image_mode_supported: bool,
     ):
         """Initializes the Information object"""
         self.vendor_name = vendor_name
@@ -304,7 +308,7 @@ class VideoStreaming:
 
     """
 
-    def __init__(self, has_rtsp_server, rtsp_uri):
+    def __init__(self, has_rtsp_server: bool, rtsp_uri: str):
         """Initializes the VideoStreaming object"""
         self.has_rtsp_server = has_rtsp_server
         self.rtsp_uri = rtsp_uri
@@ -368,7 +372,11 @@ class Position:
     """
 
     def __init__(
-        self, latitude_deg, longitude_deg, absolute_altitude_m, relative_altitude_m
+        self,
+        latitude_deg: float,
+        longitude_deg: float,
+        absolute_altitude_m: float,
+        relative_altitude_m: float,
     ):
         """Initializes the Position object"""
         self.latitude_deg = latitude_deg
@@ -453,7 +461,7 @@ class Quaternion:
 
     """
 
-    def __init__(self, w, x, y, z):
+    def __init__(self, w: float, x: float, y: float, z: float):
         """Initializes the Quaternion object"""
         self.w = w
         self.x = x
@@ -534,7 +542,13 @@ class CaptureInfo:
     """
 
     def __init__(
-        self, position, attitude_quaternion, time_utc_us, is_success, index, file_url
+        self,
+        position: Position,
+        attitude_quaternion: Quaternion,
+        time_utc_us: int,
+        is_success: bool,
+        index: int,
+        file_url: str,
     ):
         """Initializes the CaptureInfo object"""
         self.position = position
@@ -714,7 +728,7 @@ class CameraServerResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: CameraServerResult.Result, result_str: str):
         """Initializes the CameraServerResult object"""
         self.result = result
         self.result_str = result_str
@@ -929,14 +943,14 @@ class StorageInformation:
 
     def __init__(
         self,
-        used_storage_mib,
-        available_storage_mib,
-        total_storage_mib,
-        storage_status,
-        storage_id,
-        storage_type,
-        read_speed_mib_s,
-        write_speed_mib_s,
+        used_storage_mib: float,
+        available_storage_mib: float,
+        total_storage_mib: float,
+        storage_status: StorageInformation.StorageStatus,
+        storage_id: int,
+        storage_type: StorageInformation.StorageType,
+        read_speed_mib_s: float,
+        write_speed_mib_s: float,
     ):
         """Initializes the StorageInformation object"""
         self.used_storage_mib = used_storage_mib
@@ -1146,12 +1160,12 @@ class CaptureStatus:
 
     def __init__(
         self,
-        image_interval_s,
-        recording_time_s,
-        available_capacity_mib,
-        image_status,
-        video_status,
-        image_count,
+        image_interval_s: float,
+        recording_time_s: float,
+        available_capacity_mib: float,
+        image_status: CaptureStatus.ImageStatus,
+        video_status: CaptureStatus.VideoStatus,
+        image_count: int,
     ):
         """Initializes the CaptureStatus object"""
         self.image_interval_s = image_interval_s
@@ -1238,7 +1252,7 @@ class TrackPoint:
 
     """
 
-    def __init__(self, point_x, point_y, radius):
+    def __init__(self, point_x: float, point_y: float, radius: float):
         """Initializes the TrackPoint object"""
         self.point_x = point_x
         self.point_y = point_y
@@ -1309,10 +1323,10 @@ class TrackRectangle:
 
     def __init__(
         self,
-        top_left_corner_x,
-        top_left_corner_y,
-        bottom_right_corner_x,
-        bottom_right_corner_y,
+        top_left_corner_x: float,
+        top_left_corner_y: float,
+        bottom_right_corner_x: float,
+        bottom_right_corner_y: float,
     ):
         """Initializes the TrackRectangle object"""
         self.top_left_corner_x = top_left_corner_x
@@ -1400,7 +1414,7 @@ class CameraServer(AsyncBase):
         """Returns the response status and description"""
         return CameraServerResult.translate_from_rpc(response.camera_server_result)
 
-    async def set_information(self, information):
+    async def set_information(self, information: Information) -> None:
         """
         Sets the camera information. This must be called as soon as the camera server is created.
 
@@ -1426,7 +1440,7 @@ class CameraServer(AsyncBase):
         if result.result != CameraServerResult.Result.SUCCESS:
             raise CameraServerError(result, "set_information()", information)
 
-    async def set_video_streaming(self, video_streaming):
+    async def set_video_streaming(self, video_streaming: VideoStreaming) -> None:
         """
         Sets video streaming settings.
 
@@ -1452,7 +1466,7 @@ class CameraServer(AsyncBase):
         if result.result != CameraServerResult.Result.SUCCESS:
             raise CameraServerError(result, "set_video_streaming()", video_streaming)
 
-    async def set_in_progress(self, in_progress):
+    async def set_in_progress(self, in_progress: bool) -> None:
         """
         Sets image capture in progress status flags. This should be set to true when the camera is busy taking a photo and false when it is done.
 
@@ -1476,7 +1490,7 @@ class CameraServer(AsyncBase):
         if result.result != CameraServerResult.Result.SUCCESS:
             raise CameraServerError(result, "set_in_progress()", in_progress)
 
-    async def take_photo(self):
+    async def take_photo(self) -> AsyncIterator[int]:
         """
         Subscribe to image capture requests. Each request received should respond to using RespondTakePhoto.
 
@@ -1496,7 +1510,9 @@ class CameraServer(AsyncBase):
         finally:
             take_photo_stream.cancel()
 
-    async def respond_take_photo(self, take_photo_feedback, capture_info):
+    async def respond_take_photo(
+        self, take_photo_feedback: CameraFeedback, capture_info: CaptureInfo
+    ) -> None:
         """
         Respond to an image capture request from SubscribeTakePhoto.
 
@@ -1529,7 +1545,7 @@ class CameraServer(AsyncBase):
                 result, "respond_take_photo()", take_photo_feedback, capture_info
             )
 
-    async def start_video(self):
+    async def start_video(self) -> AsyncIterator[int]:
         """
         Subscribe to start video requests. Each request received should respond to using RespondStartVideo
 
@@ -1550,7 +1566,7 @@ class CameraServer(AsyncBase):
         finally:
             start_video_stream.cancel()
 
-    async def respond_start_video(self, start_video_feedback):
+    async def respond_start_video(self, start_video_feedback: CameraFeedback) -> None:
         """
         Respond to start video request from SubscribeStartVideo.
 
@@ -1578,7 +1594,7 @@ class CameraServer(AsyncBase):
                 result, "respond_start_video()", start_video_feedback
             )
 
-    async def stop_video(self):
+    async def stop_video(self) -> AsyncIterator[int]:
         """
         Subscribe to stop video requests. Each request received should response to using RespondStopVideo
 
@@ -1599,7 +1615,7 @@ class CameraServer(AsyncBase):
         finally:
             stop_video_stream.cancel()
 
-    async def respond_stop_video(self, stop_video_feedback):
+    async def respond_stop_video(self, stop_video_feedback: CameraFeedback) -> None:
         """
         Respond to stop video request from SubscribeStopVideo.
 
@@ -1625,7 +1641,7 @@ class CameraServer(AsyncBase):
         if result.result != CameraServerResult.Result.SUCCESS:
             raise CameraServerError(result, "respond_stop_video()", stop_video_feedback)
 
-    async def start_video_streaming(self):
+    async def start_video_streaming(self) -> AsyncIterator[int]:
         """
         Subscribe to start video streaming requests. Each request received should response to using RespondStartVideoStreaming
 
@@ -1646,7 +1662,9 @@ class CameraServer(AsyncBase):
         finally:
             start_video_streaming_stream.cancel()
 
-    async def respond_start_video_streaming(self, start_video_streaming_feedback):
+    async def respond_start_video_streaming(
+        self, start_video_streaming_feedback: CameraFeedback
+    ) -> None:
         """
         Respond to start video streaming from SubscribeStartVideoStreaming.
 
@@ -1678,7 +1696,7 @@ class CameraServer(AsyncBase):
                 start_video_streaming_feedback,
             )
 
-    async def stop_video_streaming(self):
+    async def stop_video_streaming(self) -> AsyncIterator[int]:
         """
         Subscribe to stop video streaming requests. Each request received should response to using RespondStopVideoStreaming
 
@@ -1699,7 +1717,9 @@ class CameraServer(AsyncBase):
         finally:
             stop_video_streaming_stream.cancel()
 
-    async def respond_stop_video_streaming(self, stop_video_streaming_feedback):
+    async def respond_stop_video_streaming(
+        self, stop_video_streaming_feedback: CameraFeedback
+    ) -> None:
         """
         Respond to stop video streaming from SubscribeStopVideoStreaming.
 
@@ -1729,7 +1749,7 @@ class CameraServer(AsyncBase):
                 result, "respond_stop_video_streaming()", stop_video_streaming_feedback
             )
 
-    async def set_mode(self):
+    async def set_mode(self) -> AsyncIterator[Mode]:
         """
         Subscribe to set camera mode requests. Each request received should response to using RespondSetMode
 
@@ -1749,7 +1769,7 @@ class CameraServer(AsyncBase):
         finally:
             set_mode_stream.cancel()
 
-    async def respond_set_mode(self, set_mode_feedback):
+    async def respond_set_mode(self, set_mode_feedback: CameraFeedback) -> None:
         """
         Respond to set camera mode from SubscribeSetMode.
 
@@ -1775,7 +1795,7 @@ class CameraServer(AsyncBase):
         if result.result != CameraServerResult.Result.SUCCESS:
             raise CameraServerError(result, "respond_set_mode()", set_mode_feedback)
 
-    async def storage_information(self):
+    async def storage_information(self) -> AsyncIterator[int]:
         """
         Subscribe to camera storage information requests. Each request received should response to using RespondStorageInformation
 
@@ -1796,8 +1816,10 @@ class CameraServer(AsyncBase):
             storage_information_stream.cancel()
 
     async def respond_storage_information(
-        self, storage_information_feedback, storage_information
-    ):
+        self,
+        storage_information_feedback: CameraFeedback,
+        storage_information: StorageInformation,
+    ) -> None:
         """
         Respond to camera storage information from SubscribeStorageInformation.
 
@@ -1835,7 +1857,7 @@ class CameraServer(AsyncBase):
                 storage_information,
             )
 
-    async def capture_status(self):
+    async def capture_status(self) -> AsyncIterator[int]:
         """
         Subscribe to camera capture status requests. Each request received should response to using RespondCaptureStatus
 
@@ -1856,7 +1878,9 @@ class CameraServer(AsyncBase):
         finally:
             capture_status_stream.cancel()
 
-    async def respond_capture_status(self, capture_status_feedback, capture_status):
+    async def respond_capture_status(
+        self, capture_status_feedback: CameraFeedback, capture_status: CaptureStatus
+    ) -> None:
         """
         Respond to camera capture status from SubscribeCaptureStatus.
 
@@ -1892,7 +1916,7 @@ class CameraServer(AsyncBase):
                 capture_status,
             )
 
-    async def format_storage(self):
+    async def format_storage(self) -> AsyncIterator[int]:
         """
         Subscribe to format storage requests. Each request received should response to using RespondFormatStorage
 
@@ -1913,7 +1937,9 @@ class CameraServer(AsyncBase):
         finally:
             format_storage_stream.cancel()
 
-    async def respond_format_storage(self, format_storage_feedback):
+    async def respond_format_storage(
+        self, format_storage_feedback: CameraFeedback
+    ) -> None:
         """
         Respond to format storage from SubscribeFormatStorage.
 
@@ -1941,7 +1967,7 @@ class CameraServer(AsyncBase):
                 result, "respond_format_storage()", format_storage_feedback
             )
 
-    async def reset_settings(self):
+    async def reset_settings(self) -> AsyncIterator[int]:
         """
         Subscribe to reset settings requests. Each request received should response to using RespondResetSettings
 
@@ -1962,7 +1988,9 @@ class CameraServer(AsyncBase):
         finally:
             reset_settings_stream.cancel()
 
-    async def respond_reset_settings(self, reset_settings_feedback):
+    async def respond_reset_settings(
+        self, reset_settings_feedback: CameraFeedback
+    ) -> None:
         """
         Respond to reset settings from SubscribeResetSettings.
 
@@ -1990,7 +2018,7 @@ class CameraServer(AsyncBase):
                 result, "respond_reset_settings()", reset_settings_feedback
             )
 
-    async def zoom_in_start(self):
+    async def zoom_in_start(self) -> AsyncIterator[int]:
         """
         Subscribe to zoom in start command
 
@@ -2011,7 +2039,9 @@ class CameraServer(AsyncBase):
         finally:
             zoom_in_start_stream.cancel()
 
-    async def respond_zoom_in_start(self, zoom_in_start_feedback):
+    async def respond_zoom_in_start(
+        self, zoom_in_start_feedback: CameraFeedback
+    ) -> None:
         """
         Respond to zoom in start.
 
@@ -2039,7 +2069,7 @@ class CameraServer(AsyncBase):
                 result, "respond_zoom_in_start()", zoom_in_start_feedback
             )
 
-    async def zoom_out_start(self):
+    async def zoom_out_start(self) -> AsyncIterator[int]:
         """
         Subscribe to zoom out start command
 
@@ -2060,7 +2090,9 @@ class CameraServer(AsyncBase):
         finally:
             zoom_out_start_stream.cancel()
 
-    async def respond_zoom_out_start(self, zoom_out_start_feedback):
+    async def respond_zoom_out_start(
+        self, zoom_out_start_feedback: CameraFeedback
+    ) -> None:
         """
         Respond to zoom out start.
 
@@ -2088,7 +2120,7 @@ class CameraServer(AsyncBase):
                 result, "respond_zoom_out_start()", zoom_out_start_feedback
             )
 
-    async def zoom_stop(self):
+    async def zoom_stop(self) -> AsyncIterator[int]:
         """
         Subscribe to zoom stop command
 
@@ -2109,7 +2141,7 @@ class CameraServer(AsyncBase):
         finally:
             zoom_stop_stream.cancel()
 
-    async def respond_zoom_stop(self, zoom_stop_feedback):
+    async def respond_zoom_stop(self, zoom_stop_feedback: CameraFeedback) -> None:
         """
         Respond to zoom stop.
 
@@ -2135,7 +2167,7 @@ class CameraServer(AsyncBase):
         if result.result != CameraServerResult.Result.SUCCESS:
             raise CameraServerError(result, "respond_zoom_stop()", zoom_stop_feedback)
 
-    async def zoom_range(self):
+    async def zoom_range(self) -> AsyncIterator[float]:
         """
         Subscribe to zoom range command
 
@@ -2156,7 +2188,7 @@ class CameraServer(AsyncBase):
         finally:
             zoom_range_stream.cancel()
 
-    async def respond_zoom_range(self, zoom_range_feedback):
+    async def respond_zoom_range(self, zoom_range_feedback: CameraFeedback) -> None:
         """
         Respond to zoom range.
 
@@ -2182,7 +2214,7 @@ class CameraServer(AsyncBase):
         if result.result != CameraServerResult.Result.SUCCESS:
             raise CameraServerError(result, "respond_zoom_range()", zoom_range_feedback)
 
-    async def focus_in_step(self):
+    async def focus_in_step(self) -> AsyncIterator[int]:
         """
         Subscribe to focus in step command.
 
@@ -2203,7 +2235,9 @@ class CameraServer(AsyncBase):
         finally:
             focus_in_step_stream.cancel()
 
-    async def respond_focus_in_step(self, focus_in_step_feedback):
+    async def respond_focus_in_step(
+        self, focus_in_step_feedback: CameraFeedback
+    ) -> None:
         """
         Respond to focus in step.
 
@@ -2231,7 +2265,7 @@ class CameraServer(AsyncBase):
                 result, "respond_focus_in_step()", focus_in_step_feedback
             )
 
-    async def focus_out_step(self):
+    async def focus_out_step(self) -> AsyncIterator[int]:
         """
         Subscribe to focus out step command.
 
@@ -2252,7 +2286,9 @@ class CameraServer(AsyncBase):
         finally:
             focus_out_step_stream.cancel()
 
-    async def respond_focus_out_step(self, focus_out_step_feedback):
+    async def respond_focus_out_step(
+        self, focus_out_step_feedback: CameraFeedback
+    ) -> None:
         """
         Respond to focus out step.
 
@@ -2280,7 +2316,7 @@ class CameraServer(AsyncBase):
                 result, "respond_focus_out_step()", focus_out_step_feedback
             )
 
-    async def focus_in_start(self):
+    async def focus_in_start(self) -> AsyncIterator[int]:
         """
         Subscribe to focus in start command.
 
@@ -2301,7 +2337,9 @@ class CameraServer(AsyncBase):
         finally:
             focus_in_start_stream.cancel()
 
-    async def respond_focus_in_start(self, focus_in_start_feedback):
+    async def respond_focus_in_start(
+        self, focus_in_start_feedback: CameraFeedback
+    ) -> None:
         """
         Respond to focus in start.
 
@@ -2329,7 +2367,7 @@ class CameraServer(AsyncBase):
                 result, "respond_focus_in_start()", focus_in_start_feedback
             )
 
-    async def focus_out_start(self):
+    async def focus_out_start(self) -> AsyncIterator[int]:
         """
         Subscribe to focus out start command.
 
@@ -2350,7 +2388,9 @@ class CameraServer(AsyncBase):
         finally:
             focus_out_start_stream.cancel()
 
-    async def respond_focus_out_start(self, focus_out_start_feedback):
+    async def respond_focus_out_start(
+        self, focus_out_start_feedback: CameraFeedback
+    ) -> None:
         """
         Respond to focus out start.
 
@@ -2378,7 +2418,7 @@ class CameraServer(AsyncBase):
                 result, "respond_focus_out_start()", focus_out_start_feedback
             )
 
-    async def focus_stop(self):
+    async def focus_stop(self) -> AsyncIterator[int]:
         """
         Subscribe to focus stop command.
 
@@ -2399,7 +2439,7 @@ class CameraServer(AsyncBase):
         finally:
             focus_stop_stream.cancel()
 
-    async def respond_focus_stop(self, focus_stop_feedback):
+    async def respond_focus_stop(self, focus_stop_feedback: CameraFeedback) -> None:
         """
         Respond to focus stop.
 
@@ -2425,7 +2465,7 @@ class CameraServer(AsyncBase):
         if result.result != CameraServerResult.Result.SUCCESS:
             raise CameraServerError(result, "respond_focus_stop()", focus_stop_feedback)
 
-    async def focus_range(self):
+    async def focus_range(self) -> AsyncIterator[float]:
         """
         Subscribe to focus range command.
 
@@ -2446,7 +2486,7 @@ class CameraServer(AsyncBase):
         finally:
             focus_range_stream.cancel()
 
-    async def respond_focus_range(self, focus_range_feedback):
+    async def respond_focus_range(self, focus_range_feedback: CameraFeedback) -> None:
         """
         Respond to focus range.
 
@@ -2474,7 +2514,7 @@ class CameraServer(AsyncBase):
                 result, "respond_focus_range()", focus_range_feedback
             )
 
-    async def focus_meters(self):
+    async def focus_meters(self) -> AsyncIterator[float]:
         """
         Subscribe to focus meters command.
 
@@ -2495,7 +2535,7 @@ class CameraServer(AsyncBase):
         finally:
             focus_meters_stream.cancel()
 
-    async def respond_focus_meters(self, focus_meters_feedback):
+    async def respond_focus_meters(self, focus_meters_feedback: CameraFeedback) -> None:
         """
         Respond to focus meters.
 
@@ -2523,7 +2563,7 @@ class CameraServer(AsyncBase):
                 result, "respond_focus_meters()", focus_meters_feedback
             )
 
-    async def focus_auto(self):
+    async def focus_auto(self) -> AsyncIterator[int]:
         """
         Subscribe to focus auto command.
 
@@ -2544,7 +2584,7 @@ class CameraServer(AsyncBase):
         finally:
             focus_auto_stream.cancel()
 
-    async def respond_focus_auto(self, focus_auto_feedback):
+    async def respond_focus_auto(self, focus_auto_feedback: CameraFeedback) -> None:
         """
         Respond to focus auto.
 
@@ -2570,7 +2610,7 @@ class CameraServer(AsyncBase):
         if result.result != CameraServerResult.Result.SUCCESS:
             raise CameraServerError(result, "respond_focus_auto()", focus_auto_feedback)
 
-    async def focus_auto_single(self):
+    async def focus_auto_single(self) -> AsyncIterator[int]:
         """
         Subscribe to focus auto single command.
 
@@ -2591,7 +2631,9 @@ class CameraServer(AsyncBase):
         finally:
             focus_auto_single_stream.cancel()
 
-    async def respond_focus_auto_single(self, focus_auto_single_feedback):
+    async def respond_focus_auto_single(
+        self, focus_auto_single_feedback: CameraFeedback
+    ) -> None:
         """
         Respond to focus auto single.
 
@@ -2621,7 +2663,7 @@ class CameraServer(AsyncBase):
                 result, "respond_focus_auto_single()", focus_auto_single_feedback
             )
 
-    async def focus_auto_continuous(self):
+    async def focus_auto_continuous(self) -> AsyncIterator[int]:
         """
         Subscribe to focus auto continuous command.
 
@@ -2642,7 +2684,9 @@ class CameraServer(AsyncBase):
         finally:
             focus_auto_continuous_stream.cancel()
 
-    async def respond_focus_auto_continuous(self, focus_auto_continuous_feedback):
+    async def respond_focus_auto_continuous(
+        self, focus_auto_continuous_feedback: CameraFeedback
+    ) -> None:
         """
         Respond to focus auto continuous.
 
@@ -2674,7 +2718,9 @@ class CameraServer(AsyncBase):
                 focus_auto_continuous_feedback,
             )
 
-    async def set_tracking_rectangle_status(self, tracked_rectangle):
+    async def set_tracking_rectangle_status(
+        self, tracked_rectangle: TrackRectangle
+    ) -> None:
         """
         Set/update the current rectangle tracking status.
 
@@ -2692,7 +2738,7 @@ class CameraServer(AsyncBase):
 
         response = await self._stub.SetTrackingRectangleStatus(request)
 
-    async def set_tracking_off_status(self):
+    async def set_tracking_off_status(self) -> None:
         """
         Set the current tracking status to off.
 
@@ -2702,7 +2748,7 @@ class CameraServer(AsyncBase):
         request = camera_server_pb2.SetTrackingOffStatusRequest()
         response = await self._stub.SetTrackingOffStatus(request)
 
-    async def tracking_point_command(self):
+    async def tracking_point_command(self) -> AsyncIterator[TrackPoint]:
         """
         Subscribe to incoming tracking point command.
 
@@ -2725,7 +2771,7 @@ class CameraServer(AsyncBase):
         finally:
             tracking_point_command_stream.cancel()
 
-    async def tracking_rectangle_command(self):
+    async def tracking_rectangle_command(self) -> AsyncIterator[TrackRectangle]:
         """
         Subscribe to incoming tracking rectangle command.
 
@@ -2748,7 +2794,7 @@ class CameraServer(AsyncBase):
         finally:
             tracking_rectangle_command_stream.cancel()
 
-    async def tracking_off_command(self):
+    async def tracking_off_command(self) -> AsyncIterator[int]:
         """
         Subscribe to incoming tracking off command.
 
@@ -2769,7 +2815,9 @@ class CameraServer(AsyncBase):
         finally:
             tracking_off_command_stream.cancel()
 
-    async def respond_tracking_point_command(self, stop_video_feedback):
+    async def respond_tracking_point_command(
+        self, stop_video_feedback: CameraFeedback
+    ) -> None:
         """
         Respond to an incoming tracking point command.
 
@@ -2797,7 +2845,9 @@ class CameraServer(AsyncBase):
                 result, "respond_tracking_point_command()", stop_video_feedback
             )
 
-    async def respond_tracking_rectangle_command(self, stop_video_feedback):
+    async def respond_tracking_rectangle_command(
+        self, stop_video_feedback: CameraFeedback
+    ) -> None:
         """
         Respond to an incoming tracking rectangle command.
 
@@ -2825,7 +2875,9 @@ class CameraServer(AsyncBase):
                 result, "respond_tracking_rectangle_command()", stop_video_feedback
             )
 
-    async def respond_tracking_off_command(self, stop_video_feedback):
+    async def respond_tracking_off_command(
+        self, stop_video_feedback: CameraFeedback
+    ) -> None:
         """
         Respond to an incoming tracking off command.
 
@@ -2853,7 +2905,7 @@ class CameraServer(AsyncBase):
                 result, "respond_tracking_off_command()", stop_video_feedback
             )
 
-    async def set_position(self, position):
+    async def set_position(self, position: Position) -> None:
         """
         Set the camera's GPS position.
 
@@ -2879,7 +2931,7 @@ class CameraServer(AsyncBase):
         if result.result != CameraServerResult.Result.SUCCESS:
             raise CameraServerError(result, "set_position()", position)
 
-    async def set_attitude_quaternion(self, attitude_quaternion):
+    async def set_attitude_quaternion(self, attitude_quaternion: Quaternion) -> None:
         """
         Set the camera's attitude quaternion.
 
@@ -2907,7 +2959,7 @@ class CameraServer(AsyncBase):
                 result, "set_attitude_quaternion()", attitude_quaternion
             )
 
-    async def set_zoom_factor(self, zoom_factor):
+    async def set_zoom_factor(self, zoom_factor: float) -> None:
         """
         Set the camera's zoom factor for CAMERA_FOV_STATUS reporting.
 
@@ -2931,7 +2983,9 @@ class CameraServer(AsyncBase):
         if result.result != CameraServerResult.Result.SUCCESS:
             raise CameraServerError(result, "set_zoom_factor()", zoom_factor)
 
-    async def set_field_of_view(self, horizontal_fov_deg, vertical_fov_deg):
+    async def set_field_of_view(
+        self, horizontal_fov_deg: float, vertical_fov_deg: float
+    ) -> None:
         """
         Set the field of view explicitly, for cameras that do not report a zoom factor.
 

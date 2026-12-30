@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import modes_server_pb2, modes_server_pb2_grpc
 from enum import Enum
@@ -93,12 +97,12 @@ class Mode:
 
     def __init__(
         self,
-        name,
-        custom_mode,
-        is_standard,
-        is_user_selectable,
-        is_advanced,
-        is_auto_mode,
+        name: str,
+        custom_mode: int,
+        is_standard: bool,
+        is_user_selectable: bool,
+        is_advanced: bool,
+        is_auto_mode: bool,
     ):
         """Initializes the Mode object"""
         self.name = name
@@ -257,7 +261,7 @@ class ModesServerResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: ModesServerResult.Result, result_str: str):
         """Initializes the ModesServerResult object"""
         self.result = result
         self.result_str = result_str
@@ -335,7 +339,7 @@ class ModesServer(AsyncBase):
         """Returns the response status and description"""
         return ModesServerResult.translate_from_rpc(response.modes_server_result)
 
-    async def set_available_modes(self, modes):
+    async def set_available_modes(self, modes: list[Mode]) -> None:
         """
         Set the modes the vehicle provides.
 
@@ -355,8 +359,8 @@ class ModesServer(AsyncBase):
 
         request = modes_server_pb2.SetAvailableModesRequest()
 
-        for elem in modes:
-            elem.translate_to_rpc(request.modes.add())
+        for modes_elem in modes:
+            modes_elem.translate_to_rpc(request.modes.add())
 
         response = await self._stub.SetAvailableModes(request)
 
@@ -365,7 +369,7 @@ class ModesServer(AsyncBase):
         if result.result != ModesServerResult.Result.SUCCESS:
             raise ModesServerError(result, "set_available_modes()", modes)
 
-    async def mode_requested(self):
+    async def mode_requested(self) -> AsyncIterator[Mode]:
         """
         Subscribe to mode change requests.
 
@@ -390,7 +394,7 @@ class ModesServer(AsyncBase):
         finally:
             mode_requested_stream.cancel()
 
-    async def respond_mode_requested(self, mode_feedback):
+    async def respond_mode_requested(self, mode_feedback: ModeFeedback) -> None:
         """
         Respond to the last mode change request.
 
@@ -420,7 +424,7 @@ class ModesServer(AsyncBase):
         if result.result != ModesServerResult.Result.SUCCESS:
             raise ModesServerError(result, "respond_mode_requested()", mode_feedback)
 
-    async def set_current_mode(self, name):
+    async def set_current_mode(self, name: str) -> None:
         """
         Set the mode the vehicle is in.
 

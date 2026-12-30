@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import param_pb2, param_pb2_grpc
 from enum import Enum
@@ -61,7 +65,9 @@ class IntParam:
 
     """
 
-    def __init__(self, name, value, default_value, has_default_value):
+    def __init__(
+        self, name: str, value: int, default_value: int, has_default_value: bool
+    ):
         """Initializes the IntParam object"""
         self.name = name
         self.value = value
@@ -138,7 +144,9 @@ class FloatParam:
 
     """
 
-    def __init__(self, name, value, default_value, has_default_value):
+    def __init__(
+        self, name: str, value: float, default_value: float, has_default_value: bool
+    ):
         """Initializes the FloatParam object"""
         self.name = name
         self.value = value
@@ -209,7 +217,7 @@ class CustomParam:
 
     """
 
-    def __init__(self, name, value):
+    def __init__(self, name: str, value: str):
         """Initializes the CustomParam object"""
         self.name = name
         self.value = value
@@ -262,7 +270,12 @@ class AllParams:
 
     """
 
-    def __init__(self, int_params, float_params, custom_params):
+    def __init__(
+        self,
+        int_params: list[IntParam],
+        float_params: list[FloatParam],
+        custom_params: list[CustomParam],
+    ):
         """Initializes the AllParams object"""
         self.int_params = int_params
         self.float_params = float_params
@@ -309,14 +322,14 @@ class AllParams:
     def translate_to_rpc(self, rpcAllParams):
         """Translates this SDK object into its gRPC equivalent"""
 
-        for elem in self.int_params:
-            elem.translate_to_rpc(rpcAllParams.int_params.add())
+        for int_params_elem in self.int_params:
+            int_params_elem.translate_to_rpc(rpcAllParams.int_params.add())
 
-        for elem in self.float_params:
-            elem.translate_to_rpc(rpcAllParams.float_params.add())
+        for float_params_elem in self.float_params:
+            float_params_elem.translate_to_rpc(rpcAllParams.float_params.add())
 
-        for elem in self.custom_params:
-            elem.translate_to_rpc(rpcAllParams.custom_params.add())
+        for custom_params_elem in self.custom_params:
+            custom_params_elem.translate_to_rpc(rpcAllParams.custom_params.add())
 
 
 class ParamResult:
@@ -487,7 +500,7 @@ class ParamResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: ParamResult.Result, result_str: str):
         """Initializes the ParamResult object"""
         self.result = result
         self.result_str = result_str
@@ -558,7 +571,7 @@ class Param(AsyncBase):
         """Returns the response status and description"""
         return ParamResult.translate_from_rpc(response.param_result)
 
-    async def get_param_int(self, name):
+    async def get_param_int(self, name: str) -> int:
         """
         Get an int parameter.
 
@@ -593,7 +606,7 @@ class Param(AsyncBase):
 
         return response.value
 
-    async def set_param_int(self, name, value):
+    async def set_param_int(self, name: str, value: int) -> None:
         """
         Set an int parameter.
 
@@ -623,7 +636,7 @@ class Param(AsyncBase):
         if result.result != ParamResult.Result.SUCCESS:
             raise ParamError(result, "set_param_int()", name, value)
 
-    async def get_param_float(self, name):
+    async def get_param_float(self, name: str) -> float:
         """
         Get a float parameter.
 
@@ -658,7 +671,7 @@ class Param(AsyncBase):
 
         return response.value
 
-    async def set_param_float(self, name, value):
+    async def set_param_float(self, name: str, value: float) -> None:
         """
         Set a float parameter.
 
@@ -688,7 +701,7 @@ class Param(AsyncBase):
         if result.result != ParamResult.Result.SUCCESS:
             raise ParamError(result, "set_param_float()", name, value)
 
-    async def get_param_custom(self, name):
+    async def get_param_custom(self, name: str) -> str:
         """
         Get a custom parameter.
 
@@ -723,7 +736,7 @@ class Param(AsyncBase):
 
         return response.value
 
-    async def set_param_custom(self, name, value):
+    async def set_param_custom(self, name: str, value: str) -> None:
         """
         Set a custom parameter.
 
@@ -753,7 +766,7 @@ class Param(AsyncBase):
         if result.result != ParamResult.Result.SUCCESS:
             raise ParamError(result, "set_param_custom()", name, value)
 
-    async def get_all_params(self):
+    async def get_all_params(self) -> AllParams:
         """
         Get all parameters.
 
@@ -770,7 +783,9 @@ class Param(AsyncBase):
 
         return AllParams.translate_from_rpc(response.params)
 
-    async def select_component(self, component_id, protocol_version):
+    async def select_component(
+        self, component_id: int, protocol_version: ProtocolVersion
+    ) -> None:
         """
         Select component ID of parameter component to talk to and param protocol version.
 
@@ -804,7 +819,7 @@ class Param(AsyncBase):
                 result, "select_component()", component_id, protocol_version
             )
 
-    async def clear_cache(self):
+    async def clear_cache(self) -> None:
         """
         Clear the parameter cache of the selected component.
 
