@@ -213,8 +213,8 @@ async def run():
     print("-- Landing")
     await drone.action.land()
 
-    async for state in drone.telemetry.landed_state():
-        if state == LandedState.ON_GROUND:
+    async for landed_state in drone.telemetry.landed_state():
+        if landed_state == LandedState.ON_GROUND:
             break
 
     print("-- Stopping offboard")
