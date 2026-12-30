@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import param_server_pb2, param_server_pb2_grpc
 from enum import Enum
@@ -20,7 +24,7 @@ class IntParam:
 
     """
 
-    def __init__(self, name, value):
+    def __init__(self, name: str, value: int):
         """Initializes the IntParam object"""
         self.name = name
         self.value = value
@@ -70,7 +74,7 @@ class FloatParam:
 
     """
 
-    def __init__(self, name, value):
+    def __init__(self, name: str, value: float):
         """Initializes the FloatParam object"""
         self.name = name
         self.value = value
@@ -120,7 +124,7 @@ class CustomParam:
 
     """
 
-    def __init__(self, name, value):
+    def __init__(self, name: str, value: str):
         """Initializes the CustomParam object"""
         self.name = name
         self.value = value
@@ -173,7 +177,12 @@ class AllParams:
 
     """
 
-    def __init__(self, int_params, float_params, custom_params):
+    def __init__(
+        self,
+        int_params: list[IntParam],
+        float_params: list[FloatParam],
+        custom_params: list[CustomParam],
+    ):
         """Initializes the AllParams object"""
         self.int_params = int_params
         self.float_params = float_params
@@ -220,14 +229,14 @@ class AllParams:
     def translate_to_rpc(self, rpcAllParams):
         """Translates this SDK object into its gRPC equivalent"""
 
-        for elem in self.int_params:
-            elem.translate_to_rpc(rpcAllParams.int_params.add())
+        for int_params_elem in self.int_params:
+            int_params_elem.translate_to_rpc(rpcAllParams.int_params.add())
 
-        for elem in self.float_params:
-            elem.translate_to_rpc(rpcAllParams.float_params.add())
+        for float_params_elem in self.float_params:
+            float_params_elem.translate_to_rpc(rpcAllParams.float_params.add())
 
-        for elem in self.custom_params:
-            elem.translate_to_rpc(rpcAllParams.custom_params.add())
+        for custom_params_elem in self.custom_params:
+            custom_params_elem.translate_to_rpc(rpcAllParams.custom_params.add())
 
 
 class ParamServerResult:
@@ -335,7 +344,7 @@ class ParamServerResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: ParamServerResult.Result, result_str: str):
         """Initializes the ParamServerResult object"""
         self.result = result
         self.result_str = result_str
@@ -406,7 +415,7 @@ class ParamServer(AsyncBase):
         """Returns the response status and description"""
         return ParamServerResult.translate_from_rpc(response.param_server_result)
 
-    async def set_protocol(self, extended_protocol):
+    async def set_protocol(self, extended_protocol: bool) -> None:
         """
         Set param protocol.
 
@@ -434,7 +443,7 @@ class ParamServer(AsyncBase):
         if result.result != ParamServerResult.Result.SUCCESS:
             raise ParamServerError(result, "set_protocol()", extended_protocol)
 
-    async def retrieve_param_int(self, name):
+    async def retrieve_param_int(self, name: str) -> int:
         """
         Retrieve an int parameter.
 
@@ -469,7 +478,7 @@ class ParamServer(AsyncBase):
 
         return response.value
 
-    async def provide_param_int(self, name, value):
+    async def provide_param_int(self, name: str, value: int) -> None:
         """
         Provide an int parameter.
 
@@ -504,7 +513,7 @@ class ParamServer(AsyncBase):
         if result.result != ParamServerResult.Result.SUCCESS:
             raise ParamServerError(result, "provide_param_int()", name, value)
 
-    async def retrieve_param_float(self, name):
+    async def retrieve_param_float(self, name: str) -> float:
         """
         Retrieve a float parameter.
 
@@ -539,7 +548,7 @@ class ParamServer(AsyncBase):
 
         return response.value
 
-    async def provide_param_float(self, name, value):
+    async def provide_param_float(self, name: str, value: float) -> None:
         """
         Provide a float parameter.
 
@@ -574,7 +583,7 @@ class ParamServer(AsyncBase):
         if result.result != ParamServerResult.Result.SUCCESS:
             raise ParamServerError(result, "provide_param_float()", name, value)
 
-    async def retrieve_param_custom(self, name):
+    async def retrieve_param_custom(self, name: str) -> str:
         """
         Retrieve a custom parameter.
 
@@ -609,7 +618,7 @@ class ParamServer(AsyncBase):
 
         return response.value
 
-    async def provide_param_custom(self, name, value):
+    async def provide_param_custom(self, name: str, value: str) -> None:
         """
         Provide a custom parameter.
 
@@ -644,7 +653,7 @@ class ParamServer(AsyncBase):
         if result.result != ParamServerResult.Result.SUCCESS:
             raise ParamServerError(result, "provide_param_custom()", name, value)
 
-    async def retrieve_all_params(self):
+    async def retrieve_all_params(self) -> AllParams:
         """
         Retrieve all parameters.
 
@@ -661,7 +670,7 @@ class ParamServer(AsyncBase):
 
         return AllParams.translate_from_rpc(response.params)
 
-    async def changed_param_int(self):
+    async def changed_param_int(self) -> AsyncIterator[IntParam]:
         """
         Subscribe to changed int param.
 
@@ -682,7 +691,7 @@ class ParamServer(AsyncBase):
         finally:
             changed_param_int_stream.cancel()
 
-    async def changed_param_float(self):
+    async def changed_param_float(self) -> AsyncIterator[FloatParam]:
         """
         Subscribe to changed float param.
 
@@ -703,7 +712,7 @@ class ParamServer(AsyncBase):
         finally:
             changed_param_float_stream.cancel()
 
-    async def changed_param_custom(self):
+    async def changed_param_custom(self) -> AsyncIterator[CustomParam]:
         """
         Subscribe to changed custom param.
 

@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import mavlink_direct_server_pb2, mavlink_direct_server_pb2_grpc
 from enum import Enum
@@ -34,12 +38,12 @@ class MavlinkMessage:
 
     def __init__(
         self,
-        message_name,
-        system_id,
-        component_id,
-        target_system_id,
-        target_component_id,
-        fields_json,
+        message_name: str,
+        system_id: int,
+        component_id: int,
+        target_system_id: int,
+        target_component_id: int,
+        fields_json: str,
     ):
         """Initializes the MavlinkMessage object"""
         self.message_name = message_name
@@ -237,7 +241,7 @@ class MavlinkDirectServerResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: MavlinkDirectServerResult.Result, result_str: str):
         """Initializes the MavlinkDirectServerResult object"""
         self.result = result
         self.result_str = result_str
@@ -318,7 +322,7 @@ class MavlinkDirectServer(AsyncBase):
             response.mavlink_direct_server_result
         )
 
-    async def send_message(self, message):
+    async def send_message(self, message: MavlinkMessage) -> None:
         """
         Send a MAVLink message directly.
 
@@ -347,7 +351,7 @@ class MavlinkDirectServer(AsyncBase):
         if result.result != MavlinkDirectServerResult.Result.SUCCESS:
             raise MavlinkDirectServerError(result, "send_message()", message)
 
-    async def message(self, message_name):
+    async def message(self, message_name: str) -> AsyncIterator[MavlinkMessage]:
         """
         Subscribe to incoming MAVLink messages.
 
@@ -380,7 +384,7 @@ class MavlinkDirectServer(AsyncBase):
         finally:
             message_stream.cancel()
 
-    async def load_custom_xml(self, xml_content):
+    async def load_custom_xml(self, xml_content: str) -> None:
         """
         Load custom MAVLink message definitions from XML.
 
@@ -407,7 +411,7 @@ class MavlinkDirectServer(AsyncBase):
         if result.result != MavlinkDirectServerResult.Result.SUCCESS:
             raise MavlinkDirectServerError(result, "load_custom_xml()", xml_content)
 
-    async def command(self, command):
+    async def command(self, command: int) -> AsyncIterator[MavlinkMessage]:
         """
         Subscribe to incoming commands with a given command ID.
 

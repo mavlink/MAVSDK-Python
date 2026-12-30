@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import server_utility_pb2, server_utility_pb2_grpc
 from enum import Enum
@@ -170,7 +174,7 @@ class ServerUtilityResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: ServerUtilityResult.Result, result_str: str):
         """Initializes the ServerUtilityResult object"""
         self.result = result
         self.result_str = result_str
@@ -243,7 +247,7 @@ class ServerUtility(AsyncBase):
         """Returns the response status and description"""
         return ServerUtilityResult.translate_from_rpc(response.server_utility_result)
 
-    async def send_status_text(self, type, text):
+    async def send_status_text(self, type: StatusTextType, text: str) -> None:
         """
         Sends a statustext.
 

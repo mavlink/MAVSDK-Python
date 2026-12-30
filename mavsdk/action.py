@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import action_pb2, action_pb2_grpc
 from enum import Enum
@@ -266,7 +270,7 @@ class ActionResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: ActionResult.Result, result_str: str):
         """Initializes the ActionResult object"""
         self.result = result
         self.result_str = result_str
@@ -337,7 +341,7 @@ class Action(AsyncBase):
         """Returns the response status and description"""
         return ActionResult.translate_from_rpc(response.action_result)
 
-    async def arm(self):
+    async def arm(self) -> None:
         """
         Send command to arm the drone.
 
@@ -358,7 +362,7 @@ class Action(AsyncBase):
         if result.result != ActionResult.Result.SUCCESS:
             raise ActionError(result, "arm()")
 
-    async def arm_force(self):
+    async def arm_force(self) -> None:
         """
         Send command to force-arm the drone without any checks.
 
@@ -381,7 +385,7 @@ class Action(AsyncBase):
         if result.result != ActionResult.Result.SUCCESS:
             raise ActionError(result, "arm_force()")
 
-    async def disarm(self):
+    async def disarm(self) -> None:
         """
         Send command to disarm the drone.
 
@@ -402,7 +406,7 @@ class Action(AsyncBase):
         if result.result != ActionResult.Result.SUCCESS:
             raise ActionError(result, "disarm()")
 
-    async def takeoff(self):
+    async def takeoff(self) -> None:
         """
         Send command to take off and hover.
 
@@ -425,7 +429,7 @@ class Action(AsyncBase):
         if result.result != ActionResult.Result.SUCCESS:
             raise ActionError(result, "takeoff()")
 
-    async def land(self):
+    async def land(self) -> None:
         """
         Send command to land at the current position.
 
@@ -445,7 +449,7 @@ class Action(AsyncBase):
         if result.result != ActionResult.Result.SUCCESS:
             raise ActionError(result, "land()")
 
-    async def reboot(self):
+    async def reboot(self) -> None:
         """
         Send command to reboot the drone components.
 
@@ -465,7 +469,7 @@ class Action(AsyncBase):
         if result.result != ActionResult.Result.SUCCESS:
             raise ActionError(result, "reboot()")
 
-    async def shutdown(self):
+    async def shutdown(self) -> None:
         """
         Send command to shut down the drone components.
 
@@ -487,7 +491,7 @@ class Action(AsyncBase):
         if result.result != ActionResult.Result.SUCCESS:
             raise ActionError(result, "shutdown()")
 
-    async def terminate(self):
+    async def terminate(self) -> None:
         """
         Send command to terminate the drone.
 
@@ -507,7 +511,7 @@ class Action(AsyncBase):
         if result.result != ActionResult.Result.SUCCESS:
             raise ActionError(result, "terminate()")
 
-    async def kill(self):
+    async def kill(self) -> None:
         """
         Send command to kill the drone.
 
@@ -528,7 +532,7 @@ class Action(AsyncBase):
         if result.result != ActionResult.Result.SUCCESS:
             raise ActionError(result, "kill()")
 
-    async def return_to_launch(self):
+    async def return_to_launch(self) -> None:
         """
         Send command to return to the launch (takeoff) position and land.
 
@@ -551,8 +555,12 @@ class Action(AsyncBase):
             raise ActionError(result, "return_to_launch()")
 
     async def goto_location(
-        self, latitude_deg, longitude_deg, absolute_altitude_m, yaw_deg
-    ):
+        self,
+        latitude_deg: float,
+        longitude_deg: float,
+        absolute_altitude_m: float,
+        yaw_deg: float,
+    ) -> None:
         """
         Send command to move the vehicle to a specific global position.
 
@@ -601,8 +609,12 @@ class Action(AsyncBase):
             )
 
     async def goto_location_fixedwing(
-        self, latitude_deg, longitude_deg, absolute_altitude_m, loiter_radius_m
-    ):
+        self,
+        latitude_deg: float,
+        longitude_deg: float,
+        absolute_altitude_m: float,
+        loiter_radius_m: float,
+    ) -> None:
         """
         Send command to the drone to fly to a location for fixed-wing aircraft.
 
@@ -656,13 +668,13 @@ class Action(AsyncBase):
 
     async def do_orbit(
         self,
-        radius_m,
-        velocity_ms,
-        yaw_behavior,
-        latitude_deg,
-        longitude_deg,
-        absolute_altitude_m,
-    ):
+        radius_m: float,
+        velocity_ms: float,
+        yaw_behavior: OrbitYawBehavior,
+        latitude_deg: float,
+        longitude_deg: float,
+        absolute_altitude_m: float,
+    ) -> None:
         """
         Send command do orbit to the drone.
 
@@ -719,7 +731,7 @@ class Action(AsyncBase):
                 absolute_altitude_m,
             )
 
-    async def hold(self):
+    async def hold(self) -> None:
         """
         Send command to hold position (a.k.a. "Loiter").
 
@@ -743,7 +755,7 @@ class Action(AsyncBase):
         if result.result != ActionResult.Result.SUCCESS:
             raise ActionError(result, "hold()")
 
-    async def set_actuator(self, index, value):
+    async def set_actuator(self, index: int, value: float) -> None:
         """
         Send command to set the value of an actuator.
 
@@ -773,7 +785,7 @@ class Action(AsyncBase):
         if result.result != ActionResult.Result.SUCCESS:
             raise ActionError(result, "set_actuator()", index, value)
 
-    async def set_relay(self, index, setting):
+    async def set_relay(self, index: int, setting: RelayCommand) -> None:
         """
         Send command to set the value of a relay.
 
@@ -806,7 +818,7 @@ class Action(AsyncBase):
         if result.result != ActionResult.Result.SUCCESS:
             raise ActionError(result, "set_relay()", index, setting)
 
-    async def transition_to_fixedwing(self):
+    async def transition_to_fixedwing(self) -> None:
         """
         Send command to transition the drone to fixedwing.
 
@@ -828,7 +840,7 @@ class Action(AsyncBase):
         if result.result != ActionResult.Result.SUCCESS:
             raise ActionError(result, "transition_to_fixedwing()")
 
-    async def transition_to_multicopter(self):
+    async def transition_to_multicopter(self) -> None:
         """
         Send command to transition the drone to multicopter.
 
@@ -850,7 +862,7 @@ class Action(AsyncBase):
         if result.result != ActionResult.Result.SUCCESS:
             raise ActionError(result, "transition_to_multicopter()")
 
-    async def get_takeoff_altitude(self):
+    async def get_takeoff_altitude(self) -> float:
         """
         Get the takeoff altitude (in meters above ground).
 
@@ -875,7 +887,7 @@ class Action(AsyncBase):
 
         return response.altitude
 
-    async def set_takeoff_altitude(self, altitude):
+    async def set_takeoff_altitude(self, altitude: float) -> None:
         """
         Set takeoff altitude (in meters above ground).
 
@@ -899,7 +911,7 @@ class Action(AsyncBase):
         if result.result != ActionResult.Result.SUCCESS:
             raise ActionError(result, "set_takeoff_altitude()", altitude)
 
-    async def get_return_to_launch_altitude(self):
+    async def get_return_to_launch_altitude(self) -> float:
         """
         Get the return to launch minimum return altitude (in meters).
 
@@ -924,7 +936,7 @@ class Action(AsyncBase):
 
         return response.relative_altitude_m
 
-    async def set_return_to_launch_altitude(self, relative_altitude_m):
+    async def set_return_to_launch_altitude(self, relative_altitude_m: float) -> None:
         """
         Set the return to launch minimum return altitude (in meters).
 
@@ -950,7 +962,7 @@ class Action(AsyncBase):
                 result, "set_return_to_launch_altitude()", relative_altitude_m
             )
 
-    async def set_current_speed(self, speed_m_s):
+    async def set_current_speed(self, speed_m_s: float) -> None:
         """
         Set current speed.
 
@@ -978,8 +990,8 @@ class Action(AsyncBase):
             raise ActionError(result, "set_current_speed()", speed_m_s)
 
     async def set_gps_global_origin(
-        self, latitude_deg, longitude_deg, absolute_altitude_m
-    ):
+        self, latitude_deg: float, longitude_deg: float, absolute_altitude_m: float
+    ) -> None:
         """
         Set GPS Global Origin.
 
@@ -1020,8 +1032,12 @@ class Action(AsyncBase):
             )
 
     async def set_home(
-        self, use_current_location, latitude_deg, longitude_deg, absolute_altitude_m
-    ):
+        self,
+        use_current_location: bool,
+        latitude_deg: float,
+        longitude_deg: float,
+        absolute_altitude_m: float,
+    ) -> None:
         """
         Set home.
 

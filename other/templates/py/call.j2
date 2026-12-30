@@ -1,5 +1,6 @@
+{% import "types.j2" as t %}
 
-async def {{ name.lower_snake_case }}(self{% for param in params %}, {{ param.name.lower_snake_case }}{% endfor %}):
+async def {{ name.lower_snake_case }}(self{% for param in params %}, {{ param.name.lower_snake_case }}: {{ t.pytype(param.type_info) }}{% endfor %}) -> None:
     """
  {{ indent(method_description, 1) }}
 
@@ -27,11 +28,10 @@ async def {{ name.lower_snake_case }}(self{% for param in params %}, {{ param.na
         {%- else -%}
             {% if param.type_info.is_repeated %}
                 {% if param.type_info.is_enum %}
-    rpc_elems_list = [elem.translate_to_rpc() for elem in {{ param.name.lower_snake_case }}]
-    request.{{ param.name.lower_snake_case }}.extend(rpc_elems_list)
+    request.{{ param.name.lower_snake_case }}.extend(elem.translate_to_rpc() for elem in {{ param.name.lower_snake_case }})
                 {% else %}
-    for elem in {{ param.name.lower_snake_case }}:
-        elem.translate_to_rpc(request.{{ param.name.lower_snake_case }}.add())
+    for {{ param.name.lower_snake_case }}_elem in {{ param.name.lower_snake_case }}:
+        {{ param.name.lower_snake_case }}_elem.translate_to_rpc(request.{{ param.name.lower_snake_case }}.add())
                 {% endif %}
             {% elif param.type_info.is_enum %}
     request.{{ param.name.lower_snake_case }} = {{ param.name.lower_snake_case }}.translate_to_rpc()

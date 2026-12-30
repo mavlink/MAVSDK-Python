@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import calibration_pb2, calibration_pb2_grpc
 from enum import Enum
@@ -140,7 +144,7 @@ class CalibrationResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: CalibrationResult.Result, result_str: str):
         """Initializes the CalibrationResult object"""
         self.result = result
         self.result_str = result_str
@@ -208,11 +212,11 @@ class ProgressData:
 
     def __init__(
         self,
-        has_progress,
-        progress,
-        has_status_text,
-        status_text,
-        awaiting_confirmation,
+        has_progress: bool,
+        progress: float,
+        has_status_text: bool,
+        status_text: str,
+        awaiting_confirmation: bool,
     ):
         """Initializes the ProgressData object"""
         self.has_progress = has_progress
@@ -306,7 +310,7 @@ class Calibration(AsyncBase):
         """Returns the response status and description"""
         return CalibrationResult.translate_from_rpc(response.calibration_result)
 
-    async def calibrate_gyro(self):
+    async def calibrate_gyro(self) -> AsyncIterator[ProgressData]:
         """
         Perform gyro calibration.
 
@@ -345,7 +349,7 @@ class Calibration(AsyncBase):
         finally:
             calibrate_gyro_stream.cancel()
 
-    async def calibrate_accelerometer(self):
+    async def calibrate_accelerometer(self) -> AsyncIterator[ProgressData]:
         """
         Perform accelerometer calibration.
 
@@ -386,7 +390,7 @@ class Calibration(AsyncBase):
         finally:
             calibrate_accelerometer_stream.cancel()
 
-    async def calibrate_magnetometer(self):
+    async def calibrate_magnetometer(self) -> AsyncIterator[ProgressData]:
         """
         Perform magnetometer calibration.
 
@@ -427,7 +431,7 @@ class Calibration(AsyncBase):
         finally:
             calibrate_magnetometer_stream.cancel()
 
-    async def calibrate_level_horizon(self):
+    async def calibrate_level_horizon(self) -> AsyncIterator[ProgressData]:
         """
         Perform board level horizon calibration.
 
@@ -468,7 +472,7 @@ class Calibration(AsyncBase):
         finally:
             calibrate_level_horizon_stream.cancel()
 
-    async def calibrate_gimbal_accelerometer(self):
+    async def calibrate_gimbal_accelerometer(self) -> AsyncIterator[ProgressData]:
         """
         Perform gimbal accelerometer calibration.
 
@@ -509,7 +513,7 @@ class Calibration(AsyncBase):
         finally:
             calibrate_gimbal_accelerometer_stream.cancel()
 
-    async def cancel(self):
+    async def cancel(self) -> None:
         """
         Cancel ongoing calibration process.
 
@@ -527,7 +531,7 @@ class Calibration(AsyncBase):
         if result.result != CalibrationResult.Result.SUCCESS:
             raise CalibrationError(result, "cancel()")
 
-    async def confirm_vehicle_position(self):
+    async def confirm_vehicle_position(self) -> None:
         """
         Confirm that the vehicle is in the position requested during accelerometer calibration.
 

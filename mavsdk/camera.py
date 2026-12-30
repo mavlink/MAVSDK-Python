@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import camera_pb2, camera_pb2_grpc
 from enum import Enum
@@ -98,7 +102,7 @@ class Option:
 
     """
 
-    def __init__(self, option_id, option_description):
+    def __init__(self, option_id: str, option_description: str):
         """Initializes the Option object"""
         self.option_id = option_id
         self.option_description = option_description
@@ -159,7 +163,9 @@ class Setting:
 
     """
 
-    def __init__(self, setting_id, setting_description, option, is_range):
+    def __init__(
+        self, setting_id: str, setting_description: str, option: Option, is_range: bool
+    ):
         """Initializes the Setting object"""
         self.setting_id = setting_id
         self.setting_description = setting_description
@@ -240,7 +246,12 @@ class SettingOptions:
     """
 
     def __init__(
-        self, component_id, setting_id, setting_description, options, is_range
+        self,
+        component_id: int,
+        setting_id: str,
+        setting_description: str,
+        options: list[Option],
+        is_range: bool,
     ):
         """Initializes the SettingOptions object"""
         self.component_id = component_id
@@ -299,8 +310,8 @@ class SettingOptions:
 
         rpcSettingOptions.setting_description = self.setting_description
 
-        for elem in self.options:
-            elem.translate_to_rpc(rpcSettingOptions.options.add())
+        for options_elem in self.options:
+            options_elem.translate_to_rpc(rpcSettingOptions.options.add())
 
         rpcSettingOptions.is_range = self.is_range
 
@@ -336,13 +347,13 @@ class VideoStreamSettings:
 
     def __init__(
         self,
-        frame_rate_hz,
-        horizontal_resolution_pix,
-        vertical_resolution_pix,
-        bit_rate_b_s,
-        rotation_deg,
-        uri,
-        horizontal_fov_deg,
+        frame_rate_hz: float,
+        horizontal_resolution_pix: int,
+        vertical_resolution_pix: int,
+        bit_rate_b_s: int,
+        rotation_deg: int,
+        uri: str,
+        horizontal_fov_deg: float,
     ):
         """Initializes the VideoStreamSettings object"""
         self.frame_rate_hz = frame_rate_hz
@@ -534,7 +545,13 @@ class VideoStreamInfo:
         def __str__(self):
             return self.name
 
-    def __init__(self, stream_id, settings, status, spectrum):
+    def __init__(
+        self,
+        stream_id: int,
+        settings: VideoStreamSettings,
+        status: VideoStreamInfo.VideoStreamStatus,
+        spectrum: VideoStreamInfo.VideoStreamSpectrum,
+    ):
         """Initializes the VideoStreamInfo object"""
         self.stream_id = stream_id
         self.settings = settings
@@ -609,7 +626,7 @@ class ModeUpdate:
 
     """
 
-    def __init__(self, component_id, mode):
+    def __init__(self, component_id: int, mode: Mode):
         """Initializes the ModeUpdate object"""
         self.component_id = component_id
         self.mode = mode
@@ -663,7 +680,7 @@ class VideoStreamUpdate:
 
     """
 
-    def __init__(self, component_id, video_stream_info):
+    def __init__(self, component_id: int, video_stream_info: VideoStreamInfo):
         """Initializes the VideoStreamUpdate object"""
         self.component_id = component_id
         self.video_stream_info = video_stream_info
@@ -866,17 +883,17 @@ class Storage:
 
     def __init__(
         self,
-        component_id,
-        video_on,
-        photo_interval_on,
-        used_storage_mib,
-        available_storage_mib,
-        total_storage_mib,
-        recording_time_s,
-        media_folder_name,
-        storage_status,
-        storage_id,
-        storage_type,
+        component_id: int,
+        video_on: bool,
+        photo_interval_on: bool,
+        used_storage_mib: float,
+        available_storage_mib: float,
+        total_storage_mib: float,
+        recording_time_s: float,
+        media_folder_name: str,
+        storage_status: Storage.StorageStatus,
+        storage_id: int,
+        storage_type: Storage.StorageType,
     ):
         """Initializes the Storage object"""
         self.component_id = component_id
@@ -990,7 +1007,7 @@ class StorageUpdate:
 
     """
 
-    def __init__(self, component_id, storage):
+    def __init__(self, component_id: int, storage: Storage):
         """Initializes the StorageUpdate object"""
         self.component_id = component_id
         self.storage = storage
@@ -1045,7 +1062,7 @@ class CurrentSettingsUpdate:
 
     """
 
-    def __init__(self, component_id, current_settings):
+    def __init__(self, component_id: int, current_settings: list[Setting]):
         """Initializes the CurrentSettingsUpdate object"""
         self.component_id = component_id
         self.current_settings = current_settings
@@ -1089,8 +1106,10 @@ class CurrentSettingsUpdate:
 
         rpcCurrentSettingsUpdate.component_id = self.component_id
 
-        for elem in self.current_settings:
-            elem.translate_to_rpc(rpcCurrentSettingsUpdate.current_settings.add())
+        for current_settings_elem in self.current_settings:
+            current_settings_elem.translate_to_rpc(
+                rpcCurrentSettingsUpdate.current_settings.add()
+            )
 
 
 class PossibleSettingOptionsUpdate:
@@ -1107,7 +1126,7 @@ class PossibleSettingOptionsUpdate:
 
     """
 
-    def __init__(self, component_id, setting_options):
+    def __init__(self, component_id: int, setting_options: list[SettingOptions]):
         """Initializes the PossibleSettingOptionsUpdate object"""
         self.component_id = component_id
         self.setting_options = setting_options
@@ -1151,8 +1170,10 @@ class PossibleSettingOptionsUpdate:
 
         rpcPossibleSettingOptionsUpdate.component_id = self.component_id
 
-        for elem in self.setting_options:
-            elem.translate_to_rpc(rpcPossibleSettingOptionsUpdate.setting_options.add())
+        for setting_options_elem in self.setting_options:
+            setting_options_elem.translate_to_rpc(
+                rpcPossibleSettingOptionsUpdate.setting_options.add()
+            )
 
 
 class CameraResult:
@@ -1291,7 +1312,7 @@ class CameraResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: CameraResult.Result, result_str: str):
         """Initializes the CameraResult object"""
         self.result = result
         self.result_str = result_str
@@ -1353,7 +1374,11 @@ class Position:
     """
 
     def __init__(
-        self, latitude_deg, longitude_deg, absolute_altitude_m, relative_altitude_m
+        self,
+        latitude_deg: float,
+        longitude_deg: float,
+        absolute_altitude_m: float,
+        relative_altitude_m: float,
     ):
         """Initializes the Position object"""
         self.latitude_deg = latitude_deg
@@ -1438,7 +1463,7 @@ class Quaternion:
 
     """
 
-    def __init__(self, w, x, y, z):
+    def __init__(self, w: float, x: float, y: float, z: float):
         """Initializes the Quaternion object"""
         self.w = w
         self.x = x
@@ -1514,7 +1539,7 @@ class EulerAngle:
 
     """
 
-    def __init__(self, roll_deg, pitch_deg, yaw_deg):
+    def __init__(self, roll_deg: float, pitch_deg: float, yaw_deg: float):
         """Initializes the EulerAngle object"""
         self.roll_deg = roll_deg
         self.pitch_deg = pitch_deg
@@ -1597,14 +1622,14 @@ class CaptureInfo:
 
     def __init__(
         self,
-        component_id,
-        position,
-        attitude_quaternion,
-        attitude_euler_angle,
-        time_utc_us,
-        is_success,
-        index,
-        file_url,
+        component_id: int,
+        position: Position,
+        attitude_quaternion: Quaternion,
+        attitude_euler_angle: EulerAngle,
+        time_utc_us: int,
+        is_success: bool,
+        index: int,
+        file_url: str,
     ):
         """Initializes the CaptureInfo object"""
         self.component_id = component_id
@@ -1720,14 +1745,14 @@ class Information:
 
     def __init__(
         self,
-        component_id,
-        vendor_name,
-        model_name,
-        focal_length_mm,
-        horizontal_sensor_size_mm,
-        vertical_sensor_size_mm,
-        horizontal_resolution_px,
-        vertical_resolution_px,
+        component_id: int,
+        vendor_name: str,
+        model_name: str,
+        focal_length_mm: float,
+        horizontal_sensor_size_mm: float,
+        vertical_sensor_size_mm: float,
+        horizontal_resolution_px: int,
+        vertical_resolution_px: int,
     ):
         """Initializes the Information object"""
         self.component_id = component_id
@@ -1825,7 +1850,7 @@ class CameraList:
 
     """
 
-    def __init__(self, cameras):
+    def __init__(self, cameras: list[Information]):
         """Initializes the CameraList object"""
         self.cameras = cameras
 
@@ -1855,8 +1880,8 @@ class CameraList:
     def translate_to_rpc(self, rpcCameraList):
         """Translates this SDK object into its gRPC equivalent"""
 
-        for elem in self.cameras:
-            elem.translate_to_rpc(rpcCameraList.cameras.add())
+        for cameras_elem in self.cameras:
+            cameras_elem.translate_to_rpc(rpcCameraList.cameras.add())
 
 
 class CameraError(Exception):
@@ -1895,7 +1920,7 @@ class Camera(AsyncBase):
         """Returns the response status and description"""
         return CameraResult.translate_from_rpc(response.camera_result)
 
-    async def take_photo(self, component_id):
+    async def take_photo(self, component_id: int) -> None:
         """
         Take one photo.
 
@@ -1919,7 +1944,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "take_photo()", component_id)
 
-    async def start_photo_interval(self, component_id, interval_s):
+    async def start_photo_interval(self, component_id: int, interval_s: float) -> None:
         """
         Start photo timelapse with a given interval.
 
@@ -1949,7 +1974,7 @@ class Camera(AsyncBase):
                 result, "start_photo_interval()", component_id, interval_s
             )
 
-    async def stop_photo_interval(self, component_id):
+    async def stop_photo_interval(self, component_id: int) -> None:
         """
         Stop a running photo timelapse.
 
@@ -1973,7 +1998,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "stop_photo_interval()", component_id)
 
-    async def start_video(self, component_id):
+    async def start_video(self, component_id: int) -> None:
         """
         Start a video recording.
 
@@ -1997,7 +2022,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "start_video()", component_id)
 
-    async def stop_video(self, component_id):
+    async def stop_video(self, component_id: int) -> None:
         """
         Stop a running video recording.
 
@@ -2021,7 +2046,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "stop_video()", component_id)
 
-    async def start_video_streaming(self, component_id, stream_id):
+    async def start_video_streaming(self, component_id: int, stream_id: int) -> None:
         """
         Start video streaming.
 
@@ -2051,7 +2076,7 @@ class Camera(AsyncBase):
                 result, "start_video_streaming()", component_id, stream_id
             )
 
-    async def stop_video_streaming(self, component_id, stream_id):
+    async def stop_video_streaming(self, component_id: int, stream_id: int) -> None:
         """
         Stop current video streaming.
 
@@ -2079,7 +2104,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "stop_video_streaming()", component_id, stream_id)
 
-    async def set_mode(self, component_id, mode):
+    async def set_mode(self, component_id: int, mode: Mode) -> None:
         """
         Set camera mode.
 
@@ -2109,7 +2134,9 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "set_mode()", component_id, mode)
 
-    async def list_photos(self, component_id, photos_range):
+    async def list_photos(
+        self, component_id: int, photos_range: PhotosRange
+    ) -> list[CaptureInfo]:
         """
         List photos available on the camera.
 
@@ -2151,7 +2178,7 @@ class Camera(AsyncBase):
 
         return [CaptureInfo.translate_from_rpc(elem) for elem in response.capture_infos]
 
-    async def camera_list(self):
+    async def camera_list(self) -> AsyncIterator[CameraList]:
         """
         Subscribe to list of cameras.
 
@@ -2175,7 +2202,7 @@ class Camera(AsyncBase):
         finally:
             camera_list_stream.cancel()
 
-    async def mode(self):
+    async def mode(self) -> AsyncIterator[ModeUpdate]:
         """
         Subscribe to camera mode updates.
 
@@ -2196,7 +2223,7 @@ class Camera(AsyncBase):
         finally:
             mode_stream.cancel()
 
-    async def get_mode(self, component_id):
+    async def get_mode(self, component_id: int) -> Mode:
         """
         Get camera mode.
 
@@ -2229,7 +2256,7 @@ class Camera(AsyncBase):
 
         return Mode.translate_from_rpc(response.mode)
 
-    async def video_stream_info(self):
+    async def video_stream_info(self) -> AsyncIterator[VideoStreamUpdate]:
         """
         Subscribe to video stream info updates.
 
@@ -2250,7 +2277,7 @@ class Camera(AsyncBase):
         finally:
             video_stream_info_stream.cancel()
 
-    async def get_video_stream_info(self, component_id):
+    async def get_video_stream_info(self, component_id: int) -> VideoStreamInfo:
         """
         Get video stream info.
 
@@ -2283,7 +2310,7 @@ class Camera(AsyncBase):
 
         return VideoStreamInfo.translate_from_rpc(response.video_stream_info)
 
-    async def capture_info(self):
+    async def capture_info(self) -> AsyncIterator[CaptureInfo]:
         """
         Subscribe to capture info updates.
 
@@ -2304,7 +2331,7 @@ class Camera(AsyncBase):
         finally:
             capture_info_stream.cancel()
 
-    async def storage(self):
+    async def storage(self) -> AsyncIterator[StorageUpdate]:
         """
         Subscribe to camera's storage status updates.
 
@@ -2325,7 +2352,7 @@ class Camera(AsyncBase):
         finally:
             storage_stream.cancel()
 
-    async def get_storage(self, component_id):
+    async def get_storage(self, component_id: int) -> Storage:
         """
         Get camera's storage status.
 
@@ -2358,7 +2385,7 @@ class Camera(AsyncBase):
 
         return Storage.translate_from_rpc(response.storage)
 
-    async def current_settings(self):
+    async def current_settings(self) -> AsyncIterator[CurrentSettingsUpdate]:
         """
         Get the list of current camera settings.
 
@@ -2379,7 +2406,7 @@ class Camera(AsyncBase):
         finally:
             current_settings_stream.cancel()
 
-    async def get_current_settings(self, component_id):
+    async def get_current_settings(self, component_id: int) -> list[Setting]:
         """
         Get current settings.
 
@@ -2412,7 +2439,9 @@ class Camera(AsyncBase):
 
         return [Setting.translate_from_rpc(elem) for elem in response.current_settings]
 
-    async def possible_setting_options(self):
+    async def possible_setting_options(
+        self,
+    ) -> AsyncIterator[PossibleSettingOptionsUpdate]:
         """
         Get the list of settings that can be changed.
 
@@ -2435,7 +2464,9 @@ class Camera(AsyncBase):
         finally:
             possible_setting_options_stream.cancel()
 
-    async def get_possible_setting_options(self, component_id):
+    async def get_possible_setting_options(
+        self, component_id: int
+    ) -> list[SettingOptions]:
         """
         Get possible setting options.
 
@@ -2470,7 +2501,7 @@ class Camera(AsyncBase):
             SettingOptions.translate_from_rpc(elem) for elem in response.setting_options
         ]
 
-    async def set_setting(self, component_id, setting):
+    async def set_setting(self, component_id: int, setting: Setting) -> None:
         """
         Set a setting to some value.
 
@@ -2502,7 +2533,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "set_setting()", component_id, setting)
 
-    async def get_setting(self, component_id, setting):
+    async def get_setting(self, component_id: int, setting: Setting) -> Setting:
         """
         Get a setting.
 
@@ -2542,7 +2573,7 @@ class Camera(AsyncBase):
 
         return Setting.translate_from_rpc(response.setting)
 
-    async def format_storage(self, component_id, storage_id):
+    async def format_storage(self, component_id: int, storage_id: int) -> None:
         """
         Format storage (e.g. SD card) in camera.
 
@@ -2572,7 +2603,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "format_storage()", component_id, storage_id)
 
-    async def reset_settings(self, component_id):
+    async def reset_settings(self, component_id: int) -> None:
         """
         Reset all settings in camera.
 
@@ -2598,7 +2629,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "reset_settings()", component_id)
 
-    async def zoom_in_start(self, component_id):
+    async def zoom_in_start(self, component_id: int) -> None:
         """
         Start zooming in.
 
@@ -2622,7 +2653,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "zoom_in_start()", component_id)
 
-    async def zoom_out_start(self, component_id):
+    async def zoom_out_start(self, component_id: int) -> None:
         """
         Start zooming out.
 
@@ -2646,7 +2677,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "zoom_out_start()", component_id)
 
-    async def zoom_stop(self, component_id):
+    async def zoom_stop(self, component_id: int) -> None:
         """
         Stop zooming.
 
@@ -2670,7 +2701,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "zoom_stop()", component_id)
 
-    async def zoom_range(self, component_id, range):
+    async def zoom_range(self, component_id: int, range: float) -> None:
         """
         Zoom to value as proportion of full camera range (percentage between 0.0 and 100.0).
 
@@ -2698,7 +2729,9 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "zoom_range()", component_id, range)
 
-    async def track_point(self, component_id, point_x, point_y, radius):
+    async def track_point(
+        self, component_id: int, point_x: float, point_y: float, radius: float
+    ) -> None:
         """
         Track point.
 
@@ -2737,8 +2770,13 @@ class Camera(AsyncBase):
             )
 
     async def track_rectangle(
-        self, component_id, top_left_x, top_left_y, bottom_right_x, bottom_right_y
-    ):
+        self,
+        component_id: int,
+        top_left_x: float,
+        top_left_y: float,
+        bottom_right_x: float,
+        bottom_right_y: float,
+    ) -> None:
         """
         Track rectangle.
 
@@ -2786,7 +2824,7 @@ class Camera(AsyncBase):
                 bottom_right_y,
             )
 
-    async def track_stop(self, component_id):
+    async def track_stop(self, component_id: int) -> None:
         """
         Stop tracking.
 
@@ -2810,7 +2848,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "track_stop()", component_id)
 
-    async def focus_in_step(self, component_id):
+    async def focus_in_step(self, component_id: int) -> None:
         """
         Step focus in.
 
@@ -2834,7 +2872,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "focus_in_step()", component_id)
 
-    async def focus_out_step(self, component_id):
+    async def focus_out_step(self, component_id: int) -> None:
         """
         Step focus out.
 
@@ -2858,7 +2896,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "focus_out_step()", component_id)
 
-    async def focus_in_start(self, component_id):
+    async def focus_in_start(self, component_id: int) -> None:
         """
         Start focusing in.
 
@@ -2882,7 +2920,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "focus_in_start()", component_id)
 
-    async def focus_out_start(self, component_id):
+    async def focus_out_start(self, component_id: int) -> None:
         """
         Start focusing out.
 
@@ -2906,7 +2944,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "focus_out_start()", component_id)
 
-    async def focus_stop(self, component_id):
+    async def focus_stop(self, component_id: int) -> None:
         """
         Stop focus.
 
@@ -2930,7 +2968,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "focus_stop()", component_id)
 
-    async def focus_range(self, component_id, range):
+    async def focus_range(self, component_id: int, range: float) -> None:
         """
         Focus with range value of full range (value between 0.0 and 100.0).
 
@@ -2958,7 +2996,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "focus_range()", component_id, range)
 
-    async def focus_meters(self, component_id, distance_m):
+    async def focus_meters(self, component_id: int, distance_m: float) -> None:
         """
         Focus at a distance in meters.
 
@@ -2989,7 +3027,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "focus_meters()", component_id, distance_m)
 
-    async def focus_auto(self, component_id):
+    async def focus_auto(self, component_id: int) -> None:
         """
         Focus automatically.
 
@@ -3013,7 +3051,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "focus_auto()", component_id)
 
-    async def focus_auto_single(self, component_id):
+    async def focus_auto_single(self, component_id: int) -> None:
         """
         Single auto focus. Mainly used for still pictures. Usually abbreviated as AF-S.
 
@@ -3037,7 +3075,7 @@ class Camera(AsyncBase):
         if result.result != CameraResult.Result.SUCCESS:
             raise CameraError(result, "focus_auto_single()", component_id)
 
-    async def focus_auto_continuous(self, component_id):
+    async def focus_auto_continuous(self, component_id: int) -> None:
         """
         Continuous auto focus. Mainly used for dynamic scenes. Abbreviated as AF-C.
 

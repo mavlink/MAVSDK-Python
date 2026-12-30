@@ -37,6 +37,7 @@ This file contains the trajectory data. The CSV structure is as follows:
     - px, py, pz: position in NED (North-East-Down) coordinates
     - vx, vy, vz: velocity in NED coordinates
     - ax, ay, az: acceleration in NED coordinates
+    - yaw: yaw angle in degrees
     - mode: mode code representing different stages of the drone's movement
      (see Mode Codes below for more details)
 - An image "trajectory_plot.png" located in the
@@ -162,6 +163,7 @@ async def run():
             float(row["ax"]),
             float(row["ay"]),
             float(row["az"]),
+            float(row["yaw"]),
             int(row["mode"]),
         )
         for row in csv.DictReader(io.StringIO(content))
@@ -211,8 +213,8 @@ async def run():
     print("-- Landing")
     await drone.action.land()
 
-    async for state in drone.telemetry.landed_state():
-        if state == LandedState.ON_GROUND:
+    async for landed_state in drone.telemetry.landed_state():
+        if landed_state == LandedState.ON_GROUND:
             break
 
     print("-- Stopping offboard")

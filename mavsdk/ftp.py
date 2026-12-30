@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import ftp_pb2, ftp_pb2_grpc
 from enum import Enum
@@ -68,7 +72,13 @@ class FilesystemEntry:
         def __str__(self):
             return self.name
 
-    def __init__(self, name, entry_type, size_bytes, modification_time_s):
+    def __init__(
+        self,
+        name: str,
+        entry_type: FilesystemEntry.EntryType,
+        size_bytes: int,
+        modification_time_s: int,
+    ):
         """Initializes the FilesystemEntry object"""
         self.name = name
         self.entry_type = entry_type
@@ -136,7 +146,7 @@ class ListDirectoryData:
 
     """
 
-    def __init__(self, entries):
+    def __init__(self, entries: list[FilesystemEntry]):
         """Initializes the ListDirectoryData object"""
         self.entries = entries
 
@@ -169,8 +179,8 @@ class ListDirectoryData:
     def translate_to_rpc(self, rpcListDirectoryData):
         """Translates this SDK object into its gRPC equivalent"""
 
-        for elem in self.entries:
-            elem.translate_to_rpc(rpcListDirectoryData.entries.add())
+        for entries_elem in self.entries:
+            entries_elem.translate_to_rpc(rpcListDirectoryData.entries.add())
 
 
 class ProgressData:
@@ -187,7 +197,7 @@ class ProgressData:
 
     """
 
-    def __init__(self, bytes_transferred, total_bytes):
+    def __init__(self, bytes_transferred: int, total_bytes: int):
         """Initializes the ProgressData object"""
         self.bytes_transferred = bytes_transferred
         self.total_bytes = total_bytes
@@ -382,7 +392,7 @@ class FtpResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: FtpResult.Result, result_str: str):
         """Initializes the FtpResult object"""
         self.result = result
         self.result_str = result_str
@@ -453,7 +463,9 @@ class Ftp(AsyncBase):
         """Returns the response status and description"""
         return FtpResult.translate_from_rpc(response.ftp_result)
 
-    async def download(self, remote_file_path, local_dir, use_burst):
+    async def download(
+        self, remote_file_path: str, local_dir: str, use_burst: bool
+    ) -> AsyncIterator[ProgressData]:
         """
         Downloads a file to local directory.
 
@@ -506,7 +518,7 @@ class Ftp(AsyncBase):
         finally:
             download_stream.cancel()
 
-    async def cancel_download(self):
+    async def cancel_download(self) -> None:
         """
         Cancels the downloads started with this plugin: the one in progress and the queued ones.
 
@@ -529,7 +541,9 @@ class Ftp(AsyncBase):
         if result.result != FtpResult.Result.SUCCESS:
             raise FtpError(result, "cancel_download()")
 
-    async def upload(self, local_file_path, remote_dir):
+    async def upload(
+        self, local_file_path: str, remote_dir: str
+    ) -> AsyncIterator[ProgressData]:
         """
         Uploads local file to remote directory.
 
@@ -576,7 +590,7 @@ class Ftp(AsyncBase):
         finally:
             upload_stream.cancel()
 
-    async def cancel_upload(self):
+    async def cancel_upload(self) -> None:
         """
         Cancels the uploads started with this plugin: the one in progress and the queued ones.
 
@@ -599,7 +613,7 @@ class Ftp(AsyncBase):
         if result.result != FtpResult.Result.SUCCESS:
             raise FtpError(result, "cancel_upload()")
 
-    async def list_directory(self, remote_dir):
+    async def list_directory(self, remote_dir: str) -> ListDirectoryData:
         """
         Lists items from a remote directory.
 
@@ -632,7 +646,7 @@ class Ftp(AsyncBase):
 
         return ListDirectoryData.translate_from_rpc(response.data)
 
-    async def create_directory(self, remote_dir):
+    async def create_directory(self, remote_dir: str) -> None:
         """
         Creates a remote directory.
 
@@ -656,7 +670,7 @@ class Ftp(AsyncBase):
         if result.result != FtpResult.Result.SUCCESS:
             raise FtpError(result, "create_directory()", remote_dir)
 
-    async def remove_directory(self, remote_dir):
+    async def remove_directory(self, remote_dir: str) -> None:
         """
         Removes a remote directory.
 
@@ -680,7 +694,7 @@ class Ftp(AsyncBase):
         if result.result != FtpResult.Result.SUCCESS:
             raise FtpError(result, "remove_directory()", remote_dir)
 
-    async def remove_file(self, remote_file_path):
+    async def remove_file(self, remote_file_path: str) -> None:
         """
         Removes a remote file.
 
@@ -704,7 +718,7 @@ class Ftp(AsyncBase):
         if result.result != FtpResult.Result.SUCCESS:
             raise FtpError(result, "remove_file()", remote_file_path)
 
-    async def rename(self, remote_from_path, remote_to_path):
+    async def rename(self, remote_from_path: str, remote_to_path: str) -> None:
         """
         Renames a remote file or remote directory.
 
@@ -732,7 +746,9 @@ class Ftp(AsyncBase):
         if result.result != FtpResult.Result.SUCCESS:
             raise FtpError(result, "rename()", remote_from_path, remote_to_path)
 
-    async def are_files_identical(self, local_file_path, remote_file_path):
+    async def are_files_identical(
+        self, local_file_path: str, remote_file_path: str
+    ) -> bool:
         """
         Compares a local file to a remote file using a CRC32 checksum.
 
@@ -772,7 +788,7 @@ class Ftp(AsyncBase):
 
         return response.are_identical
 
-    async def set_target_compid(self, compid):
+    async def set_target_compid(self, compid: int) -> None:
         """
         Set target component ID. By default it is the autopilot.
 

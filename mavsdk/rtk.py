@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 # DO NOT EDIT! This file is auto-generated from
 # https://github.com/mavlink/MAVSDK-Python/tree/main/other/templates/py
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
 from ._base import AsyncBase
 from . import rtk_pb2, rtk_pb2_grpc
 from enum import Enum
@@ -17,7 +21,7 @@ class RtcmData:
 
     """
 
-    def __init__(self, data_base64):
+    def __init__(self, data_base64: str):
         """Initializes the RtcmData object"""
         self.data_base64 = data_base64
 
@@ -120,7 +124,7 @@ class RtkResult:
         def __str__(self):
             return self.name
 
-    def __init__(self, result, result_str):
+    def __init__(self, result: RtkResult.Result, result_str: str):
         """Initializes the RtkResult object"""
         self.result = result
         self.result_str = result_str
@@ -191,7 +195,7 @@ class Rtk(AsyncBase):
         """Returns the response status and description"""
         return RtkResult.translate_from_rpc(response.rtk_result)
 
-    async def send_rtcm_data(self, rtcm_data):
+    async def send_rtcm_data(self, rtcm_data: RtcmData) -> None:
         """
         Send RTCM data.
 
